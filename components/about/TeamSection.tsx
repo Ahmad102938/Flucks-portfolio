@@ -1,15 +1,15 @@
 "use client";
 
 import React from "react";
-import { ABOUT_CONTENT } from "@/constants/about";
+import { TEAM } from "@/content/owner-data";
 import Image from "next/image";
 import { IconBrandLinkedin, IconBrandTwitter, IconBrandGithub } from "@tabler/icons-react";
 
-// NOTE: This component is fully implemented but currently NOT rendered on the About page.
-// To enable, import and render <TeamSection /> in app/about/page.tsx
+// The team comes from TEAM in content/owner-data.ts. With nobody listed, nothing is rendered.
 
 export const TeamSection = () => {
-    const { team } = ABOUT_CONTENT;
+    const team = TEAM;
+    if (team.length === 0) return null;
 
     return (
         <section className="w-full py-24 px-6 md:px-12 bg-black text-white">
@@ -27,7 +27,7 @@ export const TeamSection = () => {
                             <div className="relative aspect-[3/4] w-full mb-6 overflow-hidden rounded-sm bg-zinc-900">
                                 <Image
                                     src={member.image}
-                                    alt={member.name}
+                                    alt={`${member.name}, ${member.role} at Flucks`}
                                     fill
                                     className="object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
                                     sizes="(max-width: 768px) 100vw, 33vw"
@@ -38,10 +38,16 @@ export const TeamSection = () => {
                                     <h3 className="text-xl font-medium text-white">{member.name}</h3>
                                     <p className="text-sm text-zinc-500 mt-1">{member.role}</p>
                                 </div>
-                                <div className="flex gap-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                    {/* Conditional rendering based on available socials */}
-                                    <a href="#" className="text-zinc-400 hover:text-white transition-colors"><IconBrandLinkedin size={18} /></a>
-                                    <a href="#" className="text-zinc-400 hover:text-white transition-colors"><IconBrandTwitter size={18} /></a>
+                                <div className="flex gap-3 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300">
+                                    {member.socials.linkedin && (
+                                        <a href={member.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} on LinkedIn`} className="text-zinc-400 hover:text-white transition-colors"><IconBrandLinkedin size={18} /></a>
+                                    )}
+                                    {member.socials.twitter && (
+                                        <a href={member.socials.twitter} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} on X`} className="text-zinc-400 hover:text-white transition-colors"><IconBrandTwitter size={18} /></a>
+                                    )}
+                                    {member.socials.github && (
+                                        <a href={member.socials.github} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} on GitHub`} className="text-zinc-400 hover:text-white transition-colors"><IconBrandGithub size={18} /></a>
+                                    )}
                                 </div>
                             </div>
                         </div>
