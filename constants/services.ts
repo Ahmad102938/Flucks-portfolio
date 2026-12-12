@@ -30,7 +30,7 @@ export const SERVICES_CONTENT = {
     hero: {
         title: "Our Services",
         subtitle: "Web, app, MVP and AI development for startups and businesses in India and worldwide",
-        description: "We are a team of designers and engineers, not freelancers. We build full-stack websites and apps from scratch, redesign and extend existing products, and automate work with AI chatbots, RAG pipelines and custom workflows, then keep everything running with ongoing maintenance."
+        description: "We're a web, app & AI agency in India, not freelancers. We build full-stack websites and apps from scratch, redesign and extend existing products, and automate work with AI chatbots, RAG pipelines and custom workflows, then keep everything running with ongoing maintenance."
     },
     services: [
         {

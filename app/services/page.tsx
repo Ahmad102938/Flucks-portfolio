@@ -14,8 +14,8 @@ import { JsonLd } from "@/components/json-ld";
 import { breadcrumbSchema } from "@/lib/structured-data";
 
 export const metadata: Metadata = pageMetadata({
-    title: "Web, App, MVP & AI Automation Services",
-    description: "Full-stack web development, mobile app development, MVP development, AI automation and UI/UX design by Flucks, for startups and businesses in India and worldwide.",
+    title: "Web, App, MVP & AI Development Services in India",
+    description: "Web development, mobile app development, MVP development, AI automation and UI/UX design services from Flucks, an agency in India. Find your service.",
     path: "/services",
 });
 

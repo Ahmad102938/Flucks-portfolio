@@ -10,8 +10,8 @@ import { getWorks } from "@/lib/works";
 export const revalidate = 3600;
 
 export const metadata: Metadata = pageMetadata({
-    title: "Case Studies: Web, App & AI Projects",
-    description: "Case studies of websites, web apps, mobile apps, MVPs and AI automation systems designed and engineered by Flucks for clients in India and worldwide.",
+    title: "Case Studies: Web, App & AI Development Portfolio",
+    description: "Case studies from Flucks: websites, web apps, mobile apps, MVPs and AI automation we designed and built for startups and businesses. See what we can build.",
     path: "/works",
 });
 

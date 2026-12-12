@@ -4,7 +4,7 @@
 
 export const PAGE_UPDATED_AT = {
     home: "2026-12-12",
-    about: "2026-10-21",
-    services: "2026-10-21",
-    works: "2026-10-21",
+    about: "2026-12-12",
+    services: "2026-12-12",
+    works: "2026-12-12",
 } as const;

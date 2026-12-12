@@ -218,7 +218,23 @@ export default async function ServiceLandingPage({ params }: { params: Promise<{
                     </section>
                 )}
 
-                {/* 5. Questions people ask (also marked up as FAQ data for search engines) */}
+                {/* 5. The longer story behind the service, laid out like the FAQ section below */}
+                <section className="container mx-auto px-4 py-20 sm:px-6 md:py-28 lg:px-8">
+                    <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-20">
+                        <Reveal as="h2" className="font-serif text-4xl leading-tight md:text-6xl lg:sticky lg:top-32 lg:self-start">
+                            {page.overview.heading}
+                        </Reveal>
+                        <Reveal className="flex flex-col gap-6">
+                            {page.overview.paragraphs.map((paragraph) => (
+                                <p key={paragraph.slice(0, 40)} className="text-lg leading-relaxed text-zinc-400">
+                                    {paragraph}
+                                </p>
+                            ))}
+                        </Reveal>
+                    </div>
+                </section>
+
+                {/* 6. Questions people ask (also marked up as FAQ data for search engines) */}
                 <section className="container mx-auto px-4 py-20 sm:px-6 md:py-28 lg:px-8">
                     <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-20">
                         <Reveal as="h2" className="font-serif text-4xl leading-tight md:text-6xl lg:sticky lg:top-32 lg:self-start">
@@ -228,10 +244,10 @@ export default async function ServiceLandingPage({ params }: { params: Promise<{
                     </div>
                 </section>
 
-                {/* 6. The other services */}
+                {/* 7. Related services */}
                 <section className="border-t border-white/10">
                     <div className="container mx-auto px-4 py-20 sm:px-6 md:py-24 lg:px-8">
-                        <Reveal as="h2" className="mb-10 text-xs uppercase tracking-[0.25em] text-zinc-500">More from Flucks</Reveal>
+                        <Reveal as="h2" className="mb-10 text-xs uppercase tracking-[0.25em] text-zinc-500">Related services</Reveal>
                         <StaggerList className="divide-y divide-white/10 border-y border-white/10">
                             {otherServices.map((other) => (
                                 <StaggerItem key={other.slug}>

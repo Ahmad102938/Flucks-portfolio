@@ -16,9 +16,9 @@ export const WWW_HOST = "www.flucks.in";
 export const SITE_NAME = "Flucks";
 export const SITE_TAGLINE = "Engineering With Taste, Built to Innovate.";
 /** Home page title in search results and the default browser tab title */
-export const SITE_TITLE = "Flucks | Web, App & AI Development Studio · India & Worldwide";
+export const SITE_TITLE = "Flucks | Web, App & AI Development Agency in India";
 export const SITE_DESCRIPTION =
-    "Flucks is a team of designers and engineers building websites, web apps, mobile apps, MVPs and AI automation for startups and businesses in India and worldwide.";
+    "Flucks is a web, app and AI development agency in India building websites, mobile apps, MVPs and AI automation for startups worldwide. Start your project.";
 
 export const CONTACT_EMAIL = "contact@flucks.in";
 export const LOCATION = "India — Working globally";
