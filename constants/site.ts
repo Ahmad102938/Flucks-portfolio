@@ -1,8 +1,17 @@
 // Site-wide facts used by metadata, the sitemap, sharing previews and the legal pages.
 
-/** Public address of the site. It must match the domain the host serves (flucks.in redirects to www),
-    or canonicals and the sitemap point at a redirect. Set NEXT_PUBLIC_SITE_URL to override (e.g. staging). */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.flucks.in").replace(/\/$/, "");
+/**
+ * Public address of the site: the single source for metadataBase, canonicals, Open Graph URLs,
+ * the sitemap, robots.txt and JSON-LD. A domain move only changes this value (or the
+ * NEXT_PUBLIC_SITE_URL environment variable, e.g. for staging).
+ *
+ * It must be the host Vercel serves as primary, or every canonical points at a redirect.
+ * www.flucks.in 301-redirects here (next.config.ts).
+ */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://flucks.in").replace(/\/$/, "");
+
+/** The www host that permanently redirects to SITE_URL */
+export const WWW_HOST = "www.flucks.in";
 
 export const SITE_NAME = "Flucks";
 export const SITE_TAGLINE = "Engineering With Taste, Built to Innovate.";

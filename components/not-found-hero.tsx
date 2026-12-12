@@ -78,6 +78,12 @@ export const NotFoundHero = () => {
                     >
                         See our work
                     </Link>
+                    <Link
+                        href="/services"
+                        className="inline-flex items-center rounded-full border border-white/15 px-8 py-4 text-sm font-medium text-white transition-colors duration-300 hover:border-white/40 hover:bg-white/[0.04]"
+                    >
+                        Explore our services
+                    </Link>
                 </div>
             </div>
         </section>
