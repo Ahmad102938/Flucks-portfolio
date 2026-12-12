@@ -3,6 +3,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Testimonials } from "@/components/testimonials";
+import { ClientLogos } from "@/components/works/client-logos";
 import { ReviewsShowcase } from "@/components/reviews-showcase";
 import { WorksGrid, WorksHeading } from "@/components/works/works-grid";
 import { getWorks } from "@/lib/works";
@@ -35,6 +36,9 @@ export default async function WorksPage() {
                 {/* Works Grid */}
                 <WorksGrid works={works} />
             </div>
+
+            {/* Client logos: nothing until CLIENT_LOGOS in content/owner-data.ts is filled */}
+            <ClientLogos />
 
             {/* Testimonials Section */}
             {SHOW_LOVED_BY_BUILDERS ? <Testimonials /> : <ReviewsShowcase />}
