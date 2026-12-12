@@ -10,7 +10,7 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import { REVIEWS_CONTENT, type ReviewCard as Review } from "@/constants/reviews";
+import { REVIEWS_CONTENT, REVIEW_CARDS, REVIEW_SCORE, type ReviewCard as Review } from "@/constants/reviews";
 import { CONTACT_HREF } from "@/lib/scroll";
 import { useGoToContact } from "@/lib/use-go-to-contact";
 
@@ -50,7 +50,7 @@ const ReviewCard = ({ review }: { review: Review }) => {
   return (
     <article className="flex h-full flex-col p-7 sm:p-8">
       <div className="text-zinc-900">
-        <Stars rating={review.rating} />
+        {review.rating > 0 && <Stars rating={review.rating} />}
       </div>
       <blockquote
         ref={quoteRef}
@@ -61,7 +61,7 @@ const ReviewCard = ({ review }: { review: Review }) => {
       <div className="mt-auto flex items-end justify-between gap-4 pt-8">
         <div className="min-w-0">
           <p className="truncate text-sm text-zinc-500">{review.name}</p>
-          <p className="truncate text-xs text-zinc-400">{review.designation}</p>
+          {review.designation && <p className="truncate text-xs text-zinc-400">{review.designation}</p>}
         </div>
         {(clamped || expanded) && (
         <button
@@ -129,13 +129,17 @@ const CdDisc = ({ panelRef }: { panelRef: React.RefObject<HTMLDivElement | null>
 
 /**
  * Matte black reviews panel with a silver CD in the top-right corner and a strip of
- * review cards overlapping it. All copy, the overall rating and the cards come from
- * constants/reviews.ts.
+ * review cards overlapping it. Copy comes from constants/reviews.ts; the cards and the overall
+ * rating come from the featured testimonials in content/owner-data.ts.
  */
 export const ReviewsShowcase = () => {
-  const { heading, subheading, overallRating, reviewCount, headline, ctaLabel, cards } = REVIEWS_CONTENT;
+  const { heading, subheading, headline, ctaLabel } = REVIEWS_CONTENT;
+  const cards = REVIEW_CARDS;
   const goToContact = useGoToContact();
   const panelRef = useRef<HTMLDivElement>(null);
+
+  // Designed for exactly three real reviews; with fewer, the section isn't shown
+  if (cards.length < 3) return null;
 
   return (
     <section className="container mx-auto bg-black px-4 py-24 sm:px-6 md:py-32 lg:px-8">
@@ -161,11 +165,13 @@ export const ReviewsShowcase = () => {
         <div className="relative px-5 pb-5 pt-52 sm:px-8 sm:pb-8 sm:pt-16 lg:px-10">
           {/* Header */}
           <div className="max-w-md">
-            <div className="flex items-center gap-3 text-white">
-              <Stars rating={overallRating} size="md" />
-              <span className="text-lg font-medium">{overallRating.toFixed(1)}</span>
-              <span className="text-sm text-zinc-500">({reviewCount})</span>
-            </div>
+            {REVIEW_SCORE && (
+              <div className="flex items-center gap-3 text-white">
+                <Stars rating={REVIEW_SCORE.average} size="md" />
+                <span className="text-lg font-medium">{REVIEW_SCORE.average.toFixed(1)}</span>
+                <span className="text-sm text-zinc-500">({REVIEW_SCORE.count})</span>
+              </div>
+            )}
             <h2 className="mt-6 text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl">
               {headline.map((line, i) => (
                 <Fragment key={i}>

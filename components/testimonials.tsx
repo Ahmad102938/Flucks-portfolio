@@ -2,11 +2,17 @@
 
 import React, { useRef, useState, useEffect } from "react";
 import { motion } from "motion/react";
-import { SERVICES_CONTENT, TestimonialItem } from "@/constants/services";
+import type { TestimonialItem } from "@/constants/services";
+import { TESTIMONIALS, VIDEO_TESTIMONIALS } from "@/content/owner-data";
+
+// Real testimonials only, from content/owner-data.ts: written quotes first, then any videos
+const testimonials: TestimonialItem[] = [
+    ...TESTIMONIALS.map((t) => ({ type: "text" as const, quote: t.quote, author: t.name, role: t.role, rating: t.rating ?? 0 })),
+    ...VIDEO_TESTIMONIALS.map((v) => ({ type: "video" as const, videoSrc: v.videoSrc, videoThumbnail: v.videoThumbnail, author: v.name, role: v.role })),
+];
 import { Quote, Play, Volume2, VolumeX } from "lucide-react";
 
 export const Testimonials = () => {
-    const { testimonials } = SERVICES_CONTENT;
     const [activeVideoIndex, setActiveVideoIndex] = useState<number | null>(null);
 
     const handleVideoPlay = (index: number) => {
@@ -121,7 +127,7 @@ const TestimonialCard = ({ item, index, isActive, onTogglePlay }: CardProps) => 
                         </div>
                     </div>
                     <div className="ml-auto flex gap-0.5">
-                        {[...Array(item.rating || 5)].map((_, i) => (
+                        {[...Array(item.rating)].map((_, i) => (
                             <span key={i} className="text-white text-xs drop-shadow-[0_0_8px_rgba(255,255,255,0.6)]">★</span>
                         ))}
                     </div>
