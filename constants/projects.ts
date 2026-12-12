@@ -68,6 +68,29 @@ export interface ProjectContent {
     testimonial: { quote: string; name: string; role: string };
 }
 
+// ---- Adding a new case study ----------------------------------------------------------------
+// 1. Upload the cover image to Cloudinary with the tag `project` (title, category and link in
+//    its context, like the existing ones). That alone creates /works/<slug>.
+// 2. Copy the template below into PROJECTS under the same slug and fill in what you have.
+//    Write only what's true: leave metrics and the testimonial empty rather than estimating.
+// 3. Add the slug to PROJECT_STATUS (bottom of this file) as "published" with today's date.
+//    Until it's there the page stays out of search results and the sitemap.
+// 4. Add the slug to `relatedProjects` on the matching service pages (constants/service-pages.ts)
+//    so the case study is linked from them.
+//
+//    "new-project-slug": {
+//        category: "Web Development",
+//        metaDescription: "<Project> case study: <what it is and who it's for>, designed and built by Flucks. See how we built it.",
+//        summary: "",
+//        heroMedia: { type: "image", url: "" },
+//        liveUrl: "",
+//        client: "", industry: "", year: "", duration: "", platform: "", services: [],
+//        story: { challenge: [], approach: [], result: [] },
+//        metrics: [],
+//        gallery: [],
+//        testimonial: { quote: "", name: "", role: "" },
+//    },
+
 // One entry per Cloudinary project (key = Cloudinary slug). Fill in what you have.
 export const PROJECTS: Record<string, ProjectContent> = {
     dreamblend: {
