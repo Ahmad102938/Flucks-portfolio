@@ -13,6 +13,9 @@ import { HeroParallax, OurApproach, FaqSection, LetsConnect } from "@/components
 import { SectionIndex } from "@/components/home/section-index";
 import { CONTACT_ID } from "@/lib/scroll";
 import homeContent from "@/constants/home.json";
+import { HOME_FAQS } from "@/constants/home-faqs";
+import { JsonLd } from "@/components/json-ld";
+import { faqSchema } from "@/lib/structured-data";
 
 const BRAND_STACK = [
   { name: "Wix Studio", src: "/assets/techStack/wix.avif" },
@@ -67,6 +70,7 @@ const HOME_SECTIONS = [
 export default function Page() {
   return (
     <main className="relative min-h-screen overflow-x-clip bg-black text-slate-100">
+      <JsonLd data={faqSchema(HOME_FAQS.map((faq) => ({ question: faq.q, answer: faq.a })))} />
       <Suspense fallback={null}>
         <ScrollHandler />
       </Suspense>
