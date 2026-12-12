@@ -78,7 +78,7 @@ export const OurServices = () => {
     );
 };
 
-const ServiceCard = ({ title, icon: Icon, index, href }: { title: string, icon: any, index: number, href?: string }) => {
+const ServiceCard = ({ title, icon: Icon, index, href }: { title: string, icon: React.ElementType, index: number, href?: string }) => {
     const card = (
         <motion.div
             initial={{ opacity: 0, y: 20 }}

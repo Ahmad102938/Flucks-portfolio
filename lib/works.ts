@@ -11,6 +11,15 @@ export interface WorkItem {
     link: string | null;
 }
 
+// The parts of a Cloudinary search result this file reads
+type Fields = { title?: string; slug?: string; category?: string; link?: string };
+interface CloudinaryResource {
+    public_id: string;
+    secure_url: string;
+    context?: Fields & { custom?: Fields };
+    metadata?: Fields;
+}
+
 const slugify = (text: string) =>
     text
         .toString()
@@ -29,7 +38,7 @@ const fetchWorks = unstable_cache(
             .sort_by("created_at", "desc")
             .execute();
 
-        return result.resources.map((resource: any) => {
+        return (result.resources as CloudinaryResource[]).map((resource) => {
             const title =
                 resource.context?.custom?.title ||
                 resource.context?.title ||

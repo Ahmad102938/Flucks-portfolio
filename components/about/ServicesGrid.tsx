@@ -26,7 +26,7 @@ export const ServicesGrid = () => {
     );
 };
 
-const ServiceCard = ({ service, index }: { service: any, index: number }) => {
+const ServiceCard = ({ service, index }: { service: (typeof ABOUT_CONTENT.services)[number], index: number }) => {
     return (
         <motion.div
             initial={{ opacity: 0, y: 20 }}

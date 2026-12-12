@@ -30,10 +30,9 @@ export const Testimonial = () => {
                         <div className="text-zinc-500 text-sm">
                             {testimonial.role}
                         </div>
-                        {/* TypeScript might complain if college isn't in the inferred type yet, but since it comes from constants it's fine */}
-                        {(testimonial as any).college && (
+                        {testimonial.college && (
                             <div className="text-zinc-600 text-xs mt-0.5">
-                                {(testimonial as any).college}
+                                {testimonial.college}
                             </div>
                         )}
                     </div>
