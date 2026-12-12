@@ -38,11 +38,11 @@ export const OurWorks = () => {
                     style={{ scale, opacity: imageOpacity }}
                     className="relative aspect-video w-full overflow-hidden rounded-2xl"
                 >
-                    <Link href="/works" className="block w-full h-full relative">
+                    <Link href="/works/dreamblend" className="block w-full h-full relative">
                         <motion.div style={{ y: imageY }} className="w-full h-[120%] -y-[10%] relative">
                             <Image
                                 src="/assets/works/dreamblend.webp"
-                                alt="Featured Project"
+                                alt="Dreamblend iOS sleep and relaxation app screens, designed and built by Flucks"
                                 fill
                                 sizes="90vw"
                                 className="object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500"
@@ -56,8 +56,8 @@ export const OurWorks = () => {
                         <div className="absolute bottom-0 left-0 p-8 md:p-16 w-full z-20">
                             <div className="flex flex-col md:flex-row justify-between items-end gap-6">
                                 <div>
-                                    <h3 className="text-3xl md:text-5xl font-bold text-white mb-2">HealthCore</h3>
-                                    <p className="text-slate-300 text-lg">Healthcare App Development</p>
+                                    <h3 className="text-3xl md:text-5xl font-bold text-white mb-2">Dreamblend</h3>
+                                    <p className="text-slate-300 text-lg">iOS Sleep App Development</p>
                                 </div>
                             </div>
                         </div>
@@ -67,15 +67,19 @@ export const OurWorks = () => {
 
             <div className="container mx-auto px-4 mt-24 grid grid-cols-1 md:grid-cols-2 gap-8">
                 <WorkItem
-                    title="Automation"
-                    subtitle="Multi-Audio Podcast Automation"
+                    title="VideoLab"
+                    subtitle="AI Podcast & Video Automation"
                     image="/assets/works/videoLab.webp"
+                    href="/works/videolab"
+                    alt="VideoLab AI podcast and video creation platform by Flucks"
                     index={1}
                 />
                 <WorkItem
-                    title="Music App"
-                    subtitle="Music Streaming App"
+                    title="Music Streaming"
+                    subtitle="Live Music & Song Request App"
                     image="/assets/works/tringbox.webp"
+                    href="/works/music-streaming"
+                    alt="Music streaming app screens: live music discovery, song requests and shout-outs"
                     index={2}
                 />
             </div>
@@ -83,7 +87,7 @@ export const OurWorks = () => {
     );
 };
 
-const WorkItem = ({ title, subtitle, image, index }: { title: string, subtitle: string, image: string, index: number }) => {
+const WorkItem = ({ title, subtitle, image, href, alt, index }: { title: string, subtitle: string, image: string, href: string, alt: string, index: number }) => {
     return (
         <motion.div
             initial={{ opacity: 0, y: 50 }}
@@ -92,14 +96,14 @@ const WorkItem = ({ title, subtitle, image, index }: { title: string, subtitle: 
             transition={{ delay: index * 0.2, duration: 0.5 }}
             className="group relative aspect-[4/3] overflow-hidden rounded-2xl cursor-pointer"
         >
-            <Link href="/works" data-cursor="View" className="block w-full h-full relative">
+            <Link href={href} data-cursor="View" className="block w-full h-full relative">
                 <div className="absolute inset-0 bg-slate-900/20 group-hover:bg-slate-900/0 transition-colors z-10" />
                 <Image
                     src={image}
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover transform group-hover:scale-110 transition-transform duration-700"
-                    alt={title}
+                    alt={alt}
                 />
                 {/* With the custom cursor on, the cursor carries the "View" label instead */}
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20 [[data-custom-cursor]_a:hover_&]:hidden">

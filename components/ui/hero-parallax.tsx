@@ -19,6 +19,7 @@ export const HeroParallax = ({
     title: string;
     link: string;
     thumbnail: string;
+    alt?: string;
   }[];
 }) => {
   const firstRow = products.slice(0, 5);
@@ -77,7 +78,7 @@ export const HeroParallax = ({
             <ProductCard
               product={product}
               translate={translateX}
-              key={product.title}
+              key={product.thumbnail}
             />
           ))}
         </motion.div>
@@ -86,7 +87,7 @@ export const HeroParallax = ({
             <ProductCard
               product={product}
               translate={translateXReverse}
-              key={product.title}
+              key={product.thumbnail}
             />
           ))}
         </motion.div>
@@ -95,7 +96,7 @@ export const HeroParallax = ({
             <ProductCard
               product={product}
               translate={translateX}
-              key={product.title}
+              key={product.thumbnail}
             />
           ))}
         </motion.div>
@@ -128,6 +129,7 @@ export const ProductCard = ({
     title: string;
     link: string;
     thumbnail: string;
+    alt?: string;
   };
   translate: MotionValue<number>;
 }) => {
@@ -139,7 +141,7 @@ export const ProductCard = ({
       whileHover={{
         y: -20,
       }}
-      key={product.title}
+      key={product.thumbnail}
       className="group/product h-96 w-[30rem] relative shrink-0"
     >
       <Link
@@ -152,7 +154,7 @@ export const ProductCard = ({
           width="600"
           sizes="480px"
           className="object-cover object-left-top absolute h-full w-full inset-0"
-          alt={product.title}
+          alt={product.alt ?? product.title}
         />
       </Link>
       <div className="absolute inset-0 h-full w-full opacity-0 group-hover/product:opacity-80 bg-black pointer-events-none"></div>

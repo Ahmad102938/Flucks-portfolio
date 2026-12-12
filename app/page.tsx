@@ -32,22 +32,24 @@ const BRAND_STACK = [
   { name: "OpenAI", src: "/assets/techStack/openAI.jpeg" },
 ];
 
+// Featured-work parallax: real screens from shipped Flucks projects (public/assets/workAsset),
+// three rows of five, each linking to its case study. Only add work Flucks actually built.
 const PARALLAX_PRODUCTS = [
-  { title: "E-Commerce Reform", link: "/works", thumbnail: "/assets/featuredWork/aset.webp" },
-  { title: "SaaS Dashboard", link: "/works", thumbnail: "/assets/featuredWork/aset2.webp" },
-  { title: "Fintech App", link: "/works", thumbnail: "/assets/featuredWork/aset3.webp" },
-  { title: "AI Platform", link: "/works", thumbnail: "/assets/featuredWork/aset4.webp" },
-  { title: "Health Tech", link: "/works", thumbnail: "/assets/featuredWork/aset5.webp" },
-  { title: "Real Estate", link: "/works", thumbnail: "/assets/featuredWork/aset6.webp" },
-  { title: "Crypto Exchange", link: "/works", thumbnail: "/assets/featuredWork/aset7.webp" },
-  { title: "Social Media", link: "/works", thumbnail: "/assets/featuredWork/aset8.webp" },
-  { title: "EdTech Platform", link: "/works", thumbnail: "/assets/featuredWork/aset9.webp" },
-  { title: "Marketing Tool", link: "/works", thumbnail: "/assets/featuredWork/aset10.webp" },
-  { title: "Analytics Hub", link: "/works", thumbnail: "/assets/featuredWork/aset11.webp" },
-  { title: "Cloud Systems", link: "/works", thumbnail: "/assets/featuredWork/aset12.webp" },
-  { title: "Dev Tools", link: "/works", thumbnail: "/assets/featuredWork/aset13.webp" },
-  { title: "Design System", link: "/works", thumbnail: "/assets/featuredWork/aset14.webp" },
-  { title: "Enterprise CRM", link: "/works", thumbnail: "/assets/featuredWork/aset.webp" },
+  { title: "Urban Guest", link: "/works/urban-guest", thumbnail: "/assets/workAsset/urban-guest-pg-hostel-platform-1.webp", alt: "Urban Guest hostel listing page with photos, monthly price and property details" },
+  { title: "Dreamblend", link: "/works/dreamblend", thumbnail: "/assets/workAsset/dreamblend-sleep-app-1.webp", alt: "Dreamblend iOS sleep app intro screen: Fall Asleep Faster" },
+  { title: "Flenzo", link: "/works/flenzo", thumbnail: "/assets/workAsset/flenzo-ai-maintenance-dispatch-1.webp", alt: "Flenzo Smart Dispatch landing page: every broken thing routed to the right hands" },
+  { title: "Music Streaming", link: "/works/music-streaming", thumbnail: "/assets/workAsset/music-streaming-nightlife-app-1.webp", alt: "Music streaming app screen: discover live music spots near you" },
+  { title: "Registration", link: "/works/registration", thumbnail: "/assets/workAsset/registration-audition-platform-1.webp", alt: "Centre for Cognitive Activities audition platform landing page" },
+  { title: "VideoLab", link: "/works/videolab", thumbnail: "/assets/workAsset/videolab-ai-video-podcast-studio-1.webp", alt: "VideoLab website for creating AI avatar videos and podcasts" },
+  { title: "Urban Guest", link: "/works/urban-guest", thumbnail: "/assets/workAsset/urban-guest-pg-hostel-platform-2.webp", alt: "Urban Guest home page: plan your stay with comfort and care" },
+  { title: "Dreamblend", link: "/works/dreamblend", thumbnail: "/assets/workAsset/dreamblend-sleep-app-2.webp", alt: "Dreamblend iOS app guided sleep experiences screen" },
+  { title: "Flenzo", link: "/works/flenzo", thumbnail: "/assets/workAsset/flenzo-ai-maintenance-dispatch-2.webp", alt: "Flenzo features: AI ticket classification, SLA escalation and role-based access" },
+  { title: "Music Streaming", link: "/works/music-streaming", thumbnail: "/assets/workAsset/music-streaming-nightlife-app-2.webp", alt: "Music streaming app screen: request songs and celebrate with your playlist" },
+  { title: "Registration", link: "/works/registration", thumbnail: "/assets/workAsset/registration-audition-platform-2.webp", alt: "CCA audition platform registration form to join the team" },
+  { title: "Dreamblend", link: "/works/dreamblend", thumbnail: "/assets/workAsset/dreamblend-sleep-app-3.webp", alt: "Dreamblend iOS app ambient soundscapes mixer" },
+  { title: "Urban Guest", link: "/works/urban-guest", thumbnail: "/assets/workAsset/urban-guest-pg-hostel-platform-3.webp", alt: "Urban Guest mobile hostel search with filters and a listing card" },
+  { title: "VideoLab", link: "/works/videolab", thumbnail: "/assets/workAsset/videolab-ai-video-podcast-studio-2.webp", alt: "VideoLab mobile page introducing its AI video tools" },
+  { title: "Music Streaming", link: "/works/music-streaming", thumbnail: "/assets/workAsset/music-streaming-nightlife-app-3.webp", alt: "Music streaming app screen: play your songs instantly at a venue" },
 ];
 
 const HERO_SLIDER = homeContent.heroSlider;
