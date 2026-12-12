@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import { WorkCard } from "@/components/ui/work-card";
-import { isInProgress } from "@/constants/projects";
+import { isInProgress, liveUrlFor } from "@/constants/projects";
 import type { WorkItem } from "@/lib/works";
 
 export function WorksHeading() {
@@ -34,8 +34,8 @@ export function WorksGrid({ works }: { works: WorkItem[] }) {
                         title={work.title}
                         category={work.category}
                         imageSrc={work.image}
-                        href={work.link || "#"}
-                        showLink={!!work.link}
+                        href={liveUrlFor(work.slug, work.link) ?? "#"}
+                        showLink={!!liveUrlFor(work.slug, work.link)}
                         slug={work.slug}
                         inProgress={isInProgress(work.slug)}
                         priority={index < 3}

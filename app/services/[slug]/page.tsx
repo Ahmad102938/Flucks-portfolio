@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/structured-data";
 import { getWorks } from "@/lib/works";
 import { ALL_SERVICE_PAGES, SERVICE_PAGES, getServicePage, relatedServicePages } from "@/constants/service-pages";
-import { isInProgress } from "@/constants/projects";
+import { isIndexable } from "@/constants/projects";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { JsonLd } from "@/components/json-ld";
@@ -48,7 +48,7 @@ export default async function ServiceLandingPage({ params }: { params: Promise<{
     const works = await getWorks();
     const related = page.relatedProjects
         .map((slug) => works.find((work) => work.slug === slug))
-        .filter((work): work is NonNullable<typeof work> => !!work && !isInProgress(work.slug));
+        .filter((work): work is NonNullable<typeof work> => !!work && isIndexable(work.slug));
     const otherServices = relatedServicePages(page);
     const path = `/services/${page.slug}`;
 

@@ -23,6 +23,8 @@ export type LegalDocument = {
 };
 
 const LAST_UPDATED = "18 October 2026";
+/** The same date as LAST_UPDATED, machine-readable, for the sitemap. Change both together. */
+export const LEGAL_UPDATED_AT = "2026-10-18";
 const SITE_HOST = SITE_URL.replace(/^https?:\/\//, "");
 
 export const TERMS: LegalDocument = {
