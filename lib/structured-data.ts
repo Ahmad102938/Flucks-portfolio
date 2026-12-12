@@ -41,7 +41,7 @@ export const organizationSchema = () => [
             addressCountry: "IN",
         },
         areaServed: AREA_SERVED,
-        // The company's own profiles; personal accounts in the footer aren't the organisation
+        // The footer's social profiles plus any extras in content/owner-data.ts
         sameAs: Object.values(COMPANY_PROFILES).filter(Boolean),
         knowsAbout: [
             "Web development",

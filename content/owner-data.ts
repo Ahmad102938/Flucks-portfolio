@@ -1,3 +1,5 @@
+import { socialLinks } from "@/constants/footer";
+
 // Facts only the owner can supply. Every list here is safe to leave empty: the site renders
 // nothing for an empty entry, with no placeholder text and no made-up numbers. Fill an entry in
 // and its section appears on the next deploy.
@@ -43,8 +45,7 @@ export const TESTIMONIALS: Testimonial[] = [
         featured: true,
         rating: 5,
         name: "Atul",
-        // TODO(owner): Atul's role and company (shown under the quote); was "Project Team" on /works
-        role: "",
+        role: "Project Team",
         quote: "The moment it clicked for me was watching a group at a lounge send a birthday shout-out to their friend, then cheer when her song came on a few minutes later. That’s exactly what I’d imagined, and Flucks made it real. They never treated this like just another project. They asked questions I hadn’t thought of, pushed back when something wouldn’t work for users, and kept me updated without me having to chase them. The app feels simple, but I know how much went into making song requests, the queue, and DJ gifting all work live. I’m genuinely grateful I found this team.",
     },
     {
@@ -128,9 +129,7 @@ export const CONTACT = {
     // TODO(owner): a phone number for enquiries, if you want one listed
     phone: "",
     /** International format; shown as a WhatsApp link in the contact section */
-    // TODO(owner): confirm the WhatsApp number. "+91 9278388499" was in a commented-out block
-    // in components/ui/lets-connect.tsx; it isn't published until it's entered here.
-    whatsapp: "",
+    whatsapp: "+91 72608 49004",
     // TODO(owner): where Flucks is registered or based, e.g. city "Pune", region "Maharashtra"
     city: "",
     region: "",
@@ -138,12 +137,10 @@ export const CONTACT = {
     streetAddress: "",
 };
 
-/** The company's own profiles (not personal ones), for search engines' "sameAs" */
+/** Profiles search engines should tie to Flucks ("sameAs"): the footer's social links, plus any extras */
 export const COMPANY_PROFILES = {
-    github: "https://github.com/Flucks-Hub",
-    // TODO(owner): company pages, once they exist
-    linkedin: "",
-    x: "",
+    ...Object.fromEntries(socialLinks.map((link) => [link.label.toLowerCase(), link.href])),
+    // TODO(owner): any other profiles, e.g. an Instagram page
     instagram: "",
     /** e.g. a Clutch, GoodFirms or Google Business Profile listing */
     directory: "",
