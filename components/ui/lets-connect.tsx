@@ -328,6 +328,7 @@ export const LetsConnect = () => {
                                             ) : (
                                                 <>
                                                     <select
+                                                        aria-label="Country"
                                                         name="country"
                                                         value={formData.country}
                                                         onChange={handleChange}
@@ -397,6 +398,7 @@ export const LetsConnect = () => {
                                             ) : (
                                                 <>
                                                     <select
+                                                        aria-label="Project type"
                                                         name="projectType"
                                                         value={formData.projectType}
                                                         onChange={handleChange}
@@ -424,6 +426,7 @@ export const LetsConnect = () => {
                                         </label>
                                         <div className="relative">
                                             <select
+                                                aria-label="Number of pages"
                                                 name="numberOfPages"
                                                 value={formData.numberOfPages}
                                                 onChange={handleChange}
