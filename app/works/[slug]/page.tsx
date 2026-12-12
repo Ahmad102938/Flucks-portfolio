@@ -40,6 +40,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const metadata = pageMetadata({
         title: `${work.title}: ${work.category} Case Study`,
         description:
+            getProjectContent(work.slug)?.metaDescription ||
             getProjectContent(work.slug)?.summary ||
             (isInProgress(work.slug)
                 ? `${work.title} is currently in development at Flucks.`

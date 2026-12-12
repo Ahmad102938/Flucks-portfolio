@@ -17,6 +17,9 @@ export interface ServicePage {
     /** The page's main heading */
     headline: string;
     intro: string;
+    /** A longer explanation under its own heading (rendered before the FAQs). Uses the page's
+        main search phrase naturally; keep it specific to what Flucks actually does. */
+    overview: { heading: string; paragraphs: string[] };
     offerings: { title: string; description: string }[];
     process: { title: string; description: string }[];
     stack: string[];
@@ -44,14 +47,25 @@ const LOCATION_FAQ = {
 export const SERVICE_PAGES: ServicePage[] = [
     {
         slug: "web-development",
-        updatedAt: "2026-10-21",
+        updatedAt: "2026-12-12",
         name: "Web Development",
-        metaTitle: "Web Development Company in India & Worldwide",
+        metaTitle: "Custom Web Development Services · Next.js Experts",
         metaDescription:
-            "Full-stack web development from scratch: custom websites, web apps, redesigns and feature integrations, built by Flucks' engineers for clients in India and worldwide.",
-        headline: "Web development, engineered from scratch.",
+            "Custom web development services by Flucks: fast websites and full-stack web apps built from scratch in Next.js and React. Tell us what you need built.",
+        headline: "Custom web development, engineered from scratch.",
         intro:
-            "We design and build fast, search-friendly websites and web applications, from a first marketing site to a full-stack platform with dashboards, payments and integrations. Already live? We redesign, modernise and extend existing sites without starting over.",
+            "Flucks provides custom web development services: fast, search-friendly websites and full-stack web applications, from a first marketing site to a platform with dashboards, payments and integrations. Already live? We redesign, modernise and extend existing sites without starting over.",
+        // TODO(owner-review): overview copy drafted for SEO; check every sentence is accurate
+        overview: {
+            heading: "Web development services, built around your business",
+            paragraphs: [
+                "Most templates and page builders get you a website quickly, then get in the way. As a web development agency, we write the code ourselves, so the site or web app does exactly what your business needs: the pages, the flows, the admin tools and the integrations, without workarounds or plugins fighting each other.",
+                "For marketing and company websites, that means pages that load fast, are structured for search engines from day one and are easy for your team to update through a CMS. For web applications, it means a full stack built end to end: a React and Next.js frontend, a Node.js or Python backend, a PostgreSQL or Supabase database, authentication, roles and permissions, and the APIs that connect it to the tools you already use.",
+                "Every project starts with discovery: what the site or app needs to achieve, who uses it and what it has to connect to. We turn that into a written scope and a timeline before any code is written. During the build you see working software every week, not a big reveal at the end, and you can change priorities as you learn. A focused marketing site usually takes 3 to 6 weeks; a custom web application typically takes 2 to 4 months.",
+                "Design and engineering sit in the same team, so what you approve in the design is what ships. Performance, accessibility and technical SEO are part of the build rather than an afterthought, and when we hand over you get the source code, documentation and access to everything. If you'd rather not run it yourself, we keep it maintained and keep adding features as your business grows.",
+                "We've built web platforms such as Urban Guest, a PG and hostel discovery site with search, filters and enquiries, and Flenzo, an AI-assisted maintenance dispatch system with separate workspaces for every role. If you work with us from outside India, our page on hiring a web development company in India covers time zones, contracts and code ownership.",
+            ],
+        },
         offerings: [
             {
                 title: "Full-stack web apps",
@@ -119,14 +133,25 @@ export const SERVICE_PAGES: ServicePage[] = [
     },
     {
         slug: "mobile-app-development",
-        updatedAt: "2026-10-21",
+        updatedAt: "2026-12-12",
         name: "App Development",
-        metaTitle: "Mobile App Development Company: iOS & Android",
+        metaTitle: "iOS & Android App Development Company in India",
         metaDescription:
-            "iOS, Android and cross-platform app development by Flucks: new apps from scratch, app redesigns, feature integrations and long-term support, in India and worldwide.",
-        headline: "Mobile apps people keep coming back to.",
+            "Flucks is a mobile app development company in India building iOS, Android, Flutter and React Native apps from first prototype to store launch. Get a plan.",
+        headline: "Mobile app development for apps people come back to.",
         intro:
-            "We design and develop iOS, Android and cross-platform apps, from the first prototype to App Store and Play Store launch. Have an app already? We redesign it, add features, connect it to new services and keep it running smoothly.",
+            "Flucks is a mobile app development company in India designing and building iOS, Android and cross-platform apps, from the first prototype to App Store and Play Store launch. Have an app already? We redesign it, add features, connect it to new services and keep it running smoothly.",
+        // TODO(owner-review): overview copy drafted for SEO; check every sentence is accurate
+        overview: {
+            heading: "A mobile app development company that ships to both stores",
+            paragraphs: [
+                "A good app is more than screens. It needs a backend that keeps data in sync, notifications that arrive at the right time, offline behaviour that doesn't lose people's work and a release process that gets through App Store and Play Store review. We handle all of it as one team: UX and interface design, app development, the backend and APIs, and the store launch.",
+                "Most apps we build are cross-platform, with Flutter or React Native, so a single codebase ships to iOS and Android and every feature lands on both at once. When a product depends on deep device features, background audio, heavy offline use or the last bit of performance, we build natively instead. We'll recommend one or the other after looking at what your app actually needs, not out of habit.",
+                "We work in phases. First we agree the core flows and a clickable prototype, so you can test the idea before development starts. Then we build in short cycles, with test builds on your own phone every week. A focused first version typically takes 2 to 4 months, depending on features, integrations and the backend required, and you get a phased plan with milestones before we begin.",
+                "Launch isn't the end. We prepare the store listings, handle review requirements and manage releases, then stay on for OS updates, crash fixes, analytics and the next round of features. You own the source code and the store accounts, so you're never locked in.",
+                "Our app work includes Dreamblend, an iOS sleep and relaxation app with guided sleep experiences, ambient soundscapes and full offline playback, and a social music and nightlife app with live venue discovery, song requests and DJ gifting. If you're validating a new idea, see our MVP development service for how we scope a first release.",
+            ],
+        },
         offerings: [
             {
                 title: "Apps from scratch",
@@ -194,14 +219,25 @@ export const SERVICE_PAGES: ServicePage[] = [
     },
     {
         slug: "mvp-development",
-        updatedAt: "2026-10-21",
+        updatedAt: "2026-12-12",
         name: "MVP & Product Development",
-        metaTitle: "MVP Development Company for Startups",
+        metaTitle: "MVP Development Company in India for Startups",
         metaDescription:
-            "Turn your idea into a launch-ready MVP. Flucks scopes, designs and builds web apps, mobile apps and AI products for startups in India and worldwide.",
-        headline: "From idea to a product people can use.",
+            "Flucks is an MVP development company in India: we scope, design and build launch-ready web, mobile and AI MVPs for startups in 6 to 16 weeks. Talk to us.",
+        headline: "MVP development for startups, from idea to launch.",
         intro:
-            "We help founders and teams turn an idea into a working product: scoping the smallest version worth launching, designing it, building it properly and getting it in front of real users fast. Then we keep iterating with you as the product grows.",
+            "Flucks is an MVP development company for founders and startup teams. We scope the smallest version of your product worth launching, design it, build it properly and get it in front of real users fast, then keep iterating with you as the product grows.",
+        // TODO(owner-review): overview copy drafted for SEO; check every sentence is accurate
+        overview: {
+            heading: "How our MVP development agency works with founders",
+            paragraphs: [
+                "An MVP has one job: to find out, quickly and cheaply, whether real people want what you're building. That means the hard part isn't writing code, it's deciding what to leave out. As an MVP development agency we start every project with scoping workshops: who the first users are, the one problem the product must solve for them and the smallest set of features that proves it. You leave with a focused feature list, user flows and a realistic plan.",
+                "Next comes design, validated with a clickable prototype you can put in front of users or investors before committing to the full build. Then we build in weekly releases you can try yourself, adjusting priorities as we learn. Most MVPs we build take 6 to 16 weeks, depending on the platform and features, and we agree the scope and timeline in writing before we start.",
+                "An MVP is not a throwaway prototype. We build on proven foundations, such as Next.js, React Native or Flutter, Node.js and PostgreSQL or Supabase, so version one can grow into version two without a rewrite. If your product is built around AI, we design for it from day one: assistants, smart automation, recommendations and LLM features, with costs and accuracy you can measure.",
+                "You don't need a technical co-founder to start. Many of our projects begin with just an idea, and we act as your product team: product thinking, design, engineering and QA covered by people who work together daily, with one point of contact. After launch we stay on as your product partner, with analytics, feedback loops and regular releases.",
+                "We've taken products from idea to launch such as Flenzo, an AI-powered maintenance dispatch platform, Dreamblend, an iOS sleep app now on the App Store, and a social music app for live venues. As an MVP development company in India working with founders worldwide, we plan overlap hours with your time zone and keep every decision documented.",
+            ],
+        },
         offerings: [
             {
                 title: "Product discovery & scoping",
@@ -269,14 +305,25 @@ export const SERVICE_PAGES: ServicePage[] = [
     },
     {
         slug: "ai-automation",
-        updatedAt: "2026-10-21",
+        updatedAt: "2026-12-12",
         name: "AI Automation & Integration",
-        metaTitle: "AI Automation & Integration: Chatbots, RAG, Workflows",
+        metaTitle: "AI Integration & Automation Agency for Businesses",
         metaDescription:
-            "AI chatbots, RAG pipelines, AI agents and workflow automation that save your team hours. Flucks builds and integrates AI into your business, in India and worldwide.",
-        headline: "AI that does the work, built into how you work.",
+            "Flucks is an AI integration and automation agency: chatbots, RAG pipelines, AI agents and workflow automation built into how your team works. Book a call.",
+        headline: "AI integration and automation that does the work.",
         intro:
-            "We build AI into your products and operations: chatbots that answer from your own knowledge, RAG pipelines, AI agents and automated workflows that remove repetitive work. Whether you want to automate an existing process, improve a workflow or create an entirely new AI-driven one, we design it, build it and keep it reliable.",
+            "Flucks is an AI integration and automation agency. We build AI into your products and operations: chatbots that answer from your own knowledge, RAG pipelines, AI agents and automated workflows that remove repetitive work, then keep them accurate and reliable.",
+        // TODO(owner-review): overview copy drafted for SEO; check every sentence is accurate
+        overview: {
+            heading: "AI integration that fits the way your business already runs",
+            paragraphs: [
+                "Most businesses don't need an AI strategy deck, they need a few processes that stop eating their team's week. We start by mapping how work actually flows today: where people copy data between tools, answer the same questions, read documents to pull out a few fields or route requests by hand. Each step is ranked by time saved, so the first thing we automate is the one that pays back fastest.",
+                "From there we build what fits. Sometimes that's an AI chatbot or internal assistant that answers from your own documents. Sometimes it's a retrieval-augmented generation (RAG) pipeline over your files and databases, an AI agent that classifies and routes work, or a workflow in n8n, Make or custom code that connects your CRM, email, spreadsheets and internal tools. Often it's AI features added directly to your existing web or mobile app: smart search, summaries, generation, voice and recommendations.",
+                "AI only helps if it's dependable, so reliability is part of the build. We set up evaluation so you can see accuracy, add human approval for the steps that matter, handle errors and retries, and monitor cost as usage grows. For privacy we use access controls, data minimisation, providers that don't train on your data and self-hosted options when needed.",
+                "Already running automations that break or cost too much? We audit existing workflows, fix failures, cut running costs and extend them with new steps or AI capabilities rather than starting again.",
+                "Our AI work includes Flenzo, where an AI classification workflow reads maintenance reports, sets category and priority, starts SLA tracking and matches the right technician, and VideoLab, an AI content platform that generates multi-speaker podcasts with synthetic voices. For specific needs, see our AI chatbot development, RAG development and workflow automation services.",
+            ],
+        },
         offerings: [
             {
                 title: "AI chatbots & assistants",
@@ -348,14 +395,25 @@ export const SERVICE_PAGES: ServicePage[] = [
     },
     {
         slug: "product-design",
-        updatedAt: "2026-10-21",
+        updatedAt: "2026-12-12",
         name: "UI/UX & Product Design",
-        metaTitle: "UI/UX Design & Product Design Agency",
+        metaTitle: "UI/UX Design Agency in India for Web & Mobile Apps",
         metaDescription:
-            "UI/UX design for websites, mobile apps and SaaS products: research, wireframes, interface design, prototypes and design systems by Flucks, in India and worldwide.",
-        headline: "Design that makes products feel effortless.",
+            "Flucks is a UI/UX design agency in India: research, wireframes, interface design, prototypes and design systems for websites, apps and SaaS. See our work.",
+        headline: "UI/UX design that makes products feel effortless.",
         intro:
-            "We design websites, apps and software products that are clear, beautiful and easy to use, from research and user flows to polished interfaces and design systems. Because our designers work alongside our engineers, every design is built to be built.",
+            "Flucks is a UI/UX and product design agency designing websites, apps and software products that are clear, beautiful and easy to use, from research and user flows to polished interfaces and design systems. Because our designers work alongside our engineers, every design is built to be built.",
+        // TODO(owner-review): overview copy drafted for SEO; check every sentence is accurate
+        overview: {
+            heading: "UI/UX design from a team that also ships the product",
+            paragraphs: [
+                "Good design starts before anyone opens Figma. We begin by understanding your users, your market and the problem the product has to solve, then map the journeys people take and where they get stuck. That research turns into user flows and wireframes that make every path simple, and only then into high-fidelity interfaces, motion and interactive prototypes you can click through and test.",
+                "Because Flucks is a design and engineering team, our designers work next to the developers who will build what they draw. Designs are checked for feasibility as they're made, components map cleanly onto code and nothing gets lost in a hand-off between two companies. If you have your own developers, you get developer-ready Figma files and a design system or style guide; if you'd rather, our engineers build it.",
+                "For existing products we run UX audits: we review the website or app, find where users struggle or drop off, and redesign those parts while keeping what already works. That's usually faster and safer than a full redesign, and the improvements show up in the numbers sooner.",
+                "We design for the web and for mobile, across marketing sites, SaaS dashboards, consumer apps and internal tools. Examples include the calm, low-stimulation interface of Dreamblend, an iOS sleep app, the illustration-led audition platform for a campus organisation, and Urban Guest's property listings, built to make comparing stays easy.",
+                "When the design is ready to become a product, our web development and mobile app development teams take it from Figma to launch.",
+            ],
+        },
         offerings: [
             {
                 title: "UX research & strategy",
@@ -416,15 +474,26 @@ export const SERVICE_PAGES: ServicePage[] = [
 const FOCUS_PAGES: ServicePage[] = [
     {
         slug: "ai-chatbot-development",
-        updatedAt: "2026-10-21",
+        updatedAt: "2026-12-12",
         parent: "ai-automation",
         name: "AI Chatbot Development",
-        metaTitle: "AI Chatbot Development Company",
+        metaTitle: "AI Chatbot Development Company: Custom GPT Chatbots",
         metaDescription:
-            "Custom AI chatbots for websites, apps, WhatsApp and internal teams, trained on your own data. Flucks designs, builds and maintains them for clients in India and worldwide.",
-        headline: "AI chatbots that actually know your business.",
+            "Flucks is an AI chatbot development company building custom GPT chatbots that answer from your own data, on your website, app, WhatsApp or Slack. Start now.",
+        headline: "Custom AI chatbots that actually know your business.",
         intro:
-            "We build custom AI chatbots and assistants that answer from your own documents, products and policies, not from generic internet knowledge. Put one on your website, inside your app, on WhatsApp or in Slack, and hand conversations to a person whenever it should.",
+            "As an AI chatbot development company, Flucks builds custom AI chatbots and assistants that answer from your own documents, products and policies, not from generic internet knowledge. Put one on your website, inside your app, on WhatsApp or in Slack, and hand conversations to a person whenever it should.",
+        // TODO(owner-review): overview copy drafted for SEO; check every sentence is accurate
+        overview: {
+            heading: "What custom AI chatbot development involves",
+            paragraphs: [
+                "A generic chatbot can hold a conversation; a useful one knows your business. The difference is the data behind it. We connect the chatbot to your own content, such as help articles, product catalogues, policies, documents and databases, through a retrieval pipeline, so every answer comes from your material and can cite where it came from. When a question falls outside what it knows, it says so or hands the conversation to a person instead of guessing.",
+                "We start by defining the chatbot's job: answering support questions, qualifying leads, helping staff find internal knowledge or guiding customers through a process. Then we connect your data, design the conversation and hand-off rules, and build and test it against real questions before anyone outside your team sees it. A focused chatbot on your existing content usually takes 3 to 6 weeks, including testing; bots connected to several internal systems take longer.",
+                "One chatbot can run across your website widget, mobile app, WhatsApp Business, Slack, Teams or email, and can work in English, Hindi and other languages, by text or by voice. We choose the language model for your needs, whether OpenAI GPT models, other providers or open-source models, and keep your data private with providers that don't train on it or self-hosted options.",
+                "After launch we watch real conversations, measure where answers fall short and keep tuning the content, retrieval and prompts. You get analytics on what people ask, which helps you improve your product and documentation too.",
+                "Chatbots sit within our wider AI integration and automation work. If your main need is accurate answers over a large document collection, see our RAG development service.",
+            ],
+        },
         offerings: [
             {
                 title: "Customer support chatbots",
@@ -492,15 +561,26 @@ const FOCUS_PAGES: ServicePage[] = [
     },
     {
         slug: "rag-development",
-        updatedAt: "2026-10-21",
+        updatedAt: "2026-12-12",
         parent: "ai-automation",
         name: "RAG Pipeline Development",
-        metaTitle: "RAG Development: Pipelines & Knowledge Bases",
+        metaTitle: "RAG Development Services: Chat With Your Data",
         metaDescription:
-            "Retrieval-augmented generation (RAG) pipelines that let AI answer accurately from your documents and databases. Built, evaluated and maintained by Flucks' engineers.",
-        headline: "RAG pipelines that give AI the right answers.",
+            "RAG development services from Flucks: retrieval-augmented generation pipelines that let AI answer accurately, with sources, from your documents and data.",
+        headline: "RAG development: AI that answers from your own data.",
         intro:
-            "Retrieval-augmented generation lets an AI model look things up in your own documents and data before it answers. We engineer the whole pipeline: ingestion, chunking, embeddings, search, permissions and evaluation, so answers are accurate, cited and safe to put in front of customers or staff.",
+            "Our RAG development services give AI models accurate answers from your own documents and data. Retrieval-augmented generation lets a model look things up before it answers, and we engineer the whole pipeline: ingestion, chunking, embeddings, search, permissions and evaluation, so answers are accurate, cited and safe to put in front of customers or staff.",
+        // TODO(owner-review): overview copy drafted for SEO; check every sentence is accurate
+        overview: {
+            heading: "RAG development vs fine-tuning: why retrieval usually wins",
+            paragraphs: [
+                "When companies want AI to answer from their own knowledge, the first idea is often to fine-tune a model. For most question-answering use cases, retrieval-augmented generation is the better fit: the model stays general, and at question time it is given the most relevant passages from your documents to answer from. Your knowledge stays up to date the moment a document changes, answers can cite their source, and access permissions can be enforced per user. Fine-tuning still has its place for tone or specialised formats, and the two can be combined.",
+                "Building a demo RAG system takes an afternoon; building one that's reliable takes engineering. The quality of the answers depends far more on retrieval than on the model: how documents are cleaned and split, how they're embedded, whether keyword and vector search are combined, and how results are re-ranked. We tune each of these to your content, whether that's PDFs, Word files, websites, Notion, Google Drive, Confluence or databases, and keep the index in sync automatically.",
+                "We measure before we trust. Every pipeline we build comes with an evaluation set of real questions and expected answers, so accuracy is a number you can track, not a feeling. Permission-aware search makes sure people only get answers from documents they're allowed to see, and responses cite the exact document and section so they can be checked.",
+                "Already have a RAG system that gives wrong or vague answers? Usually the fix is in retrieval, not the model. We measure where it fails and fix retrieval first, then prompts and the model. For privacy, we can use providers that don't train on your data, deploy in your own cloud account or run open-source models fully self-hosted.",
+                "RAG often powers our AI chatbot development work and is part of our broader AI integration and automation services.",
+            ],
+        },
         offerings: [
             {
                 title: "Document ingestion",
@@ -568,15 +648,26 @@ const FOCUS_PAGES: ServicePage[] = [
     },
     {
         slug: "workflow-automation",
-        updatedAt: "2026-10-21",
+        updatedAt: "2026-12-12",
         parent: "ai-automation",
         name: "Workflow Automation",
-        metaTitle: "AI Workflow Automation Services",
+        metaTitle: "n8n Workflow Automation Agency: AI Automations",
         metaDescription:
-            "Automate repetitive work across your tools with AI workflows and agents: data entry, approvals, reports and more. Flucks builds, fixes and monitors automations worldwide.",
-        headline: "Automate the work your team shouldn't be doing.",
+            "Flucks is an n8n workflow automation agency: we automate data entry, approvals, reports and follow-ups across your tools with n8n, Make, Zapier and AI.",
+        headline: "n8n and AI workflow automation for busy teams.",
         intro:
-            "We find the repetitive, manual steps slowing your business down and automate them end to end, connecting your CRM, email, spreadsheets, databases and internal tools, with AI handling the parts that need judgement. New workflows, smarter versions of existing ones, or fixes for automations that keep breaking.",
+            "As a workflow automation agency, Flucks finds the repetitive, manual steps slowing your business down and automates them end to end with n8n, Make, Zapier or custom code, connecting your CRM, email, spreadsheets, databases and internal tools, with AI handling the parts that need judgement.",
+        // TODO(owner-review): overview copy drafted for SEO; check every sentence is accurate
+        overview: {
+            heading: "n8n, Make, Zapier or custom code: choosing the right automation",
+            paragraphs: [
+                "The best automation tool depends on the job. No-code platforms like n8n, Make and Zapier are quick to build with and easy to change, which makes them ideal for most business workflows. n8n is a strong choice when you want more control: it can be self-hosted, handles complex branching and custom code steps, and keeps running costs predictable at higher volumes. Custom code suits very high volumes, complex logic or strict data rules, and many projects combine both.",
+                "We start by mapping how work actually flows today and measuring the time each step takes, so you know the payoff in advance and automate the highest-value work first. Typical candidates are tasks that repeat often, follow clear rules or involve moving information between tools: data entry, lead routing, invoice processing, onboarding, reporting and follow-ups.",
+                "AI makes automation useful for work that used to need a person to read something. Invoices, forms, contracts, emails and resumes can be read, classified and turned into structured data automatically. AI agents can research, draft and decide across your systems, with a person approving the steps that matter. Daily summaries, alerts and reports can be assembled from your tools and delivered to email, Slack or WhatsApp.",
+                "Automations are only worth it if they keep running. We build in error handling, retries and alerts, document every workflow and monitor it after launch. Already running workflows that break? We audit them, repair the fragile parts, cut their running costs and add new steps or AI capabilities to what you already have.",
+                "Workflow automation is part of our AI integration and automation services. In VideoLab, for example, we automated multi-speaker podcast production with synthetic voices, removing the need for manual voice recording.",
+            ],
+        },
         offerings: [
             {
                 title: "Process mapping",
@@ -644,15 +735,26 @@ const FOCUS_PAGES: ServicePage[] = [
     },
     {
         slug: "website-redesign",
-        updatedAt: "2026-10-21",
+        updatedAt: "2026-12-12",
         parent: "web-development",
         name: "Website Redesign",
         metaTitle: "Website Redesign Services That Keep Your SEO",
         metaDescription:
-            "Website redesign and modernisation without losing search rankings: new design, faster pages and better conversions, delivered by Flucks for clients in India and worldwide.",
-        headline: "A new website, without losing what already works.",
+            "Website redesign services from Flucks: a faster, modern site that converts better, with URLs, redirects and SEO protected so rankings stay. Request an audit.",
+        headline: "Website redesign without losing what already works.",
         intro:
-            "We redesign outdated, slow or hard-to-update websites into fast, modern ones that convert better, while protecting your content, URLs and search rankings. Whether you need a visual refresh, a rebuild on a modern stack or both, we plan the move so nothing breaks on launch day.",
+            "Our website redesign services turn outdated, slow or hard-to-update websites into fast, modern ones that convert better, while protecting your content, URLs and search rankings. Whether you need a visual refresh, a rebuild on a modern stack or both, we plan the move so nothing important is lost.",
+        // TODO(owner-review): overview copy drafted for SEO; check every sentence is accurate
+        overview: {
+            heading: "Website redesign without losing your search rankings",
+            paragraphs: [
+                "The biggest risk in a redesign isn't the design, it's the move. Change URLs without redirects, drop page titles or lose structured data, and traffic can fall for months. So every redesign we run starts with an audit of the current site: design, speed, SEO, analytics and user behaviour, plus a full inventory of the pages that bring in visitors and enquiries.",
+                "From there we decide what the project actually needs. If the code and platform are sound, a visual redesign with clearer structure and messaging is enough. If the site is slow, hard to edit or built on an outdated template or page builder, rebuilding on a modern stack such as Next.js with a headless CMS usually costs less over time. We'll recommend one after the audit, and explain why.",
+                "During the rebuild we map every old URL to its new one, set up redirects and carry over metadata and structured data. Images, code and hosting are optimised so pages load fast and pass Google's Core Web Vitals. Messaging, calls to action and forms are reworked so more visitors turn into enquiries and sales. After launch we monitor Search Console and fix anything that slips.",
+                "Most redesigns take 4 to 10 weeks, depending on the number of pages, content migration and new features. We migrate your existing content and can add features during the redesign, such as bookings, payments, a blog or a client portal.",
+                "Website redesign is part of our web development services, and once the new site is live our website maintenance plans keep it fast and secure.",
+            ],
+        },
         offerings: [
             {
                 title: "Website & UX audit",
@@ -720,15 +822,26 @@ const FOCUS_PAGES: ServicePage[] = [
     },
     {
         slug: "website-maintenance",
-        updatedAt: "2026-10-21",
+        updatedAt: "2026-12-12",
         parent: "web-development",
         name: "Website Maintenance",
-        metaTitle: "Website & App Maintenance and Support Services",
+        metaTitle: "Website Maintenance Services & App Support Plans",
         metaDescription:
-            "Website and app maintenance plans: updates, security, backups, monitoring, speed fixes and new features. Flucks keeps your product healthy in India and worldwide.",
-        headline: "We keep your website and app running at their best.",
+            "Website maintenance services and app support from Flucks: updates, security patches, backups, monitoring, speed fixes and new features every month. Get started.",
+        headline: "Website maintenance that keeps your product at its best.",
         intro:
-            "Launching is the beginning. We look after websites, web apps and mobile apps after go-live, keeping them secure, fast and up to date, fixing issues before your users notice and shipping improvements every month. That includes products we didn't originally build.",
+            "Our website maintenance services look after websites, web apps and mobile apps after go-live, keeping them secure, fast and up to date, fixing issues before your users notice and shipping improvements every month. That includes products we didn't build.",
+        // TODO(owner-review): overview copy drafted for SEO; check every sentence is accurate
+        overview: {
+            heading: "What a website maintenance plan covers",
+            paragraphs: [
+                "Websites and apps don't stay healthy on their own. Frameworks and plugins release security fixes, hosting changes, third-party APIs update, and small issues pile up until something breaks at the worst moment. A maintenance plan means engineers who know your codebase are watching it and fixing problems early.",
+                "Every plan covers the essentials: software, framework and dependency updates with security fixes applied quickly and safely; uptime, error and performance monitoring with alerts; and regular, tested backups of code, content and databases with a clear plan to restore. On top of that come ongoing speed tuning, broken-link checks and technical SEO fixes to protect your search visibility, plus content updates, layout fixes and small improvements.",
+                "Plans can also include monthly development time for new pages, integrations and features, so the product keeps improving instead of slowly ageing. Response times are agreed in your plan, and critical problems like a site being down are treated as top priority. Often monitoring lets us fix them before you notice.",
+                "We maintain sites and apps we didn't build, too. We start with an audit of the code, hosting and security, fix anything urgent, then take over regular maintenance. For mobile apps we handle OS and library updates, crash fixes, store releases and new features for iOS and Android.",
+                "Website maintenance sits within our web development services. If your site needs more than upkeep, see our website redesign service.",
+            ],
+        },
         offerings: [
             {
                 title: "Updates & security patches",
@@ -796,45 +909,56 @@ const FOCUS_PAGES: ServicePage[] = [
     },
     {
         slug: "web-development-company-india",
-        updatedAt: "2026-10-21",
+        updatedAt: "2026-12-12",
         parent: "web-development",
         name: "Development Company in India",
-        metaTitle: "Web & App Development Company in India",
+        metaTitle: "Offshore Web & App Development Company in India",
         metaDescription:
-            "Flucks is a web, app and AI development company in India: a team of designers and engineers building websites, mobile apps, MVPs and AI automation for global clients.",
-        headline: "A web and app development company in India, built for global standards.",
+            "Hiring a web development company in India? Flucks works with clients in the US, UK, Europe and Middle East: overlap hours, clear contracts, you own the code.",
+        headline: "A web and app development company in India for global teams.",
         intro:
-            "Flucks is a design and engineering studio in India building websites, web apps, mobile apps, MVPs and AI automation for startups and businesses in India and around the world. You get a dedicated team of designers and engineers, clear communication in your time zone and the quality bar of a top product studio, at India's cost advantage.",
+            "Flucks is a web and app development company in India working with startups and businesses around the world. You get a dedicated team of designers and engineers, clear communication with overlap in your time zone and the quality bar of a top product studio, at India's cost advantage.",
+        // TODO(owner-review): overview copy drafted for SEO; check every sentence is accurate
+        overview: {
+            heading: "Why hire a web development company in India, and how to do it well",
+            paragraphs: [
+                "India has one of the world's deepest pools of software engineers, and costs are lower than in the US or Europe. That advantage only holds if the work is reliable, which is why the way you hire matters more than the country. Individual freelancers can be excellent, but a project then depends on one person's availability. Working with a structured studio gives you India's cost advantage with the process, accountability and continuity of a proper team.",
+                "Distance is mostly a communication problem, and it's solved with routine. Before a project starts we agree overlap hours with your team, whether you're in the UK, Europe, the US or the Middle East, plus a cadence of calls and demos. Progress, decisions and documentation live in shared tools, so you always know where things stand without chasing anyone, and you see working software every week.",
+                "Contracts should be boring and clear. You get a written scope and estimate before committing, either as a fixed-scope proposal or a monthly team estimate. Once the project is paid for, you own the source code, designs and all project assets, and we're happy to sign an NDA before we start. At handover you get the code, documentation and access to every account.",
+                "We cover the full range of work a growing product needs: custom web development, mobile app development for iOS and Android, MVP development for new products, AI chatbots, RAG pipelines and workflow automation, and UI/UX design. Our projects include Urban Guest, Flenzo, Dreamblend and a social music app, each designed and built end to end by the same team.",
+                "If you're comparing development partners in India, ask each one how they handle time zones, who owns the code and what happens if a key person leaves. We're glad to answer all three on a first call.",
+            ],
+        },
         offerings: [
             {
-                title: "Websites & web apps",
+                title: "Dedicated team",
                 description:
-                    "Custom websites, full-stack web applications, dashboards and portals built from scratch or improved from what you have.",
+                    "Designers, frontend and backend engineers and QA who work together daily, with one point of contact, not a chain of freelancers.",
             },
             {
-                title: "Mobile apps",
+                title: "Fixed scope or monthly team",
                 description:
-                    "iOS, Android and cross-platform apps with React Native or Flutter, from first version to store launch and beyond.",
+                    "A fixed-scope proposal for well-defined projects, or a monthly team for ongoing product work, so you know the cost before committing.",
             },
             {
-                title: "MVPs for startups",
+                title: "Time-zone overlap",
                 description:
-                    "Launch-ready first versions of your product, scoped tightly and built to scale.",
+                    "Overlap hours agreed with your team, regular video calls and demos, and progress you can check in shared tools at any time.",
             },
             {
-                title: "AI & automation",
+                title: "You own the code",
                 description:
-                    "AI chatbots, RAG pipelines and workflow automation integrated into your products and operations.",
+                    "Once the project is paid for, the source code, designs and all project assets are yours, and we can sign an NDA before we start.",
             },
             {
-                title: "UI/UX design",
+                title: "Written scope & documentation",
                 description:
-                    "Research-led interface design and design systems from a team that also builds what it designs.",
+                    "Scope, milestones, decisions and handover documentation kept in writing, so nothing depends on memory or one person.",
             },
             {
-                title: "Dedicated team & support",
+                title: "Long-term support",
                 description:
-                    "Long-term engineering partnership for maintenance, new features and scaling, with the same people throughout.",
+                    "Maintenance, new features and scaling after launch, with the same people who built it.",
             },
         ],
         process: [

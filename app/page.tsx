@@ -91,11 +91,11 @@ export default function Page() {
 
             <div className="space-y-3">
               <h1 className="text-[2.5rem] font-semibold leading-[1.05] tracking-tight text-slate-50 sm:text-[3.1rem] md:text-[3.6rem]">
-                <span className="block">Web, app & AI products.</span>
+                <span className="block">Web, app & AI products.</span>{" "}
                 <span className="block text-slate-300">Built with precision.</span>
               </h1>
               <p className="mx-auto max-w-xl text-sm text-slate-300/90 md:text-[0.97rem]">
-                A team of designers and engineers delivering web & app experiences, AI automation, and workflow integrations — with obsessive attention to detail.
+                A web, app & AI development agency in India: designers and engineers delivering websites, apps and AI automation — with obsessive attention to detail.
               </p>
             </div>
 

@@ -26,6 +26,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         entry("/works", latest(PAGE_UPDATED_AT.works, ...workDates)),
         ...works.map((work, i) => entry(`/works/${work.slug}`, workDates[i])),
         entry("/about", PAGE_UPDATED_AT.about),
-        ...LEGAL_DOCUMENTS.map((doc) => entry(`/${doc.slug}`, LEGAL_UPDATED_AT)),
+        ...LEGAL_DOCUMENTS.map((doc) => entry(`/${doc.slug}`, LEGAL_UPDATED_AT[doc.slug])),
     ];
 }

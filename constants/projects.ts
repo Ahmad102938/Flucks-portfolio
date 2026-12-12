@@ -18,6 +18,12 @@ export interface GalleryItem {
 }
 
 export interface ProjectContent {
+    // ---- Search & listing -------------------------------------------------------------------
+    /** Replaces Cloudinary's category everywhere it's shown, e.g. "iOS App Development" */
+    category?: string;
+    /** Google result snippet for the case study, 140 to 160 characters. Falls back to the summary. */
+    metaDescription?: string;
+
     // ---- Opening ----------------------------------------------------------------------------
     /** One or two sentences under the title: what the project is and who it's for */
     summary: string;
@@ -65,6 +71,8 @@ export interface ProjectContent {
 // One entry per Cloudinary project (key = Cloudinary slug). Fill in what you have.
 export const PROJECTS: Record<string, ProjectContent> = {
     dreamblend: {
+        category: "iOS App Development",
+        metaDescription: "Dreamblend case study: an iOS sleep app with guided sleep, ambient soundscapes and offline playback, designed and built by Flucks. See how we built it.",
         summary: "A thoughtfully crafted iOS sleep and relaxation app that combines guided sleep experiences, immersive ambient soundscapes, and personalized presets to make winding down effortless.",
         heroMedia: { type: "image", url: "" },
         liveUrl: "https://apps.apple.com/in/app/dreamblend-fall-asleep-fast/id6745869591",
@@ -119,6 +127,8 @@ export const PROJECTS: Record<string, ProjectContent> = {
         testimonial: { quote: "Working with Flucks on Dreamblend was one of the best decisions I made for this project. I came to them with a very personal idea: an app that helps people fall asleep faster, shaped by my own struggle with insomnia. They understood the vision from day one. Flucks managed every part of Dreamblend with clear communication and structure, designed a calm, creative bedtime experience, and built it with real technical skill, so the app runs smoothly offline and launched without a hitch. I highly recommend them.", name: "Tanmay Kumar", role: "Founder, Dreamblend (Nemnite Studios)" },
     },
     flenzo: {
+        category: "AI Platform Development",
+        metaDescription: "Flenzo case study: an AI maintenance dispatch platform that classifies issues, matches technicians and tracks SLAs, built by Flucks. See the full story.",
         summary: "An AI-powered maintenance dispatch platform that transforms everyday issue reporting into intelligent ticket routing, provider matching, and faster resolutions — all through one streamlined workflow.",
         heroMedia: { type: "image", url: "/assets/workAsset/flenzo-ai-maintenance-dispatch-1.webp" },
         liveUrl: "", // uses Cloudinary's link (smart-routing-system.vercel.app). TODO(owner-review): confirm
@@ -172,6 +182,8 @@ export const PROJECTS: Record<string, ProjectContent> = {
         testimonial: { quote: "“Flucks turned a complex AI dispatch system into a clean, intuitive product, with organised project management, standout creative design, and the technical skill to make every role and workflow run smoothly.", name: "Aryan Raj", role: "Independent Entrepreneur:" },
     },
     "urban-guest": {
+        category: "Web Development",
+        metaDescription: "Urban Guest case study: a PG and hostel discovery website with search, filters and enquiries, designed and built by Flucks. See how it came together.",
         summary: "A modern accommodation discovery platform that helps students and working professionals explore PGs and hostels, compare pricing, discover amenities, and find a place that feels like home.",
         heroMedia: { type: "image", url: "/assets/workAsset/urban-guest-pg-hostel-platform-1.webp" },
         liveUrl: "https://urbanguest.in",
@@ -225,6 +237,8 @@ export const PROJECTS: Record<string, ProjectContent> = {
         testimonial: { quote: "I had a clear idea of what I wanted for Urban Guest, and Flucks turned it into something even better. They listened, asked the right questions, and stayed involved at every step. The website feels welcoming and trustworthy, which matters a lot when people are looking for a place to live. It’s been a genuine pleasure working with them.", name: "Vikash Kumar", role: "Founder, UrbanGuest Pune" },
     },
     "videolab": {
+        category: "AI Automation",
+        metaDescription: "VideoLab case study: an AI content platform for multi-speaker podcasts with synthetic voices and video creation, built by Flucks. See how it works.",
         summary: "An AI-powered content creation platform that transforms ideas into engaging audio and video experiences, combining multi-speaker podcast generation with synthetic voices and streamlined video creation.",
         heroMedia: { type: "image", url: "" },
         liveUrl: null, // Cloudinary's link is a placeholder (google.com). TODO(owner): real URL, if public
@@ -284,6 +298,8 @@ export const PROJECTS: Record<string, ProjectContent> = {
         testimonial: { quote: "Honestly, I wasn’t sure multi-speaker AI podcasts could sound this natural, until Flucks built VideoLab. They took on a technically demanding idea, using Amazon Polly to generate conversations between multiple synthetic voices alongside avatar video creation, and made it feel effortless for the user. What impressed me most was how they solved problems before I even noticed them. Sharp engineering, thoughtful design, and a team that cares about getting it right.", name: "Project Team", role: "VideoLab" },
     },
     registration: {
+        category: "Website Development",
+        metaDescription: "Case study: an audition and registration platform for a campus organisation, designed and built by Flucks in 15 days. See how we built the project.",
         summary: "A thoughtfully designed audition platform for the Centre for Cognitive Activities, making it easier for students to explore teams, discover opportunities, and become part of a thriving campus community.",
         heroMedia: { type: "image", url: "/assets/workAsset/registration-audition-platform-1.webp" },
         liveUrl: "https://audition.flucks.in/",
@@ -342,6 +358,8 @@ export const PROJECTS: Record<string, ProjectContent> = {
         testimonial: { quote: "", name: "", role: "" },
     },
     "music-streaming": {
+        category: "Mobile App Development",
+        metaDescription: "Music streaming case study: a social app for live music venues with song requests, DJ gifting and shout-outs, built by Flucks. See how we built it.",
         summary: "A social music and nightlife platform that brings live music venues, interactive DJ experiences, and personalized song requests together - turning every outing into a shared musical experience.",
         heroMedia: { type: "image", url: "" },
         liveUrl: "",
@@ -411,12 +429,12 @@ export const PROJECTS: Record<string, ProjectContent> = {
 export type ProjectStatus = "published" | "in-progress";
 
 export const PROJECT_STATUS: Record<string, { status: ProjectStatus; updatedAt: string }> = {
-    dreamblend: { status: "published", updatedAt: "2026-10-21" },
-    flenzo: { status: "published", updatedAt: "2026-10-21" },
-    "urban-guest": { status: "published", updatedAt: "2026-10-21" },
-    videolab: { status: "published", updatedAt: "2026-10-21" },
-    registration: { status: "published", updatedAt: "2026-10-21" },
-    "music-streaming": { status: "published", updatedAt: "2026-10-21" },
+    dreamblend: { status: "published", updatedAt: "2026-12-12" },
+    flenzo: { status: "published", updatedAt: "2026-12-12" },
+    "urban-guest": { status: "published", updatedAt: "2026-12-12" },
+    videolab: { status: "published", updatedAt: "2026-12-12" },
+    registration: { status: "published", updatedAt: "2026-12-12" },
+    "music-streaming": { status: "published", updatedAt: "2026-12-12" },
     "acure-xpress": { status: "in-progress", updatedAt: "2026-10-21" },
     "beyond-bell": { status: "in-progress", updatedAt: "2026-10-21" },
 };

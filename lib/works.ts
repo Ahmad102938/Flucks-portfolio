@@ -1,6 +1,7 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
 import cloudinary from "@/lib/cloudinary";
+import { getProjectContent } from "@/constants/projects";
 
 export interface WorkItem {
     id: string;
@@ -45,11 +46,14 @@ const fetchWorks = unstable_cache(
                 resource.metadata?.title ||
                 "Untitled Project";
 
+            const slug = resource.context?.custom?.slug || slugify(title);
             return {
                 id: resource.public_id,
                 title,
-                slug: resource.context?.custom?.slug || slugify(title),
+                slug,
+                // constants/projects.ts can correct Cloudinary's wording (e.g. "Ios Development")
                 category:
+                    getProjectContent(slug)?.category ||
                     resource.context?.custom?.category ||
                     resource.context?.category ||
                     resource.metadata?.category ||
