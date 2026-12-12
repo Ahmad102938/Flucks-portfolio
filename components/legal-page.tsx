@@ -6,6 +6,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { LegalToc } from "@/components/legal-toc";
 import { CONTACT_EMAIL } from "@/constants/site";
 import { LEGAL_DOCUMENTS, type LegalDocument } from "@/constants/legal";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbSchema } from "@/lib/structured-data";
 
 /** Turns the contact email inside a sentence into a mailto link. */
 const withEmailLink = (text: string) => {
@@ -30,6 +32,7 @@ export const LegalPage = ({ doc }: { doc: LegalDocument }) => {
 
     return (
         <main className="relative min-h-screen bg-black text-slate-100 selection:bg-cyan-500/30">
+            <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: doc.title, path: `/${doc.slug}` }])} />
             <SiteHeader />
 
             {/* Hero */}

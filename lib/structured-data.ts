@@ -1,16 +1,20 @@
 // schema.org structured data (JSON-LD). It tells search engines in a machine-readable way who
 // Flucks is, what each service is, and how pages relate, which can earn richer search results.
 
-import { CONTACT_EMAIL, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/constants/site";
+import { CONTACT_EMAIL, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/constants/site";
 import { socialLinks } from "@/constants/footer";
 import { ALL_SERVICE_PAGES, type ServicePage } from "@/constants/service-pages";
 
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 const absolute = (path: string) => (path.startsWith("http") ? path : `${SITE_URL}${path}`);
 
+// The markets Flucks works with (see the "Do you work with clients outside India?" FAQ)
 const AREA_SERVED = [
     { "@type": "Country", name: "India" },
-    { "@type": "Place", name: "Worldwide" },
+    { "@type": "Country", name: "United Arab Emirates" },
+    { "@type": "Country", name: "United Kingdom" },
+    { "@type": "AdministrativeArea", name: "European Union" },
+    { "@type": "Country", name: "United States" },
 ];
 
 /** The studio itself, plus the website. Rendered once in the root layout. */
@@ -21,10 +25,11 @@ export const organizationSchema = () => [
         "@id": ORGANIZATION_ID,
         name: SITE_NAME,
         url: SITE_URL,
-        logo: absolute("/assets/logo3.png"),
+        logo: { "@type": "ImageObject", url: absolute("/assets/logo3.png") },
         image: absolute("/opengraph-image"),
         email: CONTACT_EMAIL,
         description: SITE_DESCRIPTION,
+        slogan: SITE_TAGLINE,
         address: { "@type": "PostalAddress", addressCountry: "IN" },
         areaServed: AREA_SERVED,
         sameAs: socialLinks.map((link) => link.href),

@@ -6,6 +6,8 @@ import { Testimonials } from "@/components/testimonials";
 import { ReviewsShowcase } from "@/components/reviews-showcase";
 import { WorksGrid, WorksHeading } from "@/components/works/works-grid";
 import { getWorks } from "@/lib/works";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbSchema } from "@/lib/structured-data";
 
 export const revalidate = 3600;
 
@@ -24,6 +26,7 @@ export default async function WorksPage() {
 
     return (
         <div className="min-h-screen bg-black pt-32 text-white sm:pt-40">
+            <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Works", path: "/works" }])} />
             <SiteHeader />
             <div className="container mx-auto px-4 mb-24 sm:px-6 md:mb-32 lg:px-8 lg:mb-40">
                 {/* Header Section */}
