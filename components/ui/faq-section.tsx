@@ -3,48 +3,16 @@
 import React, { useRef, useState } from "react";
 import {
     motion,
-    AnimatePresence,
     useReducedMotion,
     useScroll,
     useSpring,
     useTransform,
 } from "motion/react";
 import { cn } from "@/lib/utils";
+import { HOME_FAQS } from "@/constants/home-faqs";
 
-const FAQS = [
-    {
-        q: "How do I get started with Flucks?",
-        a: "Simply reach out through our contact form or book a discovery call. We’ll discuss your goals, timeline, and how we can help elevate your brand."
-    },
-    {
-        q: "How involved do I need to be during the project?",
-        a: "We believe in collaboration but respect your time. We’ll need your input during key checkpoints — strategy, design approval, and content—but we handle the heavy lifting."
-    },
-    {
-        q: "How long does it take to build a website?",
-        a: "Timelines vary by scope. A typical comprehensive website project takes 4–6 weeks from kickoff to launch, including design, development, and testing."
-    },
-    {
-        q: "Do you provide support after the website is launched?",
-        a: "Yes. We include complimentary minor updates and essential support for the first year after launch. After that, we offer flexible post-launch support packages to keep your website secure, updated, and performing at its best."
-    },
-    {
-        q: "Do you create responsive and eCommerce websites?",
-        a: "Absolutely. Mobile-first design is standard for us, and we specialize in building robust, scalable eCommerce solutions tailored to your products."
-    },
-    {
-        q: "Do you offer AI integration services?",
-        a: "Yes. We integrate AI into websites, apps, and internal systems — including chatbots, AI assistants, recommendation engines, and custom AI features tailored to your business needs."
-    },
-    {
-        q: "What kind of AI solutions can you build?",
-        a: "We build AI-powered chatbots, workflow automations, AI assistants, recommendation systems, document processing tools, and custom AI-driven products designed to solve real business problems."
-    },
-    {
-        q: "Can we order multiple services or products at the same time?",
-        a: "Yes. You can combine multiple services and products into a single project or package. We’ll help you structure a bundled solution that fits your goals, timeline, and budget."
-    }
-];
+// Shared with the FAQPage structured data on the home page, so the two can't drift apart
+const FAQS = HOME_FAQS;
 
 // Soft spring over the scroll position: rows ease into place instead of tracking the wheel 1:1
 const SCROLL_SPRING = { stiffness: 140, damping: 22, mass: 0.5 };
@@ -121,6 +89,8 @@ export const FaqSection = () => {
                                 >
                                     <button
                                         onClick={() => toggleFaq(index)}
+                                        aria-expanded={isOpen}
+                                        aria-controls={`faq-answer-${index}`}
                                         className="flex items-center justify-between w-full p-4 md:p-6 text-left"
                                     >
                                         <div className="flex items-center gap-4 md:gap-6">
@@ -146,12 +116,14 @@ export const FaqSection = () => {
                                         </div>
                                     </button>
 
-                                    <AnimatePresence>
-                                        {isOpen && (
-                                            <motion.div
-                                                initial={{ height: 0, opacity: 0 }}
-                                                animate={{ height: "auto", opacity: 1 }}
-                                                exit={{ height: 0, opacity: 0 }}
+                                    {/* Always rendered so the answer is in the page HTML (search engines, FAQ markup);
+                                        closed answers collapse to zero height inside the row's overflow-hidden */}
+                                    <motion.div
+                                                id={`faq-answer-${index}`}
+                                                aria-hidden={!isOpen}
+                                                inert={!isOpen}
+                                                initial={false}
+                                                animate={isOpen ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
                                                 transition={{ duration: 0.3, ease: "easeInOut" }}
                                             >
                                                 <div className="px-4 md:px-6 pb-6 pl-12 md:pl-[3.5rem] pt-0">
@@ -160,8 +132,6 @@ export const FaqSection = () => {
                                                     </p>
                                                 </div>
                                             </motion.div>
-                                        )}
-                                    </AnimatePresence>
                                 </div>
                             </ScrollPop>
                         );
