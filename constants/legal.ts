@@ -18,6 +18,8 @@ export type LegalDocument = {
     label: string;
     title: string;
     summary: string;
+    /** Google result snippet (140 to 160 characters) when the summary doesn't fit; defaults to the summary */
+    metaDescription?: string;
     lastUpdated: string;
     sections: LegalSection[];
 };
@@ -107,6 +109,8 @@ export const PRIVACY: LegalDocument = {
     slug: "privacy",
     label: "Privacy Policy",
     title: "Privacy Policy",
+    metaDescription:
+        "How Flucks handles your data: we only collect what you send through the contact form, use no advertising trackers or analytics cookies and never sell data.",
     summary:
         "What we collect, why, and who else sees it. We collect very little: only what you send us through the contact form. No advertising trackers, no analytics cookies, and we never sell your data.",
     lastUpdated: LAST_UPDATED,
@@ -180,6 +184,8 @@ export const LEGAL_NOTICE: LegalDocument = {
     slug: "legal",
     label: "Legal",
     title: "Legal Notice",
+    metaDescription:
+        "Legal notice for flucks.in: who runs this website, the Flucks design and engineering studio in India, and how to contact us about the site or our services.",
     summary: "Who runs this website and how to reach us.",
     lastUpdated: LAST_UPDATED,
     sections: [
@@ -223,6 +229,8 @@ export const CREDITS: LegalDocument = {
     slug: "credits",
     label: "Credits",
     title: "Credits",
+    metaDescription:
+        "Credits for flucks.in: the open-source software, fonts and third-party imagery behind the Flucks website, designed and built in-house by our team. Thank you.",
     summary:
         "This site was designed and built in-house by Flucks, on the shoulders of some excellent open-source work. Thank you to everyone below.",
     lastUpdated: CREDITS_UPDATED,
