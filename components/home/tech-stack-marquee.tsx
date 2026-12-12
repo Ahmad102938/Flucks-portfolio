@@ -6,8 +6,12 @@ export const TechStackMarquee = ({ items }: { items: Array<{ name: string; src: 
   <InfiniteMarquee
     items={items}
     itemClassName="gap-20 px-4"
-    renderItem={(item) => (
-      <div className="flex items-center gap-4 opacity-80 hover:opacity-100 transition-opacity duration-300">
+    renderItem={(item, index) => (
+      // The marquee repeats the list to loop seamlessly; only the first copy is read out
+      <div
+        aria-hidden={index >= items.length || undefined}
+        className="flex items-center gap-4 opacity-80 hover:opacity-100 transition-opacity duration-300"
+      >
         <img
           src={item.src}
           alt={item.name}

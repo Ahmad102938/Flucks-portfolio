@@ -42,7 +42,7 @@ export const ProjectCTA = () => {
                                 <div key={i} className="relative w-12 h-12 rounded-full border-2 border-zinc-900 overflow-visible bg-zinc-800">
                                     <Image
                                         src={`/assets/team/avatar-1.png`} // Using specific dummy image as requested
-                                        alt="Team"
+                                        alt=""
                                         fill
                                         className="object-cover rounded-full"
                                         onError={(e) => {

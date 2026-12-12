@@ -51,11 +51,11 @@ export const Mission = () => {
                         transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
                         className="relative aspect-[4/5] w-full md:w-[90%] md:translate-y-12"
                     >
-                        {/* Placeholder Image 1 */}
+                        {/* Real project work (VideoLab) */}
                         <div className="w-full h-full bg-zinc-900 rounded-lg overflow-hidden relative grayscale hover:grayscale-0 transition-[filter] duration-700">
                             <Image
                                 src="/assets/featuredWork/videoLabA4.webp"
-                                alt="Office Culture"
+                                alt="VideoLab AI video platform pages designed and built by Flucks"
                                 fill
                                 className="object-cover"
                                 sizes="(max-width: 768px) 100vw, 50vw"
@@ -70,11 +70,11 @@ export const Mission = () => {
                         transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
                         className="relative aspect-[4/3] w-full mt-12 md:mt-0"
                     >
-                        {/* Placeholder Image 2 */}
+                        {/* Real project work (Urban Guest) */}
                         <div className="w-full h-full bg-zinc-900 rounded-lg overflow-hidden relative grayscale hover:grayscale-0 transition-[filter] duration-700">
                             <Image
-                                src="/assets/featuredWork/aset2.webp"
-                                alt="Team Collaboration"
+                                src="/assets/workAsset/urban-guest-pg-hostel-platform-2.webp"
+                                alt="Urban Guest website home page designed and built by Flucks"
                                 fill
                                 className="object-cover"
                                 sizes="(max-width: 768px) 100vw, 50vw"

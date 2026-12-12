@@ -74,7 +74,7 @@ const DiscoveryFirstCard = () => {
                     <Image
                         src="/assets/ourApproach/discovery/aset10.webp"
                         sizes="(max-width: 768px) 60vw, 35vw"
-                        alt="Discovery Wireframe"
+                        alt=""
                         fill
                         className="object-contain object-bottom"
                     />
@@ -85,7 +85,7 @@ const DiscoveryFirstCard = () => {
                     <Image
                         src="/assets/ourApproach/discovery/aset11.webp"
                         sizes="(max-width: 768px) 60vw, 35vw"
-                        alt="Discovery Data"
+                        alt=""
                         fill
                         className="object-contain object-bottom"
                     />
@@ -97,7 +97,7 @@ const DiscoveryFirstCard = () => {
                         <Image
                             src="/assets/ourApproach/discovery/aset8.webp"
                             sizes="(max-width: 768px) 100vw, 60vw"
-                            alt="Discovery Process"
+                            alt=""
                             fill
                             className="object-contain object-bottom drop-shadow-2xl"
                         />
@@ -239,7 +239,7 @@ const ConversionCard = () => {
                     <Image
                         src="/assets/ourApproach/statistic.webp"
                         sizes="(max-width: 768px) 120vw, 50vw"
-                        alt="Conversion Statistics"
+                        alt=""
                         fill
                         className="object-cover opacity-80 transition-opacity duration-500 group-hover:opacity-100"
                     />
@@ -378,11 +378,11 @@ export const OurApproach = () => {
                             {/* Table Body */}
                             <div className="flex flex-col">
                                 {[
-                                    { title: "Completed rental management system for Urban Guest", date: "05 January 2026", img: "aset.webp" },
-                                    { title: "Completed real estate project with Urban Guest", date: "17 December 2025", img: "aset2.webp" },
-                                    { title: "Completed eCommerce project with React Native", date: "18 October 2025", img: "aset3.webp" },
-                                    { title: "Created MCP server for a notes application", date: "25 July 2025", img: "aset5.webp" },
-                                    { title: "Completed AI podcast automation with LangChain", date: "10 June 2025", img: "aset6.webp" },
+                                    { title: "Completed rental management system for Urban Guest", date: "05 January 2026", img: "/assets/workAsset/urban-guest-pg-hostel-platform-1.webp" },
+                                    { title: "Completed real estate project with Urban Guest", date: "17 December 2025", img: "/assets/workAsset/urban-guest-pg-hostel-platform-3.webp" },
+                                    { title: "Completed eCommerce project with React Native", date: "18 October 2025", img: "/assets/ourApproach/RecentEvents/aset3.webp" } /* TODO(owner): replace with a real screen of this project */,
+                                    { title: "Created MCP server for a notes application", date: "25 July 2025", img: "/assets/ourApproach/RecentEvents/aset5.webp" } /* TODO(owner): replace with a real screen of this project */,
+                                    { title: "Completed AI podcast automation with LangChain", date: "10 June 2025", img: "/assets/workAsset/videolab-ai-video-podcast-studio-1.webp" },
                                 ].map((item, i) => (
                                     <div key={i} className="group/row grid grid-cols-12 gap-4 py-4 border-b border-white/5 items-center hover:bg-white/5 transition-colors duration-300 rounded-lg px-2 -mx-2">
                                         {/* Title Column */}
@@ -406,9 +406,9 @@ export const OurApproach = () => {
                                         <div className="col-span-2 flex justify-end">
                                             <div className="relative w-12 h-8 md:w-16 md:h-10 rounded overflow-hidden border border-white/10 group-hover/row:border-white/20 transition-colors">
                                                 <Image
-                                                    src={`/assets/ourApproach/RecentEvents/${item.img}`}
+                                                    src={item.img}
                                                     sizes="64px"
-                                                    alt={item.title}
+                                                    alt=""
                                                     fill
                                                     className="object-cover"
                                                 />
