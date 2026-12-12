@@ -1,6 +1,5 @@
 // Questions and answers in the home page FAQ section (components/ui/faq-section.tsx).
 // The same list feeds the page's FAQPage structured data, so edit answers here only.
-// TODO(owner-review): "4–6 weeks" for a website here vs "3 to 6 weeks" on /services/web-development.
 
 export const HOME_FAQS: { q: string; a: string }[] = [
     {
@@ -13,7 +12,7 @@ export const HOME_FAQS: { q: string; a: string }[] = [
     },
     {
         q: "How long does it take to build a website?",
-        a: "Timelines vary by scope. A typical comprehensive website project takes 4–6 weeks from kickoff to launch, including design, development, and testing."
+        a: "Timelines vary by scope. A typical comprehensive website project takes 3 to 5 weeks from kickoff to launch, including design, development, and testing."
     },
     {
         q: "Do you provide support after the website is launched?",

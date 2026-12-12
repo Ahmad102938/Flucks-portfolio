@@ -41,7 +41,7 @@ const TEAM_FAQ = {
 const LOCATION_FAQ = {
     question: "Do you work with clients outside India?",
     answer:
-        "Yes. We're based in India and work with clients across India and worldwide, including the US, UK, Europe and the Middle East. We plan overlap hours with your time zone and keep everything documented, so distance never slows the work down.",
+        "Yes. We're based in India and work remotely, so we take on projects from the US, UK, Europe and the Middle East as well as India. We plan overlap hours with your time zone and keep everything documented, so distance never slows the work down.",
 };
 
 export const SERVICE_PAGES: ServicePage[] = [
@@ -61,7 +61,7 @@ export const SERVICE_PAGES: ServicePage[] = [
             paragraphs: [
                 "Most templates and page builders get you a website quickly, then get in the way. As a web development agency, we write the code ourselves, so the site or web app does exactly what your business needs: the pages, the flows, the admin tools and the integrations, without workarounds or plugins fighting each other.",
                 "For marketing and company websites, that means pages that load fast, are structured for search engines from day one and are easy for your team to update through a CMS. For web applications, it means a full stack built end to end: a React and Next.js frontend, a Node.js or Python backend, a PostgreSQL or Supabase database, authentication, roles and permissions, and the APIs that connect it to the tools you already use.",
-                "Every project starts with discovery: what the site or app needs to achieve, who uses it and what it has to connect to. We turn that into a written scope and a timeline before any code is written. During the build you see working software every week, not a big reveal at the end, and you can change priorities as you learn. A focused marketing site usually takes 3 to 6 weeks; a custom web application typically takes 2 to 4 months.",
+                "Every project starts with discovery: what the site or app needs to achieve, who uses it and what it has to connect to. We turn that into a written scope and a timeline before any code is written. During the build you see working software every week, not a big reveal at the end, and you can change priorities as you learn. A focused marketing site usually takes 3 to 5 weeks; a custom web application typically takes 2 to 4 months.",
                 "Design and engineering sit in the same team, so what you approve in the design is what ships. Performance, accessibility and technical SEO are part of the build rather than an afterthought, and when we hand over you get the source code, documentation and access to everything. If you'd rather not run it yourself, we keep it maintained and keep adding features as your business grows.",
                 "We've built web platforms such as Urban Guest, a PG and hostel discovery site with search, filters and enquiries, and Flenzo, an AI-assisted maintenance dispatch system with separate workspaces for every role. If you work with us from outside India, our page on hiring a web development company in India covers time zones, contracts and code ownership.",
             ],
@@ -119,7 +119,7 @@ export const SERVICE_PAGES: ServicePage[] = [
             {
                 question: "How long does it take to build a website?",
                 answer:
-                    "A focused marketing site usually takes 3 to 6 weeks. A custom web application typically takes 2 to 4 months, depending on features and integrations. You get a clear timeline in the proposal before we start.",
+                    "A focused marketing site usually takes 3 to 5 weeks. A custom web application typically takes 2 to 4 months, depending on features and integrations. You get a clear timeline in the proposal before we start.",
             },
             {
                 question: "Do you provide website maintenance after launch?",
@@ -235,7 +235,7 @@ export const SERVICE_PAGES: ServicePage[] = [
                 "Next comes design, validated with a clickable prototype you can put in front of users or investors before committing to the full build. Then we build in weekly releases you can try yourself, adjusting priorities as we learn. Most MVPs we build take 6 to 16 weeks, depending on the platform and features, and we agree the scope and timeline in writing before we start.",
                 "An MVP is not a throwaway prototype. We build on proven foundations, such as Next.js, React Native or Flutter, Node.js and PostgreSQL or Supabase, so version one can grow into version two without a rewrite. If your product is built around AI, we design for it from day one: assistants, smart automation, recommendations and LLM features, with costs and accuracy you can measure.",
                 "You don't need a technical co-founder to start. Many of our projects begin with just an idea, and we act as your product team: product thinking, design, engineering and QA covered by people who work together daily, with one point of contact. After launch we stay on as your product partner, with analytics, feedback loops and regular releases.",
-                "We've taken products from idea to launch such as Flenzo, an AI-powered maintenance dispatch platform, Dreamblend, an iOS sleep app now on the App Store, and a social music app for live venues. As an MVP development company in India working with founders worldwide, we plan overlap hours with your time zone and keep every decision documented.",
+                "We've taken products from idea to launch such as Flenzo, an AI-powered maintenance dispatch platform, Dreamblend, an iOS sleep app now on the App Store, and a social music app for live venues. As an MVP development company in India set up to work with founders anywhere, we plan overlap hours with your time zone and keep every decision documented.",
             ],
         },
         offerings: [
@@ -914,10 +914,10 @@ const FOCUS_PAGES: ServicePage[] = [
         name: "Development Company in India",
         metaTitle: "Offshore Web & App Development Company in India",
         metaDescription:
-            "Hiring a web development company in India? Flucks works with clients in the US, UK, Europe and Middle East: overlap hours, clear contracts, you own the code.",
+            "Hiring a web development company in India? Flucks gives teams in the US, UK, Europe and the Gulf overlap hours, clear contracts and full code ownership.",
         headline: "A web and app development company in India for global teams.",
         intro:
-            "Flucks is a web and app development company in India working with startups and businesses around the world. You get a dedicated team of designers and engineers, clear communication with overlap in your time zone and the quality bar of a top product studio, at India's cost advantage.",
+            "Flucks is a web and app development company in India, set up to work with startups and businesses anywhere in the world. You get a dedicated team of designers and engineers, clear communication with overlap in your time zone and the quality bar of a top product studio, at India's cost advantage.",
         // TODO(owner-review): overview copy drafted for SEO; check every sentence is accurate
         overview: {
             heading: "Why hire a web development company in India, and how to do it well",
@@ -993,6 +993,265 @@ const FOCUS_PAGES: ServicePage[] = [
             LOCATION_FAQ,
         ],
         relatedProjects: ["urban-guest", "flenzo", "dreamblend", "music-streaming"],
+    },
+    {
+        slug: "web-app-development-dubai",
+        updatedAt: "2026-12-12",
+        parent: "web-development",
+        name: "Web & App Development for Dubai",
+        metaTitle: "Web & App Development for Dubai and UAE Businesses",
+        metaDescription:
+            "Web and app development for Dubai and UAE businesses: English and Arabic (RTL) websites, mobile apps and AI chatbots, built by Flucks in India. Get a quote.",
+        headline: "Web and app development for businesses in Dubai and the UAE.",
+        intro:
+            "Flucks designs and builds websites, mobile apps and AI chatbots for businesses in Dubai and across the UAE, in English and Arabic. We're an India-based team just 90 minutes ahead of Dubai, so we share almost your whole working day.",
+        // TODO(owner-review): overview copy drafted for SEO; check every sentence is accurate
+        overview: {
+            heading: "Working with a web development company outside Dubai",
+            paragraphs: [
+                "We're not a Dubai agency with a local office, and we won't pretend to be. Flucks is a team of designers and engineers in India, and that's a practical advantage for UAE businesses: India is only 90 minutes ahead of Dubai, so our working days overlap almost entirely, and the cost of a full team is lower than hiring the same people locally.",
+                "Bilingual products are part of the job in the UAE. We build websites and apps in English and Arabic with proper right-to-left (RTL) layouts: mirrored navigation, Arabic typography that's readable on every screen, and content structures that keep both languages in step, so the Arabic version is never an afterthought.",
+                "The work itself is the same we do for every client: custom web development in Next.js and React, mobile apps for iOS and Android, MVPs for new products, and AI chatbots and automations that answer customers and move data between your tools. Projects such as Urban Guest, a property discovery platform, and Flenzo, an AI maintenance dispatch system, show the kind of platforms we build.",
+                "Working remotely only works with routine. Before we start, we agree a scope, a timeline and a cadence of calls and demos with your team. Progress, decisions and documentation live in shared tools, and you see working software every week, so you always know where the project stands.",
+                "You own everything we build for you: the source code, designs and accounts, handed over with documentation at the end of the project. If you're comparing web development companies for a project in Dubai, we're happy to talk it through on a short call.",
+            ],
+        },
+        offerings: [
+            {
+                title: "Bilingual websites (English & Arabic)",
+                description:
+                    "Marketing sites and web platforms with full right-to-left Arabic layouts, built in Next.js and fast on every device.",
+            },
+            {
+                title: "Mobile apps",
+                description:
+                    "iOS and Android apps in React Native or Flutter, with Arabic support, push notifications, payments and analytics.",
+            },
+            {
+                title: "AI chatbots",
+                description:
+                    "Chatbots that answer customers on your website or WhatsApp in English and Arabic, trained on your own content.",
+            },
+            {
+                title: "MVPs for new ventures",
+                description:
+                    "A focused first version of your product, designed and built to launch and learn quickly, then grow without a rewrite.",
+            },
+            {
+                title: "Workflow automation",
+                description:
+                    "Automations that connect your CRM, forms, sheets and messaging tools, so enquiries and bookings flow without manual work.",
+            },
+            {
+                title: "Support after launch",
+                description:
+                    "Maintenance, updates and new features from the same team that built your product.",
+            },
+        ],
+        process: [
+            { title: "Talk", description: "A call to understand your business and goals, then a written scope and estimate." },
+            { title: "Design", description: "Interfaces in English and Arabic, reviewed together before we build." },
+            { title: "Build", description: "Weekly demos during your working hours, with progress you can follow any time." },
+            { title: "Launch & support", description: "Release, handover with documentation, and ongoing support." },
+        ],
+        stack: ["Next.js", "React", "React Native", "Flutter", "Node.js", "PostgreSQL", "OpenAI", "n8n"],
+        faqs: [
+            {
+                question: "Do you have an office in Dubai?",
+                answer:
+                    "No. Flucks is based in India and works with UAE businesses remotely. India is only 90 minutes ahead of Dubai, so we share almost the whole working day, and we hold regular video calls and demos throughout the project.",
+            },
+            {
+                question: "Can you build Arabic and right-to-left websites?",
+                answer:
+                    "Yes. We build websites and apps in English and Arabic with full right-to-left layouts, Arabic typography and a content structure that keeps both languages in step.",
+            },
+            {
+                question: "Can you build an AI chatbot that speaks Arabic?",
+                answer:
+                    "Yes. Modern language models handle Arabic well, so we can build chatbots that answer in English and Arabic from your own content, on your website or connected to messaging channels.",
+            },
+            {
+                question: "How do payments and contracts work?",
+                answer:
+                    "You get a written scope and estimate before committing, as a fixed-scope proposal or a monthly team. Once the project is paid for, you own the source code, designs and all project assets, and we can sign an NDA before we start.",
+            },
+            TEAM_FAQ,
+        ],
+        relatedProjects: ["urban-guest", "flenzo", "dreamblend"],
+    },
+    {
+        slug: "software-development-europe",
+        updatedAt: "2026-12-12",
+        parent: "web-development",
+        name: "Software Development for Europe & UK",
+        metaTitle: "Software Development Partner for UK & European Teams",
+        metaDescription:
+            "A software development partner for UK and European teams: web apps, mobile apps and AI built with GDPR in mind, by a team in India. Book a call with Flucks.",
+        headline: "A software development partner for teams in the UK and Europe.",
+        intro:
+            "Flucks is a design and engineering team in India building web apps, mobile apps and AI products for startups and businesses in the UK and Europe. Our afternoons are your mornings, and every project is run with clear scope, weekly demos and GDPR in mind.",
+        // TODO(owner-review): overview copy drafted for SEO; check every sentence is accurate, especially the GDPR and DPA commitments
+        overview: {
+            heading: "Nearshore quality, offshore cost: outsourcing software development to India",
+            paragraphs: [
+                "European teams usually look offshore for one reason: senior engineering talent at a cost that a local hire can't match. The risk is everything around the code, from communication and time zones to data protection and who owns the result. Flucks is set up to remove those risks, so you get the cost advantage of a team in India with the working habits of a nearby partner.",
+                "India is 3.5 to 5.5 hours ahead of the UK and continental Europe, depending on the season, so your morning overlaps with our afternoon every working day. We use that window for calls, reviews and decisions, and keep progress, documentation and demos in shared tools so the rest of the day is never a black box.",
+                "Data protection is part of the build, not a checklist at the end. We design with GDPR principles in mind, collecting only the data a feature needs, adding clear consent where it's required and hosting in EU regions when you need data to stay in Europe. We're happy to sign your data processing agreement and NDA before we start.",
+                "The work covers the full product: custom web development in Next.js and React, mobile apps for iOS and Android, MVP development for new products, and AI features such as chatbots, RAG pipelines and workflow automation. Multilingual sites for several European markets are built in from the start rather than bolted on later.",
+                "Every engagement starts with a written scope and estimate, either fixed-scope or as a monthly team, and ends with a clean handover: source code, designs, documentation and access to every account, all owned by you.",
+            ],
+        },
+        offerings: [
+            {
+                title: "Web apps & platforms",
+                description:
+                    "Custom web applications, SaaS products and dashboards in Next.js and Node.js, built to scale and easy to hand over.",
+            },
+            {
+                title: "Mobile apps",
+                description:
+                    "iOS and Android apps in React Native or Flutter, from first release to ongoing updates in the app stores.",
+            },
+            {
+                title: "AI features & automation",
+                description:
+                    "Chatbots, RAG pipelines and workflow automations, with data handling designed around your privacy requirements.",
+            },
+            {
+                title: "Multilingual websites",
+                description:
+                    "Sites in several European languages with clean URLs per language, translated content workflows and fast pages in every market.",
+            },
+            {
+                title: "Privacy by design",
+                description:
+                    "Data minimisation, consent where it's needed and EU hosting when required, with a DPA and NDA signed before we start.",
+            },
+            {
+                title: "Long-term team",
+                description:
+                    "A stable team that keeps building with you after launch, as a monthly engagement or project by project.",
+            },
+        ],
+        process: [
+            { title: "Talk", description: "A call in your morning to understand the goals, then a written scope and estimate." },
+            { title: "Plan", description: "Milestones, team and a fixed daily overlap window agreed upfront." },
+            { title: "Build", description: "Weekly demos, shared progress boards and direct access to the engineers." },
+            { title: "Launch & support", description: "Release, handover with documentation, and ongoing support." },
+        ],
+        stack: ["Next.js", "React", "React Native", "Flutter", "Node.js", "Python", "PostgreSQL", "AWS", "OpenAI"],
+        faqs: [
+            {
+                question: "How much time-zone overlap will we have?",
+                answer:
+                    "India is 3.5 to 5.5 hours ahead of the UK and continental Europe, depending on the season. Your morning overlaps with our afternoon every working day, and we schedule calls, reviews and demos in that window.",
+            },
+            {
+                question: "Do you work to GDPR requirements?",
+                answer:
+                    "Yes. We design with GDPR principles in mind: collecting only the data a feature needs, adding consent where it's required and hosting in EU regions when your data must stay in Europe. We can sign your data processing agreement before we start.",
+            },
+            {
+                question: "Can you build a multilingual website?",
+                answer:
+                    "Yes. We build multilingual sites with a clean URL for each language, correct language tags for search engines and a content workflow that keeps every language up to date.",
+            },
+            {
+                question: "Who owns the code?",
+                answer:
+                    "You do. Once the project is paid for, you own the source code, designs and all project assets, and we can sign an NDA before we start.",
+            },
+            TEAM_FAQ,
+        ],
+        relatedProjects: ["flenzo", "videolab", "dreamblend"],
+    },
+    {
+        slug: "hire-developers-india",
+        updatedAt: "2026-12-12",
+        parent: "web-development",
+        name: "Hire Developers in India",
+        metaTitle: "Hire Dedicated Developers in India: Web, App & AI",
+        metaDescription:
+            "Hire dedicated developers in India from Flucks: Next.js, React Native, Node.js and AI engineers who join your team, backed by a studio. Tell us who you need.",
+        headline: "Hire dedicated developers in India, backed by a whole studio.",
+        intro:
+            "Need more engineering capacity without a long hiring process? Flucks gives you dedicated web, mobile and AI developers in India who work inside your team, your tools and your sprints, with designers, QA and senior engineers from our studio behind them.",
+        // TODO(owner-review): overview copy drafted for SEO; confirm the engagement models (dedicated, part-time, team extension) are ones you offer
+        overview: {
+            heading: "How to hire developers in India without the usual risks",
+            paragraphs: [
+                "Hiring developers in India can give you excellent engineers at a fraction of local salaries, but the usual routes each carry a risk. Freelance marketplaces depend on one person's availability, and large outsourcing firms often rotate people between projects. Hiring dedicated developers through a studio sits in between: the developer is yours full-time, and a team stands behind them.",
+                "Our developers join your workflow rather than asking you to adopt ours. They work in your repository, your project tracker and your chat, attend your stand-ups in an agreed overlap window, and follow your code review process. You direct the work day to day, while we handle everything around it, from equipment and payroll to continuity if someone is away.",
+                "We work across the stack our own projects run on: Next.js and React for the web, React Native and Flutter for mobile apps, Node.js and Python on the backend, and AI engineering with language models, RAG pipelines and tools such as n8n. When a task needs design or QA, our designers and testers can join for as long as it takes.",
+                "You can start with one developer and grow into a small team, or bring us in for a fixed period to clear a backlog or ship a release. Every engagement has a written agreement covering hours, notice and code ownership, and everything the developer writes for you belongs to you.",
+                "If you're not sure whether you need a dedicated developer or a full project team, tell us what you're building. We'll recommend the setup that fits, even if it's smaller than you expected.",
+            ],
+        },
+        offerings: [
+            {
+                title: "Web developers",
+                description:
+                    "Next.js, React and TypeScript developers for marketing sites, web apps, dashboards and SaaS products.",
+            },
+            {
+                title: "Mobile app developers",
+                description:
+                    "React Native and Flutter developers for iOS and Android apps, from new features to app store releases.",
+            },
+            {
+                title: "Backend developers",
+                description:
+                    "Node.js and Python engineers for APIs, databases, integrations and the infrastructure behind your product.",
+            },
+            {
+                title: "AI engineers",
+                description:
+                    "Engineers who build chatbots, RAG pipelines and LLM features, and automate workflows with n8n and custom code.",
+            },
+            {
+                title: "Designers & QA on demand",
+                description:
+                    "UI/UX designers and testers from our studio who join when the work needs them, without a separate hire.",
+            },
+            {
+                title: "Team extension",
+                description:
+                    "Start with one developer and grow into a small cross-functional team as your roadmap expands.",
+            },
+        ],
+        process: [
+            { title: "Brief", description: "Tell us the role, the stack and how you work; we confirm fit and availability." },
+            { title: "Match", description: "We propose developers from our team and you meet them before deciding." },
+            { title: "Onboard", description: "Access to your tools, an agreed overlap window and a first task in week one." },
+            { title: "Scale", description: "Add people, change roles or move to a project team as your needs change." },
+        ],
+        stack: ["Next.js", "React", "TypeScript", "React Native", "Flutter", "Node.js", "Python", "PostgreSQL", "OpenAI", "n8n"],
+        faqs: [
+            {
+                question: "Will the developer work only on my project?",
+                answer:
+                    "Yes. A dedicated developer works on your project for the agreed hours, inside your tools and process, rather than being shared across several clients.",
+            },
+            {
+                question: "Can I interview the developer first?",
+                answer:
+                    "Yes. We propose developers from our team and you meet them before deciding, so you know who you're working with from day one.",
+            },
+            {
+                question: "What if the developer is away or leaves?",
+                answer:
+                    "You're hiring through a studio, not an individual. Our team knows the stack and the work, so we can cover absences and hand over properly if anything changes.",
+            },
+            {
+                question: "Who owns the code the developer writes?",
+                answer:
+                    "You do. Everything written for your project belongs to you, and the agreement says so. We can sign an NDA before we start.",
+            },
+            TEAM_FAQ,
+            LOCATION_FAQ,
+        ],
+        relatedProjects: ["flenzo", "music-streaming", "videolab"],
     },
 ];
 
