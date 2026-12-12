@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   motion,
@@ -168,9 +168,10 @@ export const ReviewsShowcase = () => {
             </div>
             <h2 className="mt-6 text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl">
               {headline.map((line, i) => (
-                <span key={i} className="block">
-                  {line}
-                </span>
+                <Fragment key={i}>
+                  {i > 0 && " "}
+                  <span className="block">{line}</span>
+                </Fragment>
               ))}
             </h2>
             <Link

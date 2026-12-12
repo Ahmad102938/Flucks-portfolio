@@ -27,7 +27,7 @@ export const OurWorks = () => {
                     style={{ y: textY, opacity: textOpacity }}
                     className="text-4xl md:text-8xl lg:text-9xl text-white tracking-tighter text-center flex flex-wrap justify-center items-center gap-2 md:gap-4"
                 >
-                    <span className="font-sans font-light">Our</span>
+                    <span className="font-sans font-light">Our</span>{" "}
                     <span className="font-playfair italic font-normal">Works</span>
                 </motion.h2>
             </div>
