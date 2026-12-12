@@ -2,7 +2,9 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
-import { IconMail, IconBrandWhatsapp, IconMapPin, IconCheck, IconArrowRight } from "@tabler/icons-react";
+import { IconMail, IconBrandWhatsapp, IconMapPin, IconCheck, IconArrowRight, IconPhone } from "@tabler/icons-react";
+import { CONTACT } from "@/content/owner-data";
+import { CONTACT_EMAIL } from "@/constants/site";
 import Link from "next/link";
 import { DottedGlowBackground } from "@/components/ui/dotted-glow-background";
 import { DepthTunnel } from "@/components/ui/depth-tunnel";
@@ -568,17 +570,37 @@ export const LetsConnect = () => {
                                             <IconMail size={16} />
                                         </div>
                                         <h4 className="mb-1 text-xs font-medium text-zinc-400">Email us for collaborations</h4>
-                                        <Link href="mailto:contact@flucks.in" className="text-lg font-medium text-white underline decoration-white/0 underline-offset-4 transition-colors hover:decoration-white/60">contact@flucks.in</Link>
+                                        <Link href={`mailto:${CONTACT_EMAIL}`} className="text-lg font-medium text-white underline decoration-white/0 underline-offset-4 transition-colors hover:decoration-white/60">{CONTACT_EMAIL}</Link>
                                     </div>
 
-                                    {/* WhatsApp */}
-                                    {/* <div className="group">
-                                        <div className="mb-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-white transition-colors group-hover:bg-emerald-500/20 group-hover:text-emerald-400">
-                                            <IconBrandWhatsapp size={16} />
+                                    {/* WhatsApp and phone: shown once they're filled in content/owner-data.ts */}
+                                    {CONTACT.whatsapp && (
+                                        <div className="group">
+                                            <div className="mb-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-white transition-colors group-hover:bg-emerald-500/20 group-hover:text-emerald-400">
+                                                <IconBrandWhatsapp size={16} />
+                                            </div>
+                                            <h4 className="mb-1 text-xs font-medium text-zinc-400">WhatsApp</h4>
+                                            <a
+                                                href={`https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}`}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="text-lg font-medium text-white transition-colors hover:text-emerald-400"
+                                            >
+                                                {CONTACT.whatsapp}
+                                            </a>
                                         </div>
-                                        <h4 className="mb-1 text-xs font-medium text-zinc-400">WhatsApp</h4>
-                                        <Link href="#" className="text-lg font-medium text-white transition-colors hover:text-emerald-400">+91 9278388499</Link>
-                                    </div> */}
+                                    )}
+                                    {CONTACT.phone && (
+                                        <div className="group">
+                                            <div className="mb-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-white transition-colors group-hover:bg-white group-hover:text-black">
+                                                <IconPhone size={16} />
+                                            </div>
+                                            <h4 className="mb-1 text-xs font-medium text-zinc-400">Call us</h4>
+                                            <a href={`tel:${CONTACT.phone.replace(/[^\d+]/g, "")}`} className="text-lg font-medium text-white underline decoration-white/0 underline-offset-4 transition-colors hover:decoration-white/60">
+                                                {CONTACT.phone}
+                                            </a>
+                                        </div>
+                                    )}
 
                                     {/* Location */}
                                     <div className="group">
@@ -586,7 +608,7 @@ export const LetsConnect = () => {
                                             <IconMapPin size={16} />
                                         </div>
                                         <h4 className="mb-1 text-xs font-medium text-zinc-400">Visit us</h4>
-                                        <p className="text-lg font-medium text-white">India — Working globally</p>
+                                        <p className="text-lg font-medium text-white">{CONTACT.city ? `${CONTACT.city}, India` : "India"} — Working globally</p>
                                     </div>
                                 </div>
 

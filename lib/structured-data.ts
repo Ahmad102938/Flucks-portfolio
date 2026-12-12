@@ -2,7 +2,7 @@
 // Flucks is, what each service is, and how pages relate, which can earn richer search results.
 
 import { CONTACT_EMAIL, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/constants/site";
-import { socialLinks } from "@/constants/footer";
+import { COMPANY_PROFILES, CONTACT } from "@/content/owner-data";
 import { ALL_SERVICE_PAGES, type ServicePage } from "@/constants/service-pages";
 
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
@@ -30,9 +30,19 @@ export const organizationSchema = () => [
         email: CONTACT_EMAIL,
         description: SITE_DESCRIPTION,
         slogan: SITE_TAGLINE,
-        address: { "@type": "PostalAddress", addressCountry: "IN" },
+        ...(CONTACT.phone ? { telephone: CONTACT.phone } : {}),
+        // Only the parts of the address that have been filled in
+        address: {
+            "@type": "PostalAddress",
+            ...(CONTACT.streetAddress ? { streetAddress: CONTACT.streetAddress } : {}),
+            ...(CONTACT.city ? { addressLocality: CONTACT.city } : {}),
+            ...(CONTACT.region ? { addressRegion: CONTACT.region } : {}),
+            ...(CONTACT.postalCode ? { postalCode: CONTACT.postalCode } : {}),
+            addressCountry: "IN",
+        },
         areaServed: AREA_SERVED,
-        sameAs: socialLinks.map((link) => link.href),
+        // The company's own profiles; personal accounts in the footer aren't the organisation
+        sameAs: Object.values(COMPANY_PROFILES).filter(Boolean),
         knowsAbout: [
             "Web development",
             "Full-stack development",
