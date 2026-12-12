@@ -2,8 +2,10 @@
 
 import { motion } from "motion/react";
 import { WorkCard } from "@/components/ui/work-card";
-import { isInProgress, liveUrlFor } from "@/constants/projects";
 import type { WorkItem } from "@/lib/works";
+
+/** A work plus what the server worked out from constants/projects.ts, so that file stays out of the browser bundle */
+export type GridWork = WorkItem & { liveUrl: string | null; inProgress: boolean };
 
 export function WorksHeading() {
     return (
@@ -15,7 +17,7 @@ export function WorksHeading() {
     );
 }
 
-export function WorksGrid({ works }: { works: WorkItem[] }) {
+export function WorksGrid({ works }: { works: GridWork[] }) {
     return (
         <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-16">
             {works.map((work, index) => (
@@ -34,10 +36,10 @@ export function WorksGrid({ works }: { works: WorkItem[] }) {
                         title={work.title}
                         category={work.category}
                         imageSrc={work.image}
-                        href={liveUrlFor(work.slug, work.link) ?? "#"}
-                        showLink={!!liveUrlFor(work.slug, work.link)}
+                        href={work.liveUrl ?? "#"}
+                        showLink={!!work.liveUrl}
                         slug={work.slug}
-                        inProgress={isInProgress(work.slug)}
+                        inProgress={work.inProgress}
                         priority={index < 3}
                     />
                 </motion.div>

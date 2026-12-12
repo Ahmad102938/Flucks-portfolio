@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
-import { ALL_SERVICE_PAGES } from "@/constants/service-pages";
+import { SERVICE_INDEX } from "@/constants/service-index";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -122,7 +122,7 @@ export const SiteFooter = () => {
                 {/* Every service page, linked from every page */}
                 <nav aria-label="Services" className="mb-[24vw] md:mb-32 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-white/10 pt-8 text-xs md:text-sm">
                     <span className="w-full text-center text-[11px] uppercase tracking-[0.25em] text-zinc-600 md:w-auto">What we build</span>
-                    {ALL_SERVICE_PAGES.map((service) => (
+                    {SERVICE_INDEX.map((service) => (
                         <Link key={service.slug} href={`/services/${service.slug}`} className="text-zinc-500 transition-colors duration-200 hover:text-white">
                             {service.name}
                         </Link>
