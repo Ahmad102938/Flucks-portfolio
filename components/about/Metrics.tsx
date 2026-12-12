@@ -10,9 +10,9 @@ export const Metrics = () => {
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
                     {metrics.map((item, idx) => (
                         <div key={idx} className="flex flex-col space-y-2">
-                            <h3 className="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-white">
+                            <p className="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-white">
                                 {item.value}
-                            </h3>
+                            </p>
                             <p className="text-sm text-zinc-500 uppercase tracking-widest">
                                 {item.label}
                             </p>

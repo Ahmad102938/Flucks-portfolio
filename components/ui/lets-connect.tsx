@@ -187,7 +187,7 @@ export const LetsConnect = () => {
                     className="mb-8 text-center md:mb-12"
                 >
                     <h2 className="flex flex-row items-baseline justify-center gap-3 text-[3.5rem] leading-none tracking-tighter sm:text-[5rem] md:gap-6 md:text-[8rem] lg:text-[10rem]">
-                        <span className="text-white font-bold">Let&apos;s</span>
+                        <span className="text-white font-bold">Let&apos;s</span>{" "}
                         <span className="font-fraunces font-light italic text-white">
                             Connect
                         </span>

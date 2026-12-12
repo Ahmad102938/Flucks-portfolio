@@ -12,7 +12,7 @@ export const ServicesGrid = () => {
         <section className="w-full py-24 px-6 md:px-12 bg-black text-white border-t border-white/5">
             <div className="max-w-[1400px] mx-auto">
                 <div className="mb-16">
-                    <h3 className="text-sm font-medium text-zinc-500 uppercase tracking-widest mb-4">Core Capabilities</h3>
+                    <p className="text-sm font-medium text-zinc-500 uppercase tracking-widest mb-4">Core Capabilities</p>
                     <h2 className="text-3xl md:text-4xl font-normal">What we bring to the table.</h2>
                 </div>
 

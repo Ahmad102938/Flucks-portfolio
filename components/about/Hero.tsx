@@ -39,9 +39,9 @@ export const Hero = () => {
                     </div>
 
                     <div className="space-y-6">
-                        <h3 className="text-xl md:text-2xl font-normal text-slate-200 leading-snug">
+                        <p className="text-xl md:text-2xl font-normal text-slate-200 leading-snug">
                             {subtitle}
-                        </h3>
+                        </p>
                         <p className="text-zinc-400 text-sm md:text-base leading-relaxed max-w-lg">
                             {description}
                         </p>
