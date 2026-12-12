@@ -22,6 +22,8 @@ export interface ServicePage {
     stack: string[];
     faqs: { question: string; answer: string }[];
     relatedProjects: string[];
+    /** Last content change (YYYY-MM-DD), used as the sitemap's lastmod. Bump it when you edit the page. */
+    updatedAt: string;
     /** Focused pages only: the core service this page belongs to */
     parent?: string;
 }
@@ -42,6 +44,7 @@ const LOCATION_FAQ = {
 export const SERVICE_PAGES: ServicePage[] = [
     {
         slug: "web-development",
+        updatedAt: "2026-10-21",
         name: "Web Development",
         metaTitle: "Web Development Company in India & Worldwide",
         metaDescription:
@@ -116,6 +119,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     },
     {
         slug: "mobile-app-development",
+        updatedAt: "2026-10-21",
         name: "App Development",
         metaTitle: "Mobile App Development Company: iOS & Android",
         metaDescription:
@@ -190,6 +194,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     },
     {
         slug: "mvp-development",
+        updatedAt: "2026-10-21",
         name: "MVP & Product Development",
         metaTitle: "MVP Development Company for Startups",
         metaDescription:
@@ -264,6 +269,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     },
     {
         slug: "ai-automation",
+        updatedAt: "2026-10-21",
         name: "AI Automation & Integration",
         metaTitle: "AI Automation & Integration: Chatbots, RAG, Workflows",
         metaDescription:
@@ -342,6 +348,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     },
     {
         slug: "product-design",
+        updatedAt: "2026-10-21",
         name: "UI/UX & Product Design",
         metaTitle: "UI/UX Design & Product Design Agency",
         metaDescription:
@@ -409,6 +416,7 @@ export const SERVICE_PAGES: ServicePage[] = [
 const FOCUS_PAGES: ServicePage[] = [
     {
         slug: "ai-chatbot-development",
+        updatedAt: "2026-10-21",
         parent: "ai-automation",
         name: "AI Chatbot Development",
         metaTitle: "AI Chatbot Development Company",
@@ -484,6 +492,7 @@ const FOCUS_PAGES: ServicePage[] = [
     },
     {
         slug: "rag-development",
+        updatedAt: "2026-10-21",
         parent: "ai-automation",
         name: "RAG Pipeline Development",
         metaTitle: "RAG Development: Pipelines & Knowledge Bases",
@@ -559,6 +568,7 @@ const FOCUS_PAGES: ServicePage[] = [
     },
     {
         slug: "workflow-automation",
+        updatedAt: "2026-10-21",
         parent: "ai-automation",
         name: "Workflow Automation",
         metaTitle: "AI Workflow Automation Services",
@@ -634,6 +644,7 @@ const FOCUS_PAGES: ServicePage[] = [
     },
     {
         slug: "website-redesign",
+        updatedAt: "2026-10-21",
         parent: "web-development",
         name: "Website Redesign",
         metaTitle: "Website Redesign Services That Keep Your SEO",
@@ -709,6 +720,7 @@ const FOCUS_PAGES: ServicePage[] = [
     },
     {
         slug: "website-maintenance",
+        updatedAt: "2026-10-21",
         parent: "web-development",
         name: "Website Maintenance",
         metaTitle: "Website & App Maintenance and Support Services",
@@ -784,6 +796,7 @@ const FOCUS_PAGES: ServicePage[] = [
     },
     {
         slug: "web-development-company-india",
+        updatedAt: "2026-10-21",
         parent: "web-development",
         name: "Development Company in India",
         metaTitle: "Web & App Development Company in India",

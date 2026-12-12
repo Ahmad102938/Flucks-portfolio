@@ -18,12 +18,12 @@ import {
     type RevealRowItem,
 } from "@/components/case-study/case-study-motion";
 import { InProgressBadge, InProgressNotice } from "@/components/case-study/in-progress-notice";
-import { getProjectContent, isInProgress, type GalleryItem } from "@/constants/projects";
+import { getProjectContent, isInProgress, isIndexable, liveUrlFor, type GalleryItem } from "@/constants/projects";
 import { servicesForProject } from "@/constants/service-pages";
 import { JsonLd } from "@/components/json-ld";
 import { breadcrumbSchema, caseStudySchema } from "@/lib/structured-data";
 import { getLocalImageRatio } from "@/lib/image-size";
-import { getWorks, getWorkWithNext, toExternalUrl } from "@/lib/works";
+import { getWorks, getWorkWithNext } from "@/lib/works";
 
 // Projects come from Cloudinary (refreshed hourly, like /works); new slugs render on first visit
 export const revalidate = 3600;
@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const found = await getWorkWithNext(slug);
     if (!found) return {};
     const { work } = found;
-    return pageMetadata({
+    const metadata = pageMetadata({
         title: `${work.title}: ${work.category} Case Study`,
         description:
             getProjectContent(work.slug)?.summary ||
@@ -46,6 +46,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
                 : `${work.title}: ${work.category} by Flucks.`),
         path: `/works/${work.slug}`,
     });
+    // Unfinished projects stay out of search until their case study is written (links still followed)
+    return isIndexable(work.slug) ? metadata : { ...metadata, robots: { index: false, follow: true } };
 }
 
 // Let Cloudinary serve a compressed, browser-appropriate encoding
@@ -95,8 +97,7 @@ export default async function WorkDetailsPage({ params }: { params: Promise<{ sl
     const content = getProjectContent(work.slug);
     const inProgress = isInProgress(work.slug);
 
-    // Nothing to preview yet while a project is still being built
-    const liveUrl = inProgress ? null : toExternalUrl(content?.liveUrl || work.link);
+    const liveUrl = liveUrlFor(work.slug, work.link);
     const hero = filled(content?.heroMedia.url)
         ? content.heroMedia
         : { type: "image" as const, url: work.image };
@@ -147,14 +148,14 @@ export default async function WorkDetailsPage({ params }: { params: Promise<{ sl
         <div className="min-h-screen bg-black text-white selection:bg-cyan-500/30">
             <JsonLd
                 data={[
-                    caseStudySchema({
+                    ...(isIndexable(work.slug) ? [caseStudySchema({
                         title: work.title,
                         description: content?.summary.trim() || `${work.title}: ${work.category} by Flucks.`,
                         path: `/works/${work.slug}`,
                         image: hero.type === "image" ? hero.url : work.image,
                         year: content?.year.trim() || undefined,
                         keywords: [work.category, ...services],
-                    }),
+                    })] : []),
                     breadcrumbSchema([
                         { name: "Home", path: "/" },
                         { name: "Works", path: "/works" },

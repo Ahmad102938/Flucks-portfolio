@@ -23,8 +23,9 @@ export interface ProjectContent {
     summary: string;
     /** Hero shot at the top of the page. Leave url empty to use the Cloudinary cover image. */
     heroMedia: { type: MediaType; url: string };
-    /** Overrides the Cloudinary link for the "Preview site" button; leave empty to use Cloudinary's */
-    liveUrl: string;
+    /** Overrides the Cloudinary link for the "Preview site" button. "" uses Cloudinary's link;
+        null hides the button even if Cloudinary has a link (e.g. a placeholder). */
+    liveUrl: string | null;
 
     // ---- Facts row ----------------------------------------------------------------------------
     /** Client or brand name, e.g. "Urban Guest Pvt. Ltd." */
@@ -120,7 +121,7 @@ export const PROJECTS: Record<string, ProjectContent> = {
     flenzo: {
         summary: "An AI-powered maintenance dispatch platform that transforms everyday issue reporting into intelligent ticket routing, provider matching, and faster resolutions — all through one streamlined workflow.",
         heroMedia: { type: "image", url: "/assets/workAsset/flenzo-ai-maintenance-dispatch-1.webp" },
-        liveUrl: "https://audition.flucks.in",
+        liveUrl: "", // uses Cloudinary's link (smart-routing-system.vercel.app). TODO(owner-review): confirm
         client: "",
         industry: "Maintenance Dispatch Platform",
         year: "2025",
@@ -226,7 +227,7 @@ export const PROJECTS: Record<string, ProjectContent> = {
     "videolab": {
         summary: "An AI-powered content creation platform that transforms ideas into engaging audio and video experiences, combining multi-speaker podcast generation with synthetic voices and streamlined video creation.",
         heroMedia: { type: "image", url: "" },
-        liveUrl: "",
+        liveUrl: null, // Cloudinary's link is a placeholder (google.com). TODO(owner): real URL, if public
         client: "",
         industry: "AI & Content Creation",
         year: "2025",
@@ -402,13 +403,54 @@ export const PROJECTS: Record<string, ProjectContent> = {
     }
 };
 
-// Projects we're still building (key = Cloudinary slug). Their pages show an "In development"
-// state instead of a case study. Remove a slug from here once the project ships.
-export const IN_PROGRESS_PROJECTS: string[] = ["acure-xpress", "beyond-bell"];
+// Publishing state of every Cloudinary project (key = Cloudinary slug).
+//   published   → indexed by search engines and listed in the sitemap
+//   in-progress → the page shows an "In development" state, is noindex and stays out of the sitemap
+// Flip a project to "published" once it ships and its case study above is written, and bump
+// updatedAt (YYYY-MM-DD) whenever its case study changes: it becomes the sitemap's lastmod.
+export type ProjectStatus = "published" | "in-progress";
 
-export const isInProgress = (slug: string) => IN_PROGRESS_PROJECTS.includes(slug.toLowerCase().trim());
+export const PROJECT_STATUS: Record<string, { status: ProjectStatus; updatedAt: string }> = {
+    dreamblend: { status: "published", updatedAt: "2026-10-21" },
+    flenzo: { status: "published", updatedAt: "2026-10-21" },
+    "urban-guest": { status: "published", updatedAt: "2026-10-21" },
+    videolab: { status: "published", updatedAt: "2026-10-21" },
+    registration: { status: "published", updatedAt: "2026-10-21" },
+    "music-streaming": { status: "published", updatedAt: "2026-10-21" },
+    "acure-xpress": { status: "in-progress", updatedAt: "2026-10-21" },
+    "beyond-bell": { status: "in-progress", updatedAt: "2026-10-21" },
+};
+
+const key = (slug: string) => slug.toLowerCase().trim();
+
+/** Shows the "In development" state instead of a case study */
+export const isInProgress = (slug: string) => PROJECT_STATUS[key(slug)]?.status === "in-progress";
+
+/**
+ * Worth indexing: published and with a written case study. A project that appears in Cloudinary
+ * without an entry in either list still gets a page, but stays noindex until it's written up.
+ */
+export const isIndexable = (slug: string) =>
+    PROJECT_STATUS[key(slug)]?.status === "published" && !!PROJECTS[key(slug)];
+
+/** Last content change, for the sitemap */
+export const projectUpdatedAt = (slug: string) => PROJECT_STATUS[key(slug)]?.updatedAt ?? null;
+
+/**
+ * The project's public URL for "Preview site" / "Visit site", or null: this file's liveUrl wins
+ * over Cloudinary's link, null hides it, and projects still in development never link out.
+ */
+export function liveUrlFor(slug: string, cloudinaryLink: string | null): string | null {
+    if (isInProgress(slug)) return null;
+    const override = PROJECTS[key(slug)]?.liveUrl;
+    if (override === null) return null;
+    const url = (override || cloudinaryLink || "").trim();
+    if (!url) return null;
+    // Cloudinary links are sometimes saved without a scheme ("www.example.com")
+    return /^https?:\/\//i.test(url) ? url : `https://${url}`;
+}
 
 /** Case-study content for a slug, or null when the project has no entry here. */
 export function getProjectContent(slug: string): ProjectContent | null {
-    return PROJECTS[slug.toLowerCase().trim()] ?? null;
+    return PROJECTS[key(slug)] ?? null;
 }
