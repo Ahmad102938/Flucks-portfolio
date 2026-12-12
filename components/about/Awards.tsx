@@ -1,9 +1,10 @@
 import React from "react";
-import { ABOUT_CONTENT } from "@/constants/about";
+import { AWARDS } from "@/content/owner-data";
 import { IconAward } from "@tabler/icons-react";
 
 export const Awards = () => {
-    const { awards } = ABOUT_CONTENT;
+    // Real awards only, from content/owner-data.ts; the heading stays when the list is empty
+    const awards = AWARDS;
 
     return (
         <section className="w-full py-24 px-6 md:px-12 bg-black text-white">
@@ -16,7 +17,7 @@ export const Awards = () => {
                 </div>
 
                 <div className="space-y-4">
-                    {/* {awards.map((award, idx) => (
+                    {awards.map((award, idx) => (
                         <div key={idx} className="group relative flex flex-col md:flex-row items-baseline md:items-center justify-between py-8 border-b border-white/10 hover:border-white/30 transition-colors">
                             <div className="flex items-center gap-8 md:w-1/3">
                                 <span className="text-sm font-medium text-zinc-500">{award.year}</span>
@@ -36,7 +37,7 @@ export const Awards = () => {
                                 </span>
                             </div>
                         </div>
-                    ))} */}
+                    ))}
                 </div>
             </div>
         </section>

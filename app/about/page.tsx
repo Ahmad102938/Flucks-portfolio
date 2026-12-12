@@ -15,7 +15,7 @@ import { Metrics } from "@/components/about/Metrics";
 import { Awards } from "@/components/about/Awards";
 import { Testimonial } from "@/components/about/Testimonial";
 import { ProjectCTA } from "@/components/about/ProjectCTA";
-// import { TeamSection } from "@/components/about/TeamSection"; // Hidden for now
+import { TeamSection } from "@/components/about/TeamSection";
 
 export const metadata: Metadata = pageMetadata({
     title: "About Us: Design & Engineering Agency in India",
@@ -40,8 +40,8 @@ export default function AboutPage() {
                 <Testimonial />
                 <ProjectCTA />
 
-                {/* Team Section is ready but hidden as requested */}
-                {/* <TeamSection /> */}
+                {/* Renders nothing until TEAM in content/owner-data.ts has people in it */}
+                <TeamSection />
             </div>
 
             <SiteFooter />
