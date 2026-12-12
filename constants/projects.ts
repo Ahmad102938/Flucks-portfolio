@@ -64,15 +64,15 @@ export interface ProjectContent {
     /** Extra screens and videos, revealed between the story chapters in this order */
     gallery: GalleryItem[];
 
-    /** Optional quote from the client. Leave quote empty to hide it. */
-    testimonial: { quote: string; name: string; role: string };
+    // The client's quote comes from TESTIMONIALS in content/owner-data.ts (matched by slug).
 }
 
 // ---- Adding a new case study ----------------------------------------------------------------
 // 1. Upload the cover image to Cloudinary with the tag `project` (title, category and link in
 //    its context, like the existing ones). That alone creates /works/<slug>.
 // 2. Copy the template below into PROJECTS under the same slug and fill in what you have.
-//    Write only what's true: leave metrics and the testimonial empty rather than estimating.
+//    Write only what's true: leave metrics empty rather than estimating. A client quote goes
+//    in TESTIMONIALS in content/owner-data.ts, with `project` set to this slug.
 // 3. Add the slug to PROJECT_STATUS (bottom of this file) as "published" with today's date.
 //    Until it's there the page stays out of search results and the sitemap.
 // 4. Add the slug to `relatedProjects` on the matching service pages (constants/service-pages.ts)
@@ -88,7 +88,6 @@ export interface ProjectContent {
 //        story: { challenge: [], approach: [], result: [] },
 //        metrics: [],
 //        gallery: [],
-//        testimonial: { quote: "", name: "", role: "" },
 //    },
 
 // One entry per Cloudinary project (key = Cloudinary slug). Fill in what you have.
@@ -147,7 +146,6 @@ export const PROJECTS: Record<string, ProjectContent> = {
             { type: "image", url: "/assets/workAsset/dreamblend-sleep-app-3.webp" },
             { type: "image", url: "/assets/workAsset/dreamblend-sleep-app-4.webp" },
         ],
-        testimonial: { quote: "Working with Flucks on Dreamblend was one of the best decisions I made for this project. I came to them with a very personal idea: an app that helps people fall asleep faster, shaped by my own struggle with insomnia. They understood the vision from day one. Flucks managed every part of Dreamblend with clear communication and structure, designed a calm, creative bedtime experience, and built it with real technical skill, so the app runs smoothly offline and launched without a hitch. I highly recommend them.", name: "Tanmay Kumar", role: "Founder, Dreamblend (Nemnite Studios)" },
     },
     flenzo: {
         category: "AI Platform Development",
@@ -202,7 +200,6 @@ export const PROJECTS: Record<string, ProjectContent> = {
             { type: "image", url: "/assets/workAsset/flenzo-ai-maintenance-dispatch-3.webp" },
             { type: "image", url: "/assets/workAsset/flenzo-ai-maintenance-dispatch-4.webp" },
         ],
-        testimonial: { quote: "“Flucks turned a complex AI dispatch system into a clean, intuitive product, with organised project management, standout creative design, and the technical skill to make every role and workflow run smoothly.", name: "Aryan Raj", role: "Independent Entrepreneur:" },
     },
     "urban-guest": {
         category: "Web Development",
@@ -257,7 +254,6 @@ export const PROJECTS: Record<string, ProjectContent> = {
             { type: "image", url: "/assets/workAsset/urban-guest-pg-hostel-platform-2.webp" },
             { type: "image", url: "/assets/workAsset/urban-guest-pg-hostel-platform-3.webp" },
         ],
-        testimonial: { quote: "I had a clear idea of what I wanted for Urban Guest, and Flucks turned it into something even better. They listened, asked the right questions, and stayed involved at every step. The website feels welcoming and trustworthy, which matters a lot when people are looking for a place to live. It’s been a genuine pleasure working with them.", name: "Vikash Kumar", role: "Founder, UrbanGuest Pune" },
     },
     "videolab": {
         category: "AI Automation",
@@ -318,7 +314,6 @@ export const PROJECTS: Record<string, ProjectContent> = {
             { type: "image", url: "/assets/workAsset/videolab-ai-video-podcast-studio-2.webp" },
             { type: "image", url: "/assets/workAsset/videolab-ai-video-podcast-studio-3.webp" },
         ],
-        testimonial: { quote: "Honestly, I wasn’t sure multi-speaker AI podcasts could sound this natural, until Flucks built VideoLab. They took on a technically demanding idea, using Amazon Polly to generate conversations between multiple synthetic voices alongside avatar video creation, and made it feel effortless for the user. What impressed me most was how they solved problems before I even noticed them. Sharp engineering, thoughtful design, and a team that cares about getting it right.", name: "Project Team", role: "VideoLab" },
     },
     registration: {
         category: "Website Development",
@@ -378,7 +373,6 @@ export const PROJECTS: Record<string, ProjectContent> = {
             { type: "image", url: "/assets/workAsset/registration-audition-platform-2.webp" },
             { type: "image", url: "/assets/workAsset/registration-audition-platform-3.webp" },
         ],
-        testimonial: { quote: "", name: "", role: "" },
     },
     "music-streaming": {
         category: "Mobile App Development",
@@ -440,7 +434,6 @@ export const PROJECTS: Record<string, ProjectContent> = {
             { type: "image", url: "/assets/workAsset/music-streaming-nightlife-app-3.webp" },
             { type: "image", url: "/assets/workAsset/music-streaming-nightlife-app-4.webp" },
         ],
-        testimonial: { quote: "The moment it clicked for me was watching a group at a lounge send a birthday shout-out to their friend, then cheer when her song came on a few minutes later. That’s exactly what I’d imagined, and Flucks made it real. They never treated this like just another project. They asked questions I hadn’t thought of, pushed back when something wouldn’t work for users, and kept me updated without me having to chase them. The app feels simple, but I know how much went into making song requests, the queue, and DJ gifting all work live. I’m genuinely grateful I found this team.", name: "Atul", role: "" },
     }
 };
 

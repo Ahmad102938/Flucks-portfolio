@@ -23,6 +23,7 @@ import { servicesForProject } from "@/constants/service-pages";
 import { JsonLd } from "@/components/json-ld";
 import { breadcrumbSchema, caseStudySchema } from "@/lib/structured-data";
 import { getLocalImageRatio } from "@/lib/image-size";
+import { testimonialFor } from "@/content/owner-data";
 import { getWorks, getWorkWithNext } from "@/lib/works";
 
 // Projects come from Cloudinary (refreshed hourly, like /works); new slugs render on first visit
@@ -142,7 +143,7 @@ export default async function WorkDetailsPage({ params }: { params: Promise<{ sl
     const afterChapter = (i: number): RevealRowItem[][] =>
         i < chapters.length - 1 ? rows.slice(i, i + 1) : rows.slice(i);
 
-    const testimonial = content && filled(content.testimonial.quote) ? content.testimonial : null;
+    const testimonial = testimonialFor(slug);
     const hasStory = chapters.length > 0 || gallery.length > 0;
 
     return (
