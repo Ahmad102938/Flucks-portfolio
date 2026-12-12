@@ -49,7 +49,9 @@ export const HeroCarousel: React.FC<{
               fill
               className="block rounded-3xl border border-white/10 object-cover shadow-[0_18px_80px_rgba(0,0,0,0.55)]"
               style={{ objectPosition }}
-              priority={idx < 2}
+              // The track is centred, so the seam between the two copies is what shows first:
+              // load those eagerly (they also become the largest paint), the rest lazily
+              priority={idx >= images.length - 1 && idx <= images.length + 1}
               sizes="(max-width: 768px) 80vw, (max-width: 1024px) 48vw, 40vw"
             />
           </div>
