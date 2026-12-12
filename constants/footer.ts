@@ -19,7 +19,12 @@ export const footerLinks = [
             { label: "Home", href: "/" },
             { label: "Works", href: "/works" },
             { label: "Services", href: "/services" },
+            { label: "Process", href: "/process" },
+            { label: "MVP Cost", href: "/mvp-development-cost" },
             { label: "About", href: "/about" },
+            // TODO(owner): when the first blog post is published (draft: false), add
+            // { label: "Blog", href: "/blog" } here so every page links to it
+
         ]
     },
     {
