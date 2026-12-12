@@ -171,15 +171,28 @@ export default async function WorkDetailsPage({ params }: { params: Promise<{ sl
                 <section className="container mx-auto mb-12 space-y-14 px-4 sm:px-6 lg:px-8">
                     <div className="pt-6 md:pt-10">
                         <FadeUp className="flex items-center justify-between gap-4 border-b border-white/10 pb-5 text-[11px] font-medium uppercase tracking-[0.25em] text-zinc-500">
+                            {/* Same breadcrumb as the service pages; the year lives in the facts row */}
+                            <nav aria-label="Breadcrumb">
+                                <ol className="flex items-center gap-2">
+                                    <li>
+                                        <Link href="/" className="transition-colors hover:text-white">Home</Link>
+                                    </li>
+                                    <li aria-hidden className="text-zinc-700">/</li>
+                                    <li>
+                                        <Link href="/works" className="transition-colors hover:text-white">Works</Link>
+                                    </li>
+                                    <li aria-hidden className="hidden text-zinc-700 sm:block">/</li>
+                                    <li aria-current="page" className="hidden whitespace-nowrap text-white sm:block">{work.title}</li>
+                                </ol>
+                            </nav>
+                            <span className="hidden lg:block">{work.category}</span>
                             <span className="flex items-center gap-4">
+                                {inProgress && <InProgressBadge className="hidden whitespace-nowrap md:inline-flex" />}
                                 <span className="whitespace-nowrap">
                                     Case study <span className="text-white">{String(index + 1).padStart(2, "0")}</span>
                                     <span className="text-zinc-700"> / {String(total).padStart(2, "0")}</span>
                                 </span>
-                                {inProgress && <InProgressBadge className="hidden whitespace-nowrap md:inline-flex" />}
                             </span>
-                            <span className="hidden md:block">{work.category}</span>
-                            <span>{content?.year.trim()}</span>
                         </FadeUp>
                         {inProgress && (
                             <FadeUp delay={0.1} className="mt-6 md:hidden">
