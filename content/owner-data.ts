@@ -121,14 +121,14 @@ export interface ClientLogo {
 export const CLIENT_LOGOS: ClientLogo[] = [];
 
 // ---- Contact & company details -----------------------------------------------------------------
-// Used in the contact section and in the structured data search engines read. Leave a field ""
+// Used in the structured data search engines read (the city also appears in the contact section). Leave a field ""
 // until it's real; empty fields are simply left out.
 
 export const CONTACT = {
     /** International format, e.g. "+91 98765 43210" */
-    // TODO(owner): a phone number for enquiries, if you want one listed
+    // TODO(owner): a phone number for search engines' business details, if you want one listed
     phone: "",
-    /** International format; shown as a WhatsApp link in the contact section */
+    /** International format. Kept for reference; not shown on the site (removed from the contact section by request). */
     whatsapp: "+91 72608 49004",
     // TODO(owner): where Flucks is registered or based, e.g. city "Pune", region "Maharashtra"
     city: "",
