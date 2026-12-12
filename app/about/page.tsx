@@ -4,6 +4,8 @@ import { pageMetadata } from "@/lib/metadata";
 import { BackgroundLines } from "@/components/ui/background-lines";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbSchema } from "@/lib/structured-data";
 
 // About Page Components
 import { Hero } from "@/components/about/Hero";
@@ -24,6 +26,7 @@ export const metadata: Metadata = pageMetadata({
 export default function AboutPage() {
     return (
         <main className="relative min-h-screen bg-black text-slate-100 selection:bg-cyan-500/30">
+            <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "About", path: "/about" }])} />
             {/* Navigation */}
             <SiteHeader />
 
