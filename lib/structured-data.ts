@@ -104,6 +104,33 @@ export const faqSchema = (faqs: { question: string; answer: string }[]) => ({
     })),
 });
 
+export const blogPostingSchema = ({
+    title,
+    description,
+    path,
+    publishedAt,
+    updatedAt,
+}: {
+    title: string;
+    description: string;
+    path: string;
+    publishedAt: string;
+    updatedAt: string;
+}) => ({
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: title,
+    description,
+    url: absolute(path),
+    mainEntityOfPage: absolute(path),
+    image: absolute("/opengraph-image"),
+    datePublished: publishedAt,
+    dateModified: updatedAt,
+    author: { "@id": ORGANIZATION_ID },
+    publisher: { "@id": ORGANIZATION_ID },
+    inLanguage: "en",
+});
+
 export const caseStudySchema = ({
     title,
     description,
