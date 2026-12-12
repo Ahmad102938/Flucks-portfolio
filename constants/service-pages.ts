@@ -7,8 +7,8 @@
 // a case study links back to every service that lists it.
 
 export interface ServicePage {
+    /** URL slug and short name, from constants/service-index.ts */
     slug: string;
-    /** Short name used in links, breadcrumbs and the footer, e.g. "Web Development" */
     name: string;
     /** Browser tab and Google result title (the layout adds " · Flucks"). Aim for under 55 characters. */
     metaTitle: string;
@@ -31,6 +31,8 @@ export interface ServicePage {
     parent?: string;
 }
 
+import { SERVICE_INDEX, serviceLink } from "@/constants/service-index";
+
 // Shared promise behind every service: a team of engineers, not a single freelancer
 const TEAM_FAQ = {
     question: "Are you a freelancer or an agency?",
@@ -46,9 +48,8 @@ const LOCATION_FAQ = {
 
 export const SERVICE_PAGES: ServicePage[] = [
     {
-        slug: "web-development",
+        ...serviceLink("web-development"),
         updatedAt: "2026-12-12",
-        name: "Web Development",
         metaTitle: "Custom Web Development Services · Next.js Experts",
         metaDescription:
             "Custom web development services by Flucks: fast websites and full-stack web apps built from scratch in Next.js and React. Tell us what you need built.",
@@ -132,9 +133,8 @@ export const SERVICE_PAGES: ServicePage[] = [
         relatedProjects: ["urban-guest", "flenzo", "registration"],
     },
     {
-        slug: "mobile-app-development",
+        ...serviceLink("mobile-app-development"),
         updatedAt: "2026-12-12",
-        name: "App Development",
         metaTitle: "iOS & Android App Development Company in India",
         metaDescription:
             "Flucks is a mobile app development company in India building iOS, Android, Flutter and React Native apps from first prototype to store launch. Get a plan.",
@@ -218,9 +218,8 @@ export const SERVICE_PAGES: ServicePage[] = [
         relatedProjects: ["dreamblend", "music-streaming"],
     },
     {
-        slug: "mvp-development",
+        ...serviceLink("mvp-development"),
         updatedAt: "2026-12-12",
-        name: "MVP & Product Development",
         metaTitle: "MVP Development Company in India for Startups",
         metaDescription:
             "Flucks is an MVP development company in India: we scope, design and build launch-ready web, mobile and AI MVPs for startups in 6 to 16 weeks. Talk to us.",
@@ -304,9 +303,8 @@ export const SERVICE_PAGES: ServicePage[] = [
         relatedProjects: ["flenzo", "music-streaming", "dreamblend"],
     },
     {
-        slug: "ai-automation",
+        ...serviceLink("ai-automation"),
         updatedAt: "2026-12-12",
-        name: "AI Automation & Integration",
         metaTitle: "AI Integration & Automation Agency for Businesses",
         metaDescription:
             "Flucks is an AI integration and automation agency: chatbots, RAG pipelines, AI agents and workflow automation built into how your team works. Book a call.",
@@ -394,9 +392,8 @@ export const SERVICE_PAGES: ServicePage[] = [
         relatedProjects: ["flenzo", "videolab"],
     },
     {
-        slug: "product-design",
+        ...serviceLink("product-design"),
         updatedAt: "2026-12-12",
-        name: "UI/UX & Product Design",
         metaTitle: "UI/UX Design Agency in India for Web & Mobile Apps",
         metaDescription:
             "Flucks is a UI/UX design agency in India: research, wireframes, interface design, prototypes and design systems for websites, apps and SaaS. See our work.",
@@ -473,10 +470,9 @@ export const SERVICE_PAGES: ServicePage[] = [
 // Focused pages: each targets one specific search and links back to its core service
 const FOCUS_PAGES: ServicePage[] = [
     {
-        slug: "ai-chatbot-development",
+        ...serviceLink("ai-chatbot-development"),
         updatedAt: "2026-12-12",
         parent: "ai-automation",
-        name: "AI Chatbot Development",
         metaTitle: "AI Chatbot Development Company: Custom GPT Chatbots",
         metaDescription:
             "Flucks is an AI chatbot development company building custom GPT chatbots that answer from your own data, on your website, app, WhatsApp or Slack. Start now.",
@@ -560,10 +556,9 @@ const FOCUS_PAGES: ServicePage[] = [
         relatedProjects: ["flenzo", "videolab"],
     },
     {
-        slug: "rag-development",
+        ...serviceLink("rag-development"),
         updatedAt: "2026-12-12",
         parent: "ai-automation",
-        name: "RAG Pipeline Development",
         metaTitle: "RAG Development Services: Chat With Your Data",
         metaDescription:
             "RAG development services from Flucks: retrieval-augmented generation pipelines that let AI answer accurately, with sources, from your documents and data.",
@@ -647,10 +642,9 @@ const FOCUS_PAGES: ServicePage[] = [
         relatedProjects: ["flenzo", "videolab"],
     },
     {
-        slug: "workflow-automation",
+        ...serviceLink("workflow-automation"),
         updatedAt: "2026-12-12",
         parent: "ai-automation",
-        name: "Workflow Automation",
         metaTitle: "n8n Workflow Automation Agency: AI Automations",
         metaDescription:
             "Flucks is an n8n workflow automation agency: we automate data entry, approvals, reports and follow-ups across your tools with n8n, Make, Zapier and AI.",
@@ -734,10 +728,9 @@ const FOCUS_PAGES: ServicePage[] = [
         relatedProjects: ["videolab", "flenzo"],
     },
     {
-        slug: "website-redesign",
+        ...serviceLink("website-redesign"),
         updatedAt: "2026-12-12",
         parent: "web-development",
-        name: "Website Redesign",
         metaTitle: "Website Redesign Services That Keep Your SEO",
         metaDescription:
             "Website redesign services from Flucks: a faster, modern site that converts better, with URLs, redirects and SEO protected so rankings stay. Request an audit.",
@@ -821,10 +814,9 @@ const FOCUS_PAGES: ServicePage[] = [
         relatedProjects: ["urban-guest", "registration", "dreamblend"],
     },
     {
-        slug: "website-maintenance",
+        ...serviceLink("website-maintenance"),
         updatedAt: "2026-12-12",
         parent: "web-development",
-        name: "Website Maintenance",
         metaTitle: "Website Maintenance Services & App Support Plans",
         metaDescription:
             "Website maintenance services and app support from Flucks: updates, security patches, backups, monitoring, speed fixes and new features every month. Get started.",
@@ -908,10 +900,9 @@ const FOCUS_PAGES: ServicePage[] = [
         relatedProjects: ["urban-guest", "registration"],
     },
     {
-        slug: "web-development-company-india",
+        ...serviceLink("web-development-company-india"),
         updatedAt: "2026-12-12",
         parent: "web-development",
-        name: "Development Company in India",
         metaTitle: "Offshore Web & App Development Company in India",
         metaDescription:
             "Hiring a web development company in India? Flucks gives teams in the US, UK, Europe and the Gulf overlap hours, clear contracts and full code ownership.",
@@ -995,10 +986,9 @@ const FOCUS_PAGES: ServicePage[] = [
         relatedProjects: ["urban-guest", "flenzo", "dreamblend", "music-streaming"],
     },
     {
-        slug: "web-app-development-dubai",
+        ...serviceLink("web-app-development-dubai"),
         updatedAt: "2026-12-12",
         parent: "web-development",
-        name: "Web & App Development for Dubai",
         metaTitle: "Web & App Development for Dubai and UAE Businesses",
         metaDescription:
             "Web and app development for Dubai and UAE businesses: English and Arabic (RTL) websites, mobile apps and AI chatbots, built by Flucks in India. Get a quote.",
@@ -1081,10 +1071,9 @@ const FOCUS_PAGES: ServicePage[] = [
         relatedProjects: ["urban-guest", "flenzo", "dreamblend"],
     },
     {
-        slug: "software-development-europe",
+        ...serviceLink("software-development-europe"),
         updatedAt: "2026-12-12",
         parent: "web-development",
-        name: "Software Development for Europe & UK",
         metaTitle: "Software Development Partner for UK & European Teams",
         metaDescription:
             "A software development partner for UK and European teams: web apps, mobile apps and AI built with GDPR in mind, by a team in India. Book a call with Flucks.",
@@ -1167,10 +1156,9 @@ const FOCUS_PAGES: ServicePage[] = [
         relatedProjects: ["flenzo", "videolab", "dreamblend"],
     },
     {
-        slug: "hire-developers-india",
+        ...serviceLink("hire-developers-india"),
         updatedAt: "2026-12-12",
         parent: "web-development",
-        name: "Hire Developers in India",
         metaTitle: "Hire Dedicated Developers in India: Web, App & AI",
         metaDescription:
             "Hire dedicated developers in India from Flucks: Next.js, React Native, Node.js and AI engineers who join your team, backed by a studio. Tell us who you need.",
@@ -1256,6 +1244,11 @@ const FOCUS_PAGES: ServicePage[] = [
 ];
 
 export const ALL_SERVICE_PAGES: ServicePage[] = [...SERVICE_PAGES, ...FOCUS_PAGES];
+
+// Fail the build if a page and constants/service-index.ts disagree (the footer lists the index)
+if (ALL_SERVICE_PAGES.map((page) => page.slug).join() !== SERVICE_INDEX.map((service) => service.slug).join()) {
+    throw new Error("constants/service-index.ts must list every service page, in the same order");
+}
 
 export const getServicePage = (slug: string) => ALL_SERVICE_PAGES.find((page) => page.slug === slug) ?? null;
 

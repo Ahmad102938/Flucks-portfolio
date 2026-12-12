@@ -7,6 +7,7 @@ import { ClientLogos } from "@/components/works/client-logos";
 import { ReviewsShowcase } from "@/components/reviews-showcase";
 import { WorksGrid, WorksHeading } from "@/components/works/works-grid";
 import { getWorks } from "@/lib/works";
+import { isInProgress, liveUrlFor } from "@/constants/projects";
 import { JsonLd } from "@/components/json-ld";
 import { breadcrumbSchema } from "@/lib/structured-data";
 
@@ -34,7 +35,9 @@ export default async function WorksPage() {
                 <WorksHeading />
 
                 {/* Works Grid */}
-                <WorksGrid works={works} />
+                <WorksGrid
+                    works={works.map((work) => ({ ...work, liveUrl: liveUrlFor(work.slug, work.link), inProgress: isInProgress(work.slug) }))}
+                />
             </div>
 
             {/* Client logos: nothing until CLIENT_LOGOS in content/owner-data.ts is filled */}
