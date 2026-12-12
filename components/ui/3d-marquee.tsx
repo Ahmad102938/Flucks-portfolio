@@ -24,6 +24,7 @@ export const ThreeDMarquee = ({
   return (
     <div
       ref={ref}
+      aria-hidden
       className={cn(
         "mx-auto block h-[600px] overflow-hidden rounded-2xl max-sm:h-100",
         className,
@@ -64,7 +65,7 @@ export const ThreeDMarquee = ({
                     >
                       <Image
                         src={image}
-                        alt={`Image ${imageIndex + 1}`}
+                        alt=""
                         width={500}
                         height={360}
                         className="object-cover w-full h-full"

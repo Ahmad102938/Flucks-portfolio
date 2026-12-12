@@ -23,8 +23,14 @@ export type LegalDocument = {
 };
 
 const LAST_UPDATED = "18 October 2026";
-/** The same date as LAST_UPDATED, machine-readable, for the sitemap. Change both together. */
-export const LEGAL_UPDATED_AT = "2026-10-18";
+const CREDITS_UPDATED = "12 December 2026";
+/** Machine-readable versions of the dates above, for the sitemap. Change them together. */
+export const LEGAL_UPDATED_AT: Record<string, string> = {
+    terms: "2026-10-18",
+    privacy: "2026-10-18",
+    legal: "2026-10-18",
+    credits: "2026-12-12",
+};
 const SITE_HOST = SITE_URL.replace(/^https?:\/\//, "");
 
 export const TERMS: LegalDocument = {
@@ -219,7 +225,7 @@ export const CREDITS: LegalDocument = {
     title: "Credits",
     summary:
         "This site was designed and built in-house by Flucks, on the shoulders of some excellent open-source work. Thank you to everyone below.",
-    lastUpdated: LAST_UPDATED,
+    lastUpdated: CREDITS_UPDATED,
     sections: [
         {
             id: "typefaces",
@@ -265,6 +271,7 @@ export const CREDITS: LegalDocument = {
                 [
                     "Discovery First: interface and wireframe images collected from Dribbble and other public design portfolios",
                     "Pixel Perfect: the scrolling interface gallery, collected from Dribbble and other public design portfolios",
+                    "Recent Events & Works: two row thumbnails (the eCommerce and MCP server entries), collected from public design portfolios as stand-ins until we add screens of those projects",
                 ],
                 // Add named credits here as you identify them, e.g. "Pixel Perfect: dashboard shot by Jane Doe (dribbble.com/janedoe)"
                 `If one of these is your work and you'd like it credited by name, linked or removed, email ${CONTACT_EMAIL} and we'll sort it out promptly.`,
