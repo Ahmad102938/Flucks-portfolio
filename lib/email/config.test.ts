@@ -38,9 +38,17 @@ describe("getEmailConfig", () => {
         expect(c.responseTime).toBe("1–2 business days");
     });
 
+    it("books through Cal.com by default, from NEXT_PUBLIC_CAL_LINK", () => {
+        expect(getEmailConfig({}).bookingUrl).toBe("https://cal.com/masum-ahmad-raza-p1p8jm/intro");
+        expect(getEmailConfig({ NEXT_PUBLIC_CAL_LINK: "flucks/discovery" }).bookingUrl).toBe(
+            "https://cal.com/flucks/discovery",
+        );
+    });
+
     it("only accepts http(s) URLs for links and images", () => {
-        expect(getEmailConfig({}).bookingUrl).toBeNull();
-        expect(getEmailConfig({ NEXT_PUBLIC_BOOKING_URL: "javascript:alert(1)" }).bookingUrl).toBeNull();
+        expect(getEmailConfig({ NEXT_PUBLIC_BOOKING_URL: "javascript:alert(1)" }).bookingUrl).toBe(
+            "https://cal.com/masum-ahmad-raza-p1p8jm/intro",
+        );
         expect(getEmailConfig({ NEXT_PUBLIC_BOOKING_URL: "https://cal.com/flucks" }).bookingUrl).toBe(
             "https://cal.com/flucks",
         );

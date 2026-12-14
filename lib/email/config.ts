@@ -1,6 +1,7 @@
 import { ABOUT_CONTENT } from "@/constants/about";
 import { socialLinks } from "@/constants/footer";
 import { SITE_URL } from "@/constants/site";
+import { bookingPageUrl, calLinkFrom } from "@/lib/booking/cal";
 
 /**
  * Everything the contact emails need that isn't the lead itself, in one place.
@@ -60,7 +61,8 @@ export const getEmailConfig = (env: Env = process.env): EmailConfig => {
         leadFrom: `Flucks Leads <${addressOf(from)}>`,
         replyTo: value(env.EMAIL_REPLY_TO) ?? "contact@flucks.in",
         leadTo: value(env.LEAD_NOTIFICATION_TO) ?? value(env.EMAIL_TO) ?? "contact@flucks.in",
-        bookingUrl: url(env.NEXT_PUBLIC_BOOKING_URL),
+        // NEXT_PUBLIC_BOOKING_URL overrides; otherwise the Cal.com page (NEXT_PUBLIC_CAL_LINK)
+        bookingUrl: url(env.NEXT_PUBLIC_BOOKING_URL) ?? bookingPageUrl(calLinkFrom(env.NEXT_PUBLIC_CAL_LINK)),
         responseTime: value(env.RESPONSE_TIME) ?? "1–2 business days",
         founder: {
             name: value(env.FOUNDER_NAME) ?? value(about.author),

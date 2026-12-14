@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
-import { IconMail, IconMapPin, IconCheck, IconArrowRight } from "@tabler/icons-react";
+import { IconMail, IconMapPin, IconCheck, IconArrowRight, IconCalendarEvent, IconArrowUpRight } from "@tabler/icons-react";
 import { CONTACT } from "@/content/owner-data";
 import { CONTACT_EMAIL } from "@/constants/site";
 import Link from "next/link";
@@ -11,6 +11,7 @@ import { DepthTunnel } from "@/components/ui/depth-tunnel";
 import { socialLinks } from "@/constants/footer";
 import { BUDGETS, PAGE_COUNTS, PROJECT_TYPES, TIMELINES } from "@/lib/contact/options";
 import { attributionForSubmit } from "@/lib/contact/attribution";
+import { BookCallButton } from "@/components/booking/book-call-button";
 
 // Right-hand column of the form: edit freely
 const CONTACT_ASIDE = {
@@ -42,6 +43,8 @@ export const LetsConnect = () => {
 
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [status, setStatus] = useState<"idle" | "sending" | "success" | "error" | "limited">("idle");
+    // Who just sent the form, so the booking prompt can prefill Cal.com. Stays after the "Sent" state resets.
+    const [submitted, setSubmitted] = useState<{ name: string; email: string; refId?: string } | null>(null);
     const [isOtherCountry, setIsOtherCountry] = useState(false);
     const [isOtherProjectType, setIsOtherProjectType] = useState(false);
 
@@ -153,6 +156,7 @@ export const LetsConnect = () => {
         }
 
         setStatus("sending");
+        setSubmitted(null);
         try {
             const res = await fetch("/api/contact", {
                 method: "POST",
@@ -168,6 +172,11 @@ export const LetsConnect = () => {
 
             if (res.ok && data.success) {
                 setStatus("success");
+                setSubmitted({
+                    name: formData.name.trim(),
+                    email: formData.email.trim(),
+                    refId: typeof data.refId === "string" ? data.refId : undefined,
+                });
                 setFormData({
                     name: "",
                     email: "",
@@ -553,6 +562,31 @@ export const LetsConnect = () => {
                                             </>
                                         )}
                                     </motion.button>
+
+                                    {submitted && (
+                                        <motion.div
+                                            initial={{ opacity: 0, y: 8 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                                            className="mt-4 flex flex-col items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 text-left sm:flex-row"
+                                        >
+                                            <p className="text-sm text-zinc-300">
+                                                Want to skip the wait? <span className="text-white">Pick a time now.</span>
+                                            </p>
+                                            <BookCallButton
+                                                source="contact-success"
+                                                prefill={{
+                                                    name: submitted.name,
+                                                    email: submitted.email,
+                                                    notes: submitted.refId ? `Ref ${submitted.refId}` : undefined,
+                                                }}
+                                                className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm font-medium text-white transition-colors duration-300 hover:border-white/30 hover:bg-white/10"
+                                            >
+                                                Book a 30-min call
+                                                <IconArrowUpRight size={16} className="transition-transform duration-300 group-hover:rotate-45" />
+                                            </BookCallButton>
+                                        </motion.div>
+                                    )}
                                 </div>
                             </form>
                         </div>
@@ -586,6 +620,21 @@ export const LetsConnect = () => {
                                         </div>
                                         <h4 className="mb-1 text-xs font-medium text-zinc-400">Working</h4>
                                         <p className="text-lg font-medium text-white">{CONTACT.city ? `${CONTACT.city}, India` : "India"} — Working globally</p>
+                                    </div>
+
+                                    {/* Book a call */}
+                                    <div className="group">
+                                        <div className="mb-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-white transition-colors group-hover:bg-white group-hover:text-black">
+                                            <IconCalendarEvent size={16} />
+                                        </div>
+                                        <h4 className="mb-1 text-xs font-medium text-zinc-400">Prefer to talk?</h4>
+                                        <BookCallButton
+                                            source="contact-aside"
+                                            className="inline-flex items-center gap-1.5 text-left text-lg font-medium text-white underline decoration-white/0 underline-offset-4 transition-colors hover:decoration-white/60"
+                                        >
+                                            Book a 30-min call
+                                            <IconArrowUpRight size={18} className="transition-transform duration-300 group-hover:rotate-45" />
+                                        </BookCallButton>
                                     </div>
                                 </div>
 

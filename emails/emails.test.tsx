@@ -69,7 +69,9 @@ describe("booking call to action (C6)", () => {
     it("shows the button, the wait line and the booking wording for step 3", async () => {
         const html = await confirmation();
         expect(html).toContain("Book your intro call →");
-        expect(html).toContain('href="https://cal.com/flucks/intro"');
+        expect(html).toContain(
+            'href="https://cal.com/masum-ahmad-raza-p1p8jm/intro?name=Ada+Lovelace&amp;email=ada%40analytical.engine&amp;notes=Ref+FLK-261214-7Q2K"',
+        );
         expect(html).toContain("Prefer to wait? We&#x27;ll reach out within 1–2 business days.");
         expect(html).toContain("Pick a time below, or we&#x27;ll suggest one.");
     });

@@ -74,7 +74,7 @@ export default function ServicesPage() {
                     ))}
                 </div>
 
-                <ServicesCTA />
+                <ServicesCTA bookCall />
             </div>
 
             <SiteFooter />

@@ -36,7 +36,7 @@ export const minimalLead: Lead = {
 };
 
 const base = getEmailConfig({
-    NEXT_PUBLIC_BOOKING_URL: "https://cal.com/flucks/intro",
+    NEXT_PUBLIC_BOOKING_URL: "https://cal.com/masum-ahmad-raza-p1p8jm/intro",
     COMPANY_CITY: "Kolkata",
 });
 
