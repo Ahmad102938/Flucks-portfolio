@@ -1,10 +1,11 @@
+import type { ReactElement } from "react";
+import { render } from "@react-email/components";
 import { Resend } from "resend";
-import { CONTACT_EMAIL } from "@/constants/site";
 import type { Lead } from "@/lib/contact/lead";
-import ContactConfirmation from "@/emails/contact-confirmation";
-import LeadNotification, { leadSubject } from "@/emails/lead-notification";
-
-const DEFAULT_FROM = "Flucks <no-reply@flucks.in>";
+import { getEmailConfig } from "@/lib/email/config";
+import { relatedWork } from "@/lib/email/related-work";
+import ContactConfirmation, { confirmationSubject } from "@/emails/contact-confirmation";
+import LeadNotification, { leadSubject, type LeadMeta } from "@/emails/lead-notification";
 
 type SendResult = Awaited<ReturnType<Resend["emails"]["send"]>>;
 
@@ -14,43 +15,60 @@ const unwrap = async (pending: Promise<SendResult>) => {
     if (error) throw new Error(`Resend: ${error.message}`);
 };
 
-/**
- * Sends the lead alert to Flucks and the confirmation to the visitor, in parallel.
- * Throws if the lead alert fails (a lost lead is what matters). A failed confirmation
- * is only logged, so the visitor still sees their message go through.
- */
-export async function sendContactEmails(lead: Lead, opts: { now?: Date } = {}): Promise<void> {
-    const apiKey = process.env.RESEND_API_KEY;
-    const to = process.env.EMAIL_TO;
-    if (!apiKey) throw new Error("RESEND_API_KEY is not set");
-    if (!to) throw new Error("EMAIL_TO is not set");
+/** HTML plus a plain-text part (links written out), for clients and filters that prefer text */
+const renderBoth = async (email: ReactElement) => ({
+    html: await render(email),
+    text: await render(email, { plainText: true }),
+});
 
-    const from = process.env.EMAIL_FROM || DEFAULT_FROM;
+/**
+ * Sends the lead alert to the team and the confirmation to the visitor, in parallel.
+ * Throws if the lead alert fails (a lost lead is what matters; the form then shows an error and
+ * the visitor can retry). A failed confirmation is only logged, so the visitor still sees success.
+ */
+export async function sendContactEmails(
+    lead: Lead,
+    { refId, now = new Date(), meta }: { refId: string; now?: Date; meta: LeadMeta },
+): Promise<void> {
+    const apiKey = process.env.RESEND_API_KEY;
+    if (!apiKey) throw new Error("RESEND_API_KEY is not set");
+
+    const config = getEmailConfig();
     const resend = new Resend(apiKey);
+
+    const [alertBody, confirmationBody] = await Promise.all([
+        renderBoth(LeadNotification({ lead, refId, submittedAt: now, config, meta })),
+        renderBoth(
+            ContactConfirmation({ lead, refId, config, related: relatedWork(lead.projectType, config.siteUrl) }),
+        ),
+    ]);
 
     const [alert, confirmation] = await Promise.allSettled([
         unwrap(
             resend.emails.send({
-                from,
-                to: [to],
+                from: config.leadFrom,
+                to: [config.leadTo],
                 replyTo: lead.email,
-                subject: leadSubject(lead),
-                react: LeadNotification({ lead, submittedAt: opts.now ?? new Date() }),
+                subject: leadSubject(lead, refId),
+                ...alertBody,
             }),
         ),
         unwrap(
             resend.emails.send({
-                from,
+                from: config.from,
                 to: [lead.email],
-                replyTo: CONTACT_EMAIL,
-                subject: "Thanks for reaching out to Flucks",
-                react: ContactConfirmation({ lead }),
+                replyTo: config.replyTo,
+                subject: confirmationSubject(lead),
+                ...confirmationBody,
             }),
         ),
     ]);
 
     if (confirmation.status === "rejected") {
-        console.error("Contact confirmation email failed:", confirmation.reason);
+        console.error(`Contact confirmation email failed (#${refId}):`, confirmation.reason);
     }
-    if (alert.status === "rejected") throw alert.reason;
+    if (alert.status === "rejected") {
+        console.error(`Lead alert email failed (#${refId}):`, alert.reason);
+        throw alert.reason;
+    }
 }
