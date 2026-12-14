@@ -116,7 +116,7 @@ export const FaqAccordion = ({ faqs }: { faqs: { question: string; answer: strin
                             >
                                 <span
                                     className={cn(
-                                        "transition-[transform,color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1.5 group-focus-visible:underline",
+                                        "transition-[transform,color] duration-700 ease-out-quint group-hover:translate-x-1.5 group-focus-visible:underline",
                                         isOpen ? "text-white" : "text-zinc-200",
                                     )}
                                 >
@@ -124,7 +124,7 @@ export const FaqAccordion = ({ faqs }: { faqs: { question: string; answer: strin
                                 </span>
                                 <span
                                     className={cn(
-                                        "mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                                        "mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-700 ease-out-quint",
                                         isOpen
                                             ? "rotate-[135deg] border-white bg-white text-black"
                                             : "border-white/15 text-zinc-400 group-hover:border-white/40 group-hover:text-white",
@@ -140,14 +140,14 @@ export const FaqAccordion = ({ faqs }: { faqs: { question: string; answer: strin
                             role="region"
                             aria-labelledby={buttonId}
                             className={cn(
-                                "grid transition-[grid-template-rows] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none",
+                                "grid transition-[grid-template-rows] duration-700 ease-in-out-cubic motion-reduce:transition-none",
                                 isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
                             )}
                         >
                             <div className="overflow-hidden">
                                 <p
                                     className={cn(
-                                        "max-w-3xl pb-7 pr-12 leading-relaxed text-zinc-400 transition-[opacity,transform,filter] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] md:text-lg",
+                                        "max-w-3xl pb-7 pr-12 leading-relaxed text-zinc-400 transition-[opacity,transform,filter] duration-700 ease-out-quint md:text-lg",
                                         isOpen ? "translate-y-0 opacity-100 blur-0 delay-150" : "-translate-y-2 opacity-0 blur-[2px]",
                                     )}
                                 >

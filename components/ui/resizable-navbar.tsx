@@ -135,11 +135,11 @@ export const NavbarBrand = () => {
 // Only transform and max-width transition here (all in CSS). The old
 // version spring-animated width/gap/backdrop-filter/box-shadow on the main thread.
 const navTransition =
-  "transition-[max-width,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]";
+  "transition-[max-width,transform] duration-500 ease-out-quint";
 
 // Mobile keeps the original solid dark bar (glass is a laptop-only treatment)
 const mobileNavTransition =
-  "transition-[max-width,transform,background-color,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]";
+  "transition-[max-width,transform,background-color,border-color] duration-500 ease-out-quint";
 
 // Frosted-glass backdrop (see .glass-surface in globals.css); fades in via opacity only
 const GlassSurface = ({ visible }: { visible: boolean }) => (

@@ -78,6 +78,15 @@ export default {
 				marquee: 'marquee 26s linear infinite',
 				'hero-slider': 'hero-slider 16s linear infinite'
 			},
+			// Named so they don't clash with tailwindcss-animate's ease-*/duration-* (arbitrary values are ambiguous)
+			transitionTimingFunction: {
+				'out-quint': 'cubic-bezier(0.22,1,0.36,1)',
+				'out-back': 'cubic-bezier(0.34,1.56,0.64,1)',
+				'in-out-cubic': 'cubic-bezier(0.65,0,0.35,1)'
+			},
+			transitionDuration: {
+				'1100': '1100ms'
+			},
 			borderRadius: {
 				lg: 'var(--radius)',
 				md: 'calc(var(--radius) - 2px)',
