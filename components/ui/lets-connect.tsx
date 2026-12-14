@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
-import { IconMail, IconMapPin, IconCheck, IconArrowRight, IconCalendarEvent, IconArrowUpRight } from "@tabler/icons-react";
+import { AnimatePresence, motion, useScroll, useTransform, useReducedMotion } from "motion/react";
+import { IconMail, IconMapPin, IconArrowRight, IconCalendarEvent, IconArrowUpRight } from "@tabler/icons-react";
+import { BookCallButton } from "@/components/booking/book-call-button";
 import { CONTACT } from "@/content/owner-data";
 import { CONTACT_EMAIL } from "@/constants/site";
 import Link from "next/link";
@@ -11,7 +12,8 @@ import { DepthTunnel } from "@/components/ui/depth-tunnel";
 import { socialLinks } from "@/constants/footer";
 import { BUDGETS, PAGE_COUNTS, PROJECT_TYPES, TIMELINES } from "@/lib/contact/options";
 import { attributionForSubmit } from "@/lib/contact/attribution";
-import { BookCallButton } from "@/components/booking/book-call-button";
+import { ContactSuccess, type ContactSubmission } from "@/components/ui/contact-success";
+import { getLenis } from "@/lib/scroll";
 
 // Right-hand column of the form: edit freely
 const CONTACT_ASIDE = {
@@ -43,8 +45,10 @@ export const LetsConnect = () => {
 
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [status, setStatus] = useState<"idle" | "sending" | "success" | "error" | "limited">("idle");
-    // Who just sent the form, so the booking prompt can prefill Cal.com. Stays after the "Sent" state resets.
-    const [submitted, setSubmitted] = useState<{ name: string; email: string; refId?: string } | null>(null);
+    // Who just sent the form: swaps the form for the success panel and prefills the Cal.com booking
+    const [submitted, setSubmitted] = useState<ContactSubmission | null>(null);
+    const formColumnRef = useRef<HTMLDivElement>(null);
+    const [formHeight, setFormHeight] = useState<number>();
     const [isOtherCountry, setIsOtherCountry] = useState(false);
     const [isOtherProjectType, setIsOtherProjectType] = useState(false);
 
@@ -172,11 +176,21 @@ export const LetsConnect = () => {
 
             if (res.ok && data.success) {
                 setStatus("success");
+                // Keep the card the same height so the page below doesn't jump
+                setFormHeight(formColumnRef.current?.querySelector<HTMLElement>("[data-form-body]")?.offsetHeight);
                 setSubmitted({
                     name: formData.name.trim(),
                     email: formData.email.trim(),
                     refId: typeof data.refId === "string" ? data.refId : undefined,
+                    responseTime: typeof data.responseTime === "string" ? data.responseTime : undefined,
                 });
+                // The button is at the bottom of a long form: bring the panel's top into view
+                const top = formColumnRef.current?.getBoundingClientRect().top ?? 0;
+                if (top < 80 && formColumnRef.current) {
+                    const lenis = getLenis();
+                    if (lenis) lenis.scrollTo(formColumnRef.current, { offset: -120, duration: 1.1 });
+                    else formColumnRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
                 setFormData({
                     name: "",
                     email: "",
@@ -190,7 +204,6 @@ export const LetsConnect = () => {
                     timeline: "",
                     hp_check: "",
                 });
-                setTimeout(() => setStatus("idle"), 5000);
             } else {
                 setStatus(res.status === 429 ? "limited" : "error");
             }
@@ -279,7 +292,26 @@ export const LetsConnect = () => {
 
                     <div className="grid gap-4 lg:gap-0 lg:grid-cols-[1.5fr,1fr]">
                         {/* Left Column: Form */}
-                        <div className="p-6 sm:p-8 lg:p-10 lg:border-r lg:border-white/10">
+                        <div ref={formColumnRef} className="p-6 sm:p-8 lg:p-10 lg:border-r lg:border-white/10">
+                          <AnimatePresence mode="wait" initial={false}>
+                          {submitted ? (
+                            <ContactSuccess
+                                key="sent"
+                                submission={submitted}
+                                minHeight={formHeight}
+                                onReset={() => {
+                                    setSubmitted(null);
+                                    setStatus("idle");
+                                }}
+                            />
+                          ) : (
+                          <motion.div
+                            key="form"
+                            data-form-body=""
+                            exit={{ opacity: 0, y: -8, filter: "blur(6px)", transition: { duration: 0.35 } }}
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                          >
                             <div className="mb-6">
                                 <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-2xl bg-white/5 text-white">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="icon icon-tabler icons-tabler-outline icon-tabler-message-2"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M8 9h8" /><path d="M8 13h6" /><path d="M9 18h-3a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-3l-3 3l-3 -3z" /></svg>
@@ -530,9 +562,6 @@ export const LetsConnect = () => {
                                 </div>
 
                                 <div className="pt-2 text-center">
-                                    {status === "success" && (
-                                        <p className="mb-2 text-sm text-green-400">Thanks! We’ll contact you shortly.</p>
-                                    )}
                                     {status === "error" && (
                                         <p className="mb-2 text-sm text-red-400">Something went wrong. Please try again.</p>
                                     )}
@@ -550,11 +579,6 @@ export const LetsConnect = () => {
                                                 <span className="h-4 w-4 animate-spin rounded-full border-2 border-black/20 border-t-black" />
                                                 Sending…
                                             </>
-                                        ) : status === "success" ? (
-                                            <>
-                                                <IconCheck size={16} stroke={2.5} />
-                                                Sent. Talk soon
-                                            </>
                                         ) : (
                                             <>
                                                 Send enquiry
@@ -563,32 +587,11 @@ export const LetsConnect = () => {
                                         )}
                                     </motion.button>
 
-                                    {submitted && (
-                                        <motion.div
-                                            initial={{ opacity: 0, y: 8 }}
-                                            animate={{ opacity: 1, y: 0 }}
-                                            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                                            className="mt-4 flex flex-col items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 text-left sm:flex-row"
-                                        >
-                                            <p className="text-sm text-zinc-300">
-                                                Want to skip the wait? <span className="text-white">Pick a time now.</span>
-                                            </p>
-                                            <BookCallButton
-                                                source="contact-success"
-                                                prefill={{
-                                                    name: submitted.name,
-                                                    email: submitted.email,
-                                                    notes: submitted.refId ? `Ref ${submitted.refId}` : undefined,
-                                                }}
-                                                className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm font-medium text-white transition-colors duration-300 hover:border-white/30 hover:bg-white/10"
-                                            >
-                                                Book a 30-min call
-                                                <IconArrowUpRight size={16} className="transition-transform duration-300 group-hover:rotate-45" />
-                                            </BookCallButton>
-                                        </motion.div>
-                                    )}
                                 </div>
                             </form>
+                          </motion.div>
+                          )}
+                          </AnimatePresence>
                         </div>
 
                         {/* Right Column: Info - Sticky Behavior */}
