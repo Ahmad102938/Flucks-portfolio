@@ -84,13 +84,17 @@ describe("parseLead", () => {
 });
 
 describe("isHoneypotFilled", () => {
-    it("is true when the website field has text", () => {
-        expect(isHoneypotFilled({ website: "x" })).toBe(true);
+    it("is true when the hp_check field has text", () => {
+        expect(isHoneypotFilled({ hp_check: "x" })).toBe(true);
+    });
+
+    it("ignores a website field, which password managers may autofill", () => {
+        expect(isHoneypotFilled({ website: "https://ada.dev" })).toBe(false);
     });
 
     it("is false when the field is missing, blank or the body is not an object", () => {
         expect(isHoneypotFilled({})).toBe(false);
-        expect(isHoneypotFilled({ website: "   " })).toBe(false);
+        expect(isHoneypotFilled({ hp_check: "   " })).toBe(false);
         expect(isHoneypotFilled(null)).toBe(false);
     });
 });

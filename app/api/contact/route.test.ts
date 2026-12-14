@@ -51,7 +51,7 @@ describe("POST /api/contact", () => {
 
     it("fakes success for a filled honeypot without sending", async () => {
         const POST = await loadPost();
-        const res = await post(POST, { ...valid, website: "spam" });
+        const res = await post(POST, { ...valid, hp_check: "spam" });
         expect(res.status).toBe(200);
         expect(await res.json()).toEqual({ success: true });
         expect(sendContactEmails).not.toHaveBeenCalled();
@@ -71,7 +71,13 @@ describe("POST /api/contact", () => {
 
     it("does not count honeypot hits toward the limit", async () => {
         const POST = await loadPost();
-        for (let i = 0; i < 6; i++) await post(POST, { ...valid, website: "spam" });
+        for (let i = 0; i < 6; i++) await post(POST, { ...valid, hp_check: "spam" });
+        expect((await post(POST, valid)).status).toBe(200);
+    });
+
+    it("does not count rejected submissions toward the limit", async () => {
+        const POST = await loadPost();
+        for (let i = 0; i < 6; i++) await post(POST, { ...valid, email: "nope" });
         expect((await post(POST, valid)).status).toBe(200);
     });
 

@@ -23,12 +23,13 @@ export async function POST(req: Request) {
     // Bots fill the hidden field; tell them it worked and send nothing
     if (isHoneypotFilled(body)) return NextResponse.json({ success: true }, { status: 200 });
 
+    // Rejected input sends nothing, so it doesn't count toward the visitor's limit
+    const parsed = parseLead(body);
+    if (!parsed.ok) return NextResponse.json({ error: parsed.error }, { status: 400 });
+
     if (!limiter.hit(clientKey(req))) {
         return NextResponse.json({ error: "Too many requests" }, { status: 429 });
     }
-
-    const parsed = parseLead(body);
-    if (!parsed.ok) return NextResponse.json({ error: parsed.error }, { status: 400 });
 
     try {
         await sendContactEmails(parsed.lead);

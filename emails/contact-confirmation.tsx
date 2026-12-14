@@ -9,37 +9,27 @@ const STEPS = [
     ["We book a kickoff call", "A short call to agree on scope, timeline and next steps."],
 ] as const;
 
-const row = (name: string, value: string) =>
-    value ? (
-        <Text key={name} style={{ ...body, margin: "0 0 6px" }}>
-            <span style={{ color: colors.muted }}>{name}: </span>
-            <span style={{ color: colors.text }}>{value}</span>
-        </Text>
-    ) : null;
+/**
+ * The confirmation goes to whatever address was typed into the form, so it must not carry
+ * anything a stranger could use as a message to someone else. Only a plain first name is
+ * echoed back; anything that doesn't look like one becomes "there".
+ */
+const greetingName = (name: string) => {
+    const first = name.split(/\s+/)[0] ?? "";
+    return /^\p{L}[\p{L}'’-]{0,23}$/u.test(first) ? first : "there";
+};
 
 export const ContactConfirmation = ({ lead }: { lead: Lead }) => {
-    const firstName = lead.name.split(/\s+/)[0] || lead.name;
+    const firstName = greetingName(lead.name);
 
     return (
         <EmailLayout preview="We got your message. Here's what happens next.">
             <Text style={heading}>
                 Thanks, <span style={accent}>{firstName}</span>.
             </Text>
-            <Text style={body}>
-                Your message reached us. Here is a copy of what you sent, and what happens next.
+            <Text style={{ ...body, marginBottom: "28px" }}>
+                Your message reached us, and it&apos;s with the team now. Here&apos;s what happens next.
             </Text>
-
-            <Section style={{ ...card, margin: "24px 0" }}>
-                <Text style={label}>Your message</Text>
-                {row("Project type", lead.projectType)}
-                {row("Pages", lead.numberOfPages)}
-                {row("Budget", lead.budget)}
-                {lead.message ? (
-                    <Text style={{ ...body, color: colors.text, whiteSpace: "pre-wrap", margin: "12px 0 0" }}>
-                        {lead.message}
-                    </Text>
-                ) : null}
-            </Section>
 
             <Text style={label}>What happens next</Text>
             {STEPS.map(([title, detail], i) => (

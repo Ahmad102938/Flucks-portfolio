@@ -58,6 +58,12 @@ export const parseLead = (
     return { ok: true, lead };
 };
 
-/** The form's hidden "website" field: people never see it, bots fill it in. */
-export const isHoneypotFilled = (body: unknown): boolean =>
-    isRecord(body) && typeof body.website === "string" && body.website.trim() !== "";
+/** Name of the form's hidden trap field. Deliberately meaningless, so password managers never autofill it. */
+export const HONEYPOT_FIELD = "hp_check";
+
+/** People never see the trap field; bots fill it in. */
+export const isHoneypotFilled = (body: unknown): boolean => {
+    if (!isRecord(body)) return false;
+    const value = body[HONEYPOT_FIELD];
+    return typeof value === "string" && value.trim() !== "";
+};
