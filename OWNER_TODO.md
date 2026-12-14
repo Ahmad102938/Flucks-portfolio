@@ -16,6 +16,23 @@ deploy. These are the steps only you can do, in order. What changed is in `SEO_C
       pages (the next one took 11 seconds); if a Vercel build hangs, cancel and redeploy, and
       tell me so I can look at the Cloudinary request.
 
+## 1b. Contact form emails (Resend), before the deploy
+
+The contact form now sends through Resend instead of Gmail. Without these steps, the form
+shows "Something went wrong" in production.
+
+- [ ] In Resend → Domains, add **flucks.in** and add the DNS records it lists (SPF/DKIM, and
+      MX for bounces) at your domain registrar. Wait until Resend shows the domain as Verified.
+- [ ] In Vercel → Settings → Environment Variables (Production and Preview), add:
+      - `RESEND_API_KEY`: your Resend API key (starts with `re_`)
+      - `EMAIL_TO`: the inbox that should get lead alerts
+      - `EMAIL_FROM` (optional): leave unset to send as `Flucks <no-reply@flucks.in>`
+- [ ] Delete `EMAIL_USER` and `EMAIL_PASS` from Vercel; nothing reads them any more.
+- [ ] Make sure **contact@flucks.in** is a real inbox: the confirmation email tells visitors
+      to write there.
+- [ ] After deploying, send yourself a test message through the form. You should get the lead
+      alert, and the address you typed should get the confirmation.
+
 ## 2. Google Search Console (the day you deploy)
 
 - [ ] Add a **Domain** property for `flucks.in` (Search Console → Add property → Domain), and

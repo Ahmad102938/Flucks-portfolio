@@ -34,10 +34,11 @@ export const LetsConnect = () => {
         budget: "",
         message: "",
         preferredResponseMethod: "email",
+        website: "", // honeypot: hidden from people, bots fill it in
     });
 
     const [errors, setErrors] = useState<Record<string, string>>({});
-    const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+    const [status, setStatus] = useState<"idle" | "sending" | "success" | "error" | "limited">("idle");
     const [isOtherCountry, setIsOtherCountry] = useState(false);
     const [isOtherProjectType, setIsOtherProjectType] = useState(false);
 
@@ -165,10 +166,11 @@ export const LetsConnect = () => {
                     budget: "",
                     message: "",
                     preferredResponseMethod: "email",
+                    website: "",
                 });
                 setTimeout(() => setStatus("idle"), 5000);
             } else {
-                setStatus("error");
+                setStatus(res.status === 429 ? "limited" : "error");
             }
         } catch (error) {
             setStatus("error");
@@ -270,6 +272,12 @@ export const LetsConnect = () => {
                             </div>
 
                             <form className="space-y-4" onSubmit={handleSubmit}>
+                                <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                                    <label>
+                                        Website
+                                        <input type="text" name="website" tabIndex={-1} autoComplete="off" value={formData.website} onChange={handleChange} />
+                                    </label>
+                                </div>
                                 <div className="grid gap-4 md:grid-cols-2">
                                     <div className="group/field space-y-1.5">
                                         <label className="text-xs font-medium tracking-wide text-zinc-400 transition-colors duration-300 group-focus-within/field:text-white">
@@ -523,6 +531,9 @@ export const LetsConnect = () => {
                                     )}
                                     {status === "error" && (
                                         <p className="mb-2 text-sm text-red-400">Something went wrong. Please try again.</p>
+                                    )}
+                                    {status === "limited" && (
+                                        <p className="mb-2 text-sm text-red-400">Too many messages. Please try again in a bit.</p>
                                     )}
                                     <motion.button
                                         whileHover={{ scale: 1.01 }}
