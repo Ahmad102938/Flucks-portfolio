@@ -62,7 +62,7 @@ export async function POST(req: Request) {
                 device: summarizeUserAgent(req.headers.get("user-agent")),
             },
         });
-        return NextResponse.json({ success: true }, { status: 200 });
+        return NextResponse.json({ success: true, refId }, { status: 200 });
     } catch (error) {
         console.error(`Contact API Error (#${refId}):`, error);
         return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });

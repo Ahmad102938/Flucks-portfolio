@@ -40,6 +40,8 @@ interface NavItemsProps {
   items: {
     name: string;
     link: string;
+    /** Runs instead of navigating to `link` (e.g. gliding to the contact form) */
+    onClick?: () => void;
   }[];
   className?: string;
   onItemClick?: () => void;
@@ -231,7 +233,13 @@ export const NavItems = ({ items, className, onItemClick }: NavItemsProps) => {
               // Keyboard focus is deliberate, so it moves the lens right away
               onFocus={() => settleHover(idx, 0)}
               onBlur={() => settleHover(null, LEAVE_SETTLE_MS)}
-              onClick={onItemClick}
+              onClick={(e) => {
+                if (item.onClick) {
+                  e.preventDefault();
+                  item.onClick();
+                }
+                onItemClick?.();
+              }}
               aria-current={idx === activeIdx ? "page" : undefined}
               className={cn(
                 "relative block whitespace-nowrap px-4 py-2 font-medium outline-none transition-colors duration-300",

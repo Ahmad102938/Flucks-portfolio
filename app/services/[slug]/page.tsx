@@ -148,7 +148,7 @@ export default async function ServiceLandingPage({ params }: { params: Promise<{
                     links={otherServices.map((other) => ({ href: `/services/${other.slug}`, name: other.name }))}
                 />
 
-                <ServicesCTA />
+                <ServicesCTA bookCall />
             </div>
 
             <SiteFooter />

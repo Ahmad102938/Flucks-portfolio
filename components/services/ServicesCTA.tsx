@@ -12,6 +12,7 @@ import {
 import { SERVICES_CONTENT } from "@/constants/services";
 import { useGoToContact } from "@/lib/use-go-to-contact";
 import { IconArrowUpRight } from "@tabler/icons-react";
+import { BookCallButton } from "@/components/booking/book-call-button";
 
 const SCROLL_SPRING = { stiffness: 120, damping: 24, mass: 0.6 };
 
@@ -59,7 +60,8 @@ const Word = ({
     );
 };
 
-export const ServicesCTA = () => {
+/** `bookCall` adds a quiet "book a call" link under the main button (used on the service pages). */
+export const ServicesCTA = ({ bookCall = false }: { bookCall?: boolean }) => {
     const { title, button } = SERVICES_CONTENT.cta;
     const goToContact = useGoToContact();
     const sectionRef = useRef<HTMLElement>(null);
@@ -107,6 +109,17 @@ export const ServicesCTA = () => {
                         <span>{button}</span>
                         <IconArrowUpRight className="w-5 h-5 group-hover:rotate-45 transition-transform duration-300" />
                     </button>
+                    {bookCall && (
+                        <p className="mt-6 text-sm text-zinc-400">
+                            Prefer to talk first?{" "}
+                            <BookCallButton
+                                source="services-cta"
+                                className="font-medium text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white"
+                            >
+                                Book a 30-min call
+                            </BookCallButton>
+                        </p>
+                    )}
                 </motion.div>
             </div>
         </section>

@@ -1,4 +1,5 @@
 import { Button, Column, Img, Link, Row, Section, Text } from "@react-email/components";
+import { withPrefill } from "@/lib/booking/cal";
 import type { Lead } from "@/lib/contact/lead";
 import { BUDGETS, PROJECT_TYPES, TIMELINES, fromList } from "@/lib/contact/options";
 import type { EmailConfig } from "@/lib/email/config";
@@ -110,7 +111,11 @@ export const ContactConfirmation = ({ lead, refId, config, related }: Props) => 
 
             {config.bookingUrl ? (
                 <Section className="fx-rise fx-d4" style={{ margin: `8px 0 32px` }}>
-                    <Button href={config.bookingUrl} className="fx-btn" style={button}>
+                    <Button
+                        href={withPrefill(config.bookingUrl, { name: lead.name, email: lead.email, notes: `Ref ${refId}` })}
+                        className="fx-btn"
+                        style={button}
+                    >
                         Book your intro call →
                     </Button>
                     <Text style={{ ...body, fontSize: "13px", lineHeight: "20px", margin: "12px 0 0" }}>

@@ -35,7 +35,9 @@ describe("POST /api/contact", () => {
         const POST = await loadPost();
         const res = await post(POST, valid);
         expect(res.status).toBe(200);
-        expect(await res.json()).toEqual({ success: true });
+        const json = await res.json();
+        expect(json).toEqual({ success: true, refId: expect.stringMatching(/^FLK-\d{6}-[0-9A-Z]{4}$/) });
+        expect(json.refId).toBe(sendContactEmails.mock.calls[0][1].refId);
         expect(sendContactEmails).toHaveBeenCalledTimes(1);
         expect(sendContactEmails.mock.calls[0][0]).toMatchObject({ name: "Ada Lovelace", budget: "" });
     });

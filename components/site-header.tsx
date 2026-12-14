@@ -17,13 +17,17 @@ import { GlassButton } from "@/components/ui/glass-button";
 import { HoverBorderGradient } from "@/components/ui/hover-border-gradient";
 import homeContent from "@/constants/home.json";
 import { useGoToContact } from "@/lib/use-go-to-contact";
+import { useBookCall } from "@/components/booking/book-call-button";
 
 const NAV_ITEMS = homeContent.navItems;
+// Real link for no-JS and "open in new tab"; a normal click glides to the form instead
+const CONTACT_HREF = "/#lets-connect";
 
 export function SiteHeader() {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const ignoreScrollCloseUntilRef = React.useRef(0);
     const goToContact = useGoToContact();
+    const bookCall = useBookCall();
 
 
     useEffect(() => {
@@ -54,23 +58,28 @@ export function SiteHeader() {
                 <NavbarBrand />
 
                 <NavItems
-                    items={NAV_ITEMS.map((item) => {
-                        let link = "/";
-                        if (item === "Works") link = "/works";
-                        if (item === "Services") link = "/services";
-                        if (item === "About Us") link = "/about";
-                        return {
-                            name: item,
-                            link,
-                        };
-                    })}
+                    items={[
+                        ...NAV_ITEMS.map((item) => {
+                            let link = "/";
+                            if (item === "Works") link = "/works";
+                            if (item === "Services") link = "/services";
+                            if (item === "About Us") link = "/about";
+                            return {
+                                name: item,
+                                link,
+                            };
+                        }),
+                        { name: "Connect", link: CONTACT_HREF, onClick: goToContact },
+                    ]}
                 />
 
                 <div className="flex items-center gap-4">
                     <GlassButton variant="clear" href="/works">See our work</GlassButton>
-                    <GlassButton variant="tinted" onClick={goToContact}>
-                        Let&apos;s connect
-                    </GlassButton>
+                    <span className="contents" onPointerEnter={bookCall.preload} onFocus={bookCall.preload}>
+                        <GlassButton variant="tinted" onClick={() => bookCall.open(undefined, "header")}>
+                            Book a call
+                        </GlassButton>
+                    </span>
                 </div>
             </NavBody>
 
@@ -103,6 +112,17 @@ export function SiteHeader() {
                             </Link>
                         );
                     })}
+                    <Link
+                        href={CONTACT_HREF}
+                        onClick={(e) => {
+                            e.preventDefault();
+                            setMobileMenuOpen(false);
+                            goToContact();
+                        }}
+                        className="text-sm font-medium text-slate-200 hover:text-white transition-colors"
+                    >
+                        Connect
+                    </Link>
                     <div className="mt-2 flex flex-col gap-2 items-center">
                         <NavbarButton
                             variant="secondary"
@@ -115,14 +135,16 @@ export function SiteHeader() {
                         <HoverBorderGradient
                             containerClassName="rounded-full w-full group"
                             as="button"
+                            aria-haspopup="dialog"
+                            onPointerEnter={bookCall.preload}
                             onClick={() => {
                                 setMobileMenuOpen(false);
-                                goToContact();
+                                bookCall.open(undefined, "header-mobile");
                             }}
                             className="bg-slate-950 text-white flex items-center justify-center space-x-2 w-full transition-all duration-300 hover:bg-slate-800 hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.2),inset_0_-1px_0_0_rgba(0,0,0,0.4)]"
                         >
                             <span className="inline-block transition-transform duration-300 group-hover:scale-110">
-                                Let&apos;s connect
+                                Book a call
                             </span>
                         </HoverBorderGradient>
                     </div>
