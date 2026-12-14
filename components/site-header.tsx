@@ -17,11 +17,10 @@ import { GlassButton } from "@/components/ui/glass-button";
 import { HoverBorderGradient } from "@/components/ui/hover-border-gradient";
 import homeContent from "@/constants/home.json";
 import { useGoToContact } from "@/lib/use-go-to-contact";
+import { CONTACT_HREF } from "@/lib/scroll";
 import { useBookCall } from "@/components/booking/book-call-button";
 
 const NAV_ITEMS = homeContent.navItems;
-// Real link for no-JS and "open in new tab"; a normal click glides to the form instead
-const CONTACT_HREF = "/#lets-connect";
 
 export function SiteHeader() {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);

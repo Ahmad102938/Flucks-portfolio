@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { formElapsedMs, isHoneypotFilled, parseLead, parseTracking } from "@/lib/contact/lead";
 import { createRateLimiter } from "@/lib/contact/rate-limit";
+import { getEmailConfig } from "@/lib/email/config";
 import { makeRefId } from "@/lib/email/format";
 import { summarizeUserAgent } from "@/lib/email/user-agent";
 import { sendContactEmails } from "@/lib/mailer";
@@ -62,7 +63,7 @@ export async function POST(req: Request) {
                 device: summarizeUserAgent(req.headers.get("user-agent")),
             },
         });
-        return NextResponse.json({ success: true, refId }, { status: 200 });
+        return NextResponse.json({ success: true, refId, responseTime: getEmailConfig().responseTime }, { status: 200 });
     } catch (error) {
         console.error(`Contact API Error (#${refId}):`, error);
         return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
