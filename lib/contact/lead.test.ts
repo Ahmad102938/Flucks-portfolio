@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isHoneypotFilled, parseLead } from "./lead";
+import { formElapsedMs, isHoneypotFilled, parseLead, parseTracking } from "./lead";
 
 const valid = {
     name: "  Ada Lovelace ",
@@ -27,6 +27,7 @@ describe("parseLead", () => {
                 budget: "",
                 message: "",
                 preferredResponseMethod: "",
+                timeline: "",
             },
         });
     });
@@ -96,5 +97,74 @@ describe("isHoneypotFilled", () => {
         expect(isHoneypotFilled({})).toBe(false);
         expect(isHoneypotFilled({ hp_check: "   " })).toBe(false);
         expect(isHoneypotFilled(null)).toBe(false);
+    });
+});
+
+describe("timeline", () => {
+    it("is parsed like the other optional fields", () => {
+        const result = parseLead({ ...valid, timeline: " Within 1 month " });
+        expect(result.ok && result.lead.timeline).toBe("Within 1 month");
+        expect(parseLead(valid)).toMatchObject({ ok: true, lead: { timeline: "" } });
+    });
+});
+
+describe("email strictness", () => {
+    it.each(["a@b.co?cc=x@y.z", "a@b.co&body=hi", "<a@b.co>", "a,b@c.co", 'a"b@c.co'])(
+        "rejects %s, which could inject into a mailto link",
+        (email) => {
+            expect(errorOf({ ...valid, email })).toBe("Invalid email format");
+        },
+    );
+
+    it("accepts plus-addressing and subdomains", () => {
+        expect(errorOf({ ...valid, email: "ada+flucks@mail.example.co.uk" })).toBeNull();
+    });
+});
+
+describe("parseTracking", () => {
+    it("keeps http(s) URLs and UTM values", () => {
+        expect(
+            parseTracking({
+                sourcePage: "https://flucks.in/?utm_source=x",
+                referrer: "https://google.com/",
+                utm: { source: "linkedin", medium: "social", campaign: "launch", term: "", content: "post" },
+            }),
+        ).toEqual({
+            sourcePage: "https://flucks.in/?utm_source=x",
+            referrer: "https://google.com/",
+            utmSource: "linkedin",
+            utmMedium: "social",
+            utmCampaign: "launch",
+            utmTerm: "",
+            utmContent: "post",
+        });
+    });
+
+    it("drops anything malformed instead of failing the submission", () => {
+        const t = parseTracking({
+            sourcePage: "javascript:alert(1)",
+            referrer: 42,
+            utm: { source: "x".repeat(201), medium: "a\nb" },
+        });
+        expect(t.sourcePage).toBe("");
+        expect(t.referrer).toBe("");
+        expect(t.utmSource).toBe("");
+        expect(t.utmMedium).toBe("a b");
+        expect(parseTracking(null).sourcePage).toBe("");
+    });
+
+    it("drops URLs over 500 characters", () => {
+        expect(parseTracking({ sourcePage: `https://flucks.in/${"a".repeat(500)}` }).sourcePage).toBe("");
+    });
+});
+
+describe("formElapsedMs", () => {
+    it("reads a whole number of milliseconds", () => {
+        expect(formElapsedMs({ formElapsedMs: 4200 })).toBe(4200);
+        expect(formElapsedMs({ formElapsedMs: 0 })).toBe(0);
+    });
+
+    it.each([undefined, "123", -5, Number.NaN, 1.5])("is null for %s", (v) => {
+        expect(formElapsedMs({ formElapsedMs: v })).toBeNull();
     });
 });

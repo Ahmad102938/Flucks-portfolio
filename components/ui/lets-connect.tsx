@@ -9,6 +9,8 @@ import Link from "next/link";
 import { DottedGlowBackground } from "@/components/ui/dotted-glow-background";
 import { DepthTunnel } from "@/components/ui/depth-tunnel";
 import { socialLinks } from "@/constants/footer";
+import { BUDGETS, PAGE_COUNTS, PROJECT_TYPES, TIMELINES } from "@/lib/contact/options";
+import { attributionForSubmit } from "@/lib/contact/attribution";
 
 // Right-hand column of the form: edit freely
 const CONTACT_ASIDE = {
@@ -34,6 +36,7 @@ export const LetsConnect = () => {
         budget: "",
         message: "",
         preferredResponseMethod: "email",
+        timeline: "",
         hp_check: "", // honeypot: hidden from people, bots fill it in
     });
 
@@ -81,7 +84,11 @@ export const LetsConnect = () => {
         offset: ["start end", "end start"],
     });
 
-    const budgetOptions = ["< $1k", "$1k - $3k", "$3k - $5k", "$5k - $10k", "$10k+"];
+    // When the form appeared, to tell people (who take a while) from scripts (which post instantly)
+    const openedAt = useRef<number | null>(null);
+    useEffect(() => {
+        openedAt.current = performance.now();
+    }, []);
 
     // Generate country list from library
     const countryList = getCountries().map((country) => en[country]).sort((a, b) => a.localeCompare(b));
@@ -117,8 +124,9 @@ export const LetsConnect = () => {
         setFormData((prev) => ({ ...prev, projectType: "" }));
     };
 
-    const handleBudgetChange = (budget: string) => {
-        setFormData((prev) => ({ ...prev, budget }));
+    const handlePillChange = (name: "budget" | "timeline", value: string) => {
+        // Clicking the selected pill again clears it: both answers are optional
+        setFormData((prev) => ({ ...prev, [name]: prev[name] === value ? "" : value }));
     };
 
     const handleMethodChange = (method: string) => {
@@ -149,7 +157,11 @@ export const LetsConnect = () => {
             const res = await fetch("/api/contact", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(formData),
+                body: JSON.stringify({
+                    ...formData,
+                    ...attributionForSubmit(),
+                    formElapsedMs: openedAt.current === null ? null : Math.round(performance.now() - openedAt.current),
+                }),
             });
 
             const data = await res.json();
@@ -166,6 +178,7 @@ export const LetsConnect = () => {
                     budget: "",
                     message: "",
                     preferredResponseMethod: "email",
+                    timeline: "",
                     hp_check: "",
                 });
                 setTimeout(() => setStatus("idle"), 5000);
@@ -415,11 +428,9 @@ export const LetsConnect = () => {
                                                         className="w-full appearance-none rounded-xl border border-white/10 bg-zinc-950/90 px-4 py-3 text-sm text-zinc-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] outline-none transition-all duration-300 hover:border-white/20 focus:border-white/40 focus:bg-zinc-900 focus:ring-4 focus:ring-white/[0.06]"
                                                     >
                                                         <option value="">Select...</option>
-                                                        <option value="Web Design & Development">Web Design & Development</option>
-                                                        <option value="App Design & Development">App Design & Development</option>
-                                                        <option value="AI Automation">AI Automation</option>
-                                                        <option value="AI Integration">AI Integration</option>
-                                                        <option value="AI Workflow">AI Workflow</option>
+                                                        {PROJECT_TYPES.map((type) => (
+                                                            <option key={type} value={type}>{type}</option>
+                                                        ))}
                                                         <option value="Others">Others</option>
                                                     </select>
                                                     <div className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-zinc-500">
@@ -443,10 +454,9 @@ export const LetsConnect = () => {
                                                 className="w-full appearance-none rounded-xl border border-white/10 bg-zinc-950/90 px-4 py-3 text-sm text-zinc-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] outline-none transition-all duration-300 hover:border-white/20 focus:border-white/40 focus:bg-zinc-900 focus:ring-4 focus:ring-white/[0.06]"
                                             >
                                                 <option value="">Select...</option>
-                                                <option value="1-5">1-5</option>
-                                                <option value="5-10">5-10</option>
-                                                <option value="10-20">10-20</option>
-                                                <option value="20+">20+</option>
+                                                {PAGE_COUNTS.map((count) => (
+                                                    <option key={count} value={count}>{count}</option>
+                                                ))}
                                             </select>
                                             <div className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-zinc-500">
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
@@ -455,34 +465,19 @@ export const LetsConnect = () => {
                                     </div>
                                 </div>
 
-                                <div className="space-y-3">
-                                    <label className="text-xs font-medium tracking-wide text-zinc-400 transition-colors duration-300 group-focus-within/field:text-white">
-                                        Budget range
-                                    </label>
-                                    <div className="flex flex-wrap gap-2">
-                                        {budgetOptions.map((option) => (
-                                            <button
-                                                type="button"
-                                                key={option}
-                                                onClick={() => handleBudgetChange(option)}
-                                                aria-pressed={formData.budget === option}
-                                                className={`relative rounded-full border px-5 py-2 text-xs font-medium transition-colors duration-300 ${formData.budget === option
-                                                    ? "border-white text-black"
-                                                    : "border-white/10 bg-zinc-950/90 text-zinc-300 hover:border-white/25 hover:text-white"
-                                                    }`}
-                                            >
-                                                {formData.budget === option && (
-                                                    <motion.span
-                                                        layoutId="budget-pill"
-                                                        transition={{ type: "spring", stiffness: 260, damping: 30 }}
-                                                        className="absolute inset-0 rounded-full bg-white shadow-[0_0_24px_rgba(255,255,255,0.25)]"
-                                                    />
-                                                )}
-                                                <span className="relative">{option}</span>
-                                            </button>
-                                        ))}
-                                    </div>
-                                </div>
+                                <PillGroup
+                                    label="Budget range"
+                                    options={BUDGETS}
+                                    value={formData.budget}
+                                    onChange={(v) => handlePillChange("budget", v)}
+                                />
+
+                                <PillGroup
+                                    label="Timeline"
+                                    options={TIMELINES}
+                                    value={formData.timeline}
+                                    onChange={(v) => handlePillChange("timeline", v)}
+                                />
 
                                 <div className="group/field space-y-1.5 pt-1">
                                     <label className="text-xs font-medium tracking-wide text-zinc-400 transition-colors duration-300 group-focus-within/field:text-white">
@@ -633,3 +628,43 @@ export const LetsConnect = () => {
         </section>
     );
 };
+
+/** A row of pill buttons for one optional answer (budget, timeline) */
+const PillGroup = ({
+    label,
+    options,
+    value,
+    onChange,
+}: {
+    label: string;
+    options: readonly string[];
+    value: string;
+    onChange: (value: string) => void;
+}) => (
+    <div role="group" aria-label={label} className="space-y-3">
+        <p className="text-xs font-medium tracking-wide text-zinc-400">{label}</p>
+        <div className="flex flex-wrap gap-2">
+            {options.map((option) => (
+                <button
+                    type="button"
+                    key={option}
+                    onClick={() => onChange(option)}
+                    aria-pressed={value === option}
+                    className={`relative rounded-full border px-5 py-2 text-xs font-medium transition-colors duration-300 ${value === option
+                        ? "border-white text-black"
+                        : "border-white/10 bg-zinc-950/90 text-zinc-300 hover:border-white/25 hover:text-white"
+                        }`}
+                >
+                    {value === option && (
+                        <motion.span
+                            layoutId={`${label}-pill`}
+                            transition={{ type: "spring", stiffness: 260, damping: 30 }}
+                            className="absolute inset-0 rounded-full bg-white shadow-[0_0_24px_rgba(255,255,255,0.25)]"
+                        />
+                    )}
+                    <span className="relative">{option}</span>
+                </button>
+            ))}
+        </div>
+    </div>
+);
