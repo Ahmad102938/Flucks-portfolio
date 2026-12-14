@@ -18,20 +18,45 @@ deploy. These are the steps only you can do, in order. What changed is in `SEO_C
 
 ## 1b. Contact form emails (Resend), before the deploy
 
-The contact form now sends through Resend instead of Gmail. Without these steps, the form
-shows "Something went wrong" in production.
+The contact form sends two emails through Resend, both **from contact@flucks.in**. Visitors
+reply to that address, so it must be a real mailbox. Without these steps the form shows
+"Something went wrong" in production, or replies go nowhere. Details: `EMAIL_CHANGES.md`.
 
-- [ ] In Resend → Domains, add **flucks.in** and add the DNS records it lists (SPF/DKIM, and
-      MX for bounces) at your domain registrar. Wait until Resend shows the domain as Verified.
-- [ ] In Vercel → Settings → Environment Variables (Production and Preview), add:
-      - `RESEND_API_KEY`: your Resend API key (starts with `re_`)
-      - `EMAIL_TO`: the inbox that should get lead alerts
-      - `EMAIL_FROM` (optional): leave unset to send as `Flucks <no-reply@flucks.in>`
+- [ ] **Inbox for contact@flucks.in.** Make sure a real mailbox receives it (Google Workspace,
+      Zoho, or forwarding with a service like ImprovMX), with its **MX records on the root
+      domain `flucks.in`**. Send it a test email from another account to confirm.
+- [ ] **Resend domain.** In Resend → Domains, add `flucks.in` and add the records it lists
+      (SPF and DKIM, usually on a `send.` subdomain) at your DNS provider. Wait for Verified.
+      Resend's records must not clash with the mailbox provider's root MX and SPF: a hostname
+      may have only **one** SPF TXT record. If two services need SPF on the same host, merge
+      them into one record, e.g. `v=spf1 include:_spf.google.com include:amazonses.com ~all`.
+- [ ] **DMARC.** Add a TXT record on `_dmarc.flucks.in`:
+      `v=DMARC1; p=none; rua=mailto:contact@flucks.in`. After a few weeks of clean reports,
+      tighten it to `p=quarantine`.
+- [ ] **Vercel → Settings → Environment Variables** (Production and Preview):
+      | Variable | Value |
+      |---|---|
+      | `RESEND_API_KEY` | your Resend key (starts with `re_`), **required** |
+      | `LEAD_NOTIFICATION_TO` | team inbox for lead alerts (default `contact@flucks.in`; the older `EMAIL_TO` still works) |
+      | `EMAIL_FROM` | optional, default `Flucks <contact@flucks.in>` |
+      | `EMAIL_REPLY_TO` | optional, default `contact@flucks.in` |
+      | `NEXT_PUBLIC_BOOKING_URL` | your Cal.com / Calendly link. The "Book your intro call" button appears only when this is set |
+      | `RESPONSE_TIME` | optional, default `1–2 business days` |
+      | `FOUNDER_NAME`, `FOUNDER_TITLE`, `FOUNDER_LINKEDIN`, `FOUNDER_PHOTO_URL` | optional, default to the about page (Masum Ahmad Raza, Co-founder, footer LinkedIn, `/assets/team/masum.jpeg`) |
+      | `COMPANY_CITY` | optional. When set, the footer shows "{city}, India" |
+      | `EMAIL_ASSET_BASE_URL` | optional, default `https://flucks.in` (where the logo and photo load from) |
 - [ ] Delete `EMAIL_USER` and `EMAIL_PASS` from Vercel; nothing reads them any more.
-- [ ] Make sure **contact@flucks.in** is a real inbox: the confirmation email tells visitors
-      to write there.
-- [ ] After deploying, send yourself a test message through the form. You should get the lead
-      alert, and the address you typed should get the confirmation.
+- [ ] **Logo.** `public/email/logo@2x.png` and `logo@2x.gif` are already built from the site's F
+      mark (`npm run email:logo` rebuilds them). They load from flucks.in, so they appear in real
+      emails only **after this branch is deployed**.
+- [ ] **Test in real clients** after deploying: send yourself a test through the form, then
+      check Gmail web, the Gmail app (iOS and Android), Apple Mail (iOS and macOS, where the
+      animation plays), Outlook web, Outlook desktop (Windows) and Yahoo. Check that:
+      - Reply on the confirmation goes to contact@flucks.in, and Reply on the lead alert goes to the lead.
+      - The subjects, inbox preview text and plain-text part ("show original") look right.
+      - Nothing is invisible when the client forces light mode.
+- [ ] In `npm run email:dev`, open the **Linter, Compatibility and Spam** tabs for each email.
+      Expected compatibility notes are listed at the end of `EMAIL_CHANGES.md`.
 
 ## 2. Google Search Console (the day you deploy)
 
