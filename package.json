@@ -9,7 +9,9 @@
     "lint": "eslint .",
     "validate:jsonld": "node scripts/validate-jsonld.mjs",
     "test": "vitest run",
-    "email:dev": "email dev --dir emails --port 3030"
+    "email:dev": "email dev --dir emails --port 3030",
+    "email:previews": "vitest run -c vitest.previews.config.ts",
+    "email:logo": "node scripts/build-email-logo.mjs"
   },
   "dependencies": {
     "@react-email/components": "^1.0.12",
