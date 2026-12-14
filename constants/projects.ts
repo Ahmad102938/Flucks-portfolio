@@ -19,6 +19,8 @@ export interface GalleryItem {
 
 export interface ProjectContent {
     // ---- Search & listing -------------------------------------------------------------------
+    /** Display name, matching the Cloudinary title. Used where Cloudinary isn't fetched (emails) */
+    title?: string;
     /** Replaces Cloudinary's category everywhere it's shown, e.g. "iOS App Development" */
     category?: string;
     /** Google result snippet for the case study, 140 to 160 characters. Falls back to the summary. */
@@ -93,6 +95,7 @@ export interface ProjectContent {
 // One entry per Cloudinary project (key = Cloudinary slug). Fill in what you have.
 export const PROJECTS: Record<string, ProjectContent> = {
     dreamblend: {
+        title: "Dreamblend",
         category: "iOS App Development",
         metaDescription: "Dreamblend case study: an iOS sleep app with guided sleep, ambient soundscapes and offline playback, designed and built by Flucks. See how we built it.",
         summary: "A thoughtfully crafted iOS sleep and relaxation app that combines guided sleep experiences, immersive ambient soundscapes, and personalized presets to make winding down effortless.",
@@ -148,6 +151,7 @@ export const PROJECTS: Record<string, ProjectContent> = {
         ],
     },
     flenzo: {
+        title: "Flenzo",
         category: "AI Platform Development",
         metaDescription: "Flenzo case study: an AI maintenance dispatch platform that classifies issues, matches technicians and tracks SLAs, built by Flucks. See the full story.",
         summary: "An AI-powered maintenance dispatch platform that transforms everyday issue reporting into intelligent ticket routing, provider matching, and faster resolutions — all through one streamlined workflow.",
@@ -202,6 +206,7 @@ export const PROJECTS: Record<string, ProjectContent> = {
         ],
     },
     "urban-guest": {
+        title: "Urban Guest",
         category: "Web Development",
         metaDescription: "Urban Guest case study: a PG and hostel discovery website with search, filters and enquiries, designed and built by Flucks. See how it came together.",
         summary: "A modern accommodation discovery platform that helps students and working professionals explore PGs and hostels, compare pricing, discover amenities, and find a place that feels like home.",
@@ -256,6 +261,7 @@ export const PROJECTS: Record<string, ProjectContent> = {
         ],
     },
     "videolab": {
+        title: "VideoLab",
         category: "AI Automation",
         metaDescription: "VideoLab case study: an AI content platform for multi-speaker podcasts with synthetic voices and video creation, built by Flucks. See how it works.",
         summary: "An AI-powered content creation platform that transforms ideas into engaging audio and video experiences, combining multi-speaker podcast generation with synthetic voices and streamlined video creation.",
@@ -316,6 +322,7 @@ export const PROJECTS: Record<string, ProjectContent> = {
         ],
     },
     registration: {
+        title: "Registration",
         category: "Website Development",
         metaDescription: "Case study: an audition and registration platform for a campus organisation, designed and built by Flucks in 15 days. See how we built the project.",
         summary: "A thoughtfully designed audition platform for the Centre for Cognitive Activities, making it easier for students to explore teams, discover opportunities, and become part of a thriving campus community.",
@@ -375,6 +382,7 @@ export const PROJECTS: Record<string, ProjectContent> = {
         ],
     },
     "music-streaming": {
+        title: "Music Streaming",
         category: "Mobile App Development",
         metaDescription: "Music streaming case study: a social app for live music venues with song requests, DJ gifting and shout-outs, built by Flucks. See how we built it.",
         summary: "A social music and nightlife platform that brings live music venues, interactive DJ experiences, and personalized song requests together - turning every outing into a shared musical experience.",
