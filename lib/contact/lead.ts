@@ -11,6 +11,18 @@ export type Lead = {
     budget: string;
     message: string;
     preferredResponseMethod: string;
+    timeline: string;
+};
+
+/** Where the visitor came from. Optional and best-effort: bad values become "" rather than failing the form. */
+export type Tracking = {
+    sourcePage: string;
+    referrer: string;
+    utmSource: string;
+    utmMedium: string;
+    utmCampaign: string;
+    utmTerm: string;
+    utmContent: string;
 };
 
 type Field = keyof Lead;
@@ -25,9 +37,11 @@ const FIELDS: { key: Field; label: string; max: number; multiline?: boolean }[] 
     { key: "budget", label: "Budget", max: 200 },
     { key: "message", label: "Message", max: 5000, multiline: true },
     { key: "preferredResponseMethod", label: "Preferred response method", max: 200 },
+    { key: "timeline", label: "Timeline", max: 200 },
 ];
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// No characters that mean something in a mailto: link or an address list (?, &, <, >, comma, quotes...)
+const EMAIL_RE = /^[^\s@?&=<>()[\],;:"\\]+@[^\s@?&=<>()[\],;:"\\]+\.[^\s@?&=<>()[\],;:"\\]+$/;
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
     typeof value === "object" && value !== null && !Array.isArray(value);
@@ -66,4 +80,44 @@ export const isHoneypotFilled = (body: unknown): boolean => {
     if (!isRecord(body)) return false;
     const value = body[HONEYPOT_FIELD];
     return typeof value === "string" && value.trim() !== "";
+};
+
+const oneLine = (raw: unknown, max: number) => {
+    if (typeof raw !== "string") return "";
+    const v = raw.replace(/[\r\n]+/g, " ").trim();
+    return v.length > max ? "" : v;
+};
+
+const httpUrl = (raw: unknown) => {
+    const v = oneLine(raw, 500);
+    if (!v) return "";
+    try {
+        const { protocol } = new URL(v);
+        return protocol === "https:" || protocol === "http:" ? v : "";
+    } catch {
+        return "";
+    }
+};
+
+export const parseTracking = (body: unknown): Tracking => {
+    const b = isRecord(body) ? body : {};
+    const utm = isRecord(b.utm) ? b.utm : {};
+    return {
+        sourcePage: httpUrl(b.sourcePage),
+        referrer: httpUrl(b.referrer),
+        utmSource: oneLine(utm.source, 200),
+        utmMedium: oneLine(utm.medium, 200),
+        utmCampaign: oneLine(utm.campaign, 200),
+        utmTerm: oneLine(utm.term, 200),
+        utmContent: oneLine(utm.content, 200),
+    };
+};
+
+/**
+ * How long the visitor had the form open before submitting, measured by the browser itself (so a
+ * wrong clock on their machine can't make a person look like a bot). Null if missing or malformed.
+ */
+export const formElapsedMs = (body: unknown): number | null => {
+    const v = isRecord(body) ? body.formElapsedMs : undefined;
+    return typeof v === "number" && Number.isInteger(v) && v >= 0 ? v : null;
 };

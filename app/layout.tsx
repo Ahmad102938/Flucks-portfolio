@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { SmoothScroll } from "@/components/ui/smooth-scroll";
+import { AttributionCapture } from "@/components/attribution-capture";
 import { SitePreloader } from "@/components/site-preloader";
 import { preloaderInitScript } from "@/lib/preloader";
 import { MotionProvider } from "@/components/motion-provider";
@@ -65,6 +66,7 @@ export default function RootLayout({
       >
         <SitePreloader />
         <SmoothScroll />
+        <AttributionCapture />
         <PageTransition />
         <SiteCursor />
         <JsonLd data={organizationSchema()} />
