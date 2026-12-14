@@ -34,7 +34,7 @@ export const LetsConnect = () => {
         budget: "",
         message: "",
         preferredResponseMethod: "email",
-        website: "", // honeypot: hidden from people, bots fill it in
+        hp_check: "", // honeypot: hidden from people, bots fill it in
     });
 
     const [errors, setErrors] = useState<Record<string, string>>({});
@@ -166,7 +166,7 @@ export const LetsConnect = () => {
                     budget: "",
                     message: "",
                     preferredResponseMethod: "email",
-                    website: "",
+                    hp_check: "",
                 });
                 setTimeout(() => setStatus("idle"), 5000);
             } else {
@@ -274,8 +274,8 @@ export const LetsConnect = () => {
                             <form className="space-y-4" onSubmit={handleSubmit}>
                                 <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
                                     <label>
-                                        Website
-                                        <input type="text" name="website" tabIndex={-1} autoComplete="off" value={formData.website} onChange={handleChange} />
+                                        Leave this field empty
+                                        <input type="text" name="hp_check" tabIndex={-1} autoComplete="off" data-1p-ignore data-lpignore="true" data-form-type="other" value={formData.hp_check} onChange={handleChange} />
                                     </label>
                                 </div>
                                 <div className="grid gap-4 md:grid-cols-2">

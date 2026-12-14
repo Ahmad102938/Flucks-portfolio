@@ -40,12 +40,24 @@ describe("ContactConfirmation", () => {
         expect(html).toContain("color-scheme");
     });
 
-    it("escapes markup the visitor typed", async () => {
+    it("never echoes the visitor's free text, so it can't relay spam to a stranger", async () => {
         const html = await render(
-            <ContactConfirmation lead={{ ...lead, message: "<script>alert(1)</script>" }} />,
+            <ContactConfirmation
+                lead={{ ...lead, projectType: "Claim refund at evil.tld", message: "Visit evil.tld now" }}
+            />,
         );
-        expect(html).toContain("&lt;script&gt;");
-        expect(html).not.toContain("<script>alert");
+        expect(html).not.toContain("evil.tld");
+    });
+
+    it.each([
+        ["https://evil.tld", "there"],
+        ["Claim-your-refund-at-our-website-today", "there"],
+        ["<b>x</b>", "there"],
+        ["José María", "José"],
+        ["O'Neil", "O'Neil"],
+    ])("greets %s as %s", async (name, greeting) => {
+        const html = await render(<ContactConfirmation lead={{ ...lead, name }} />);
+        expect(html).toMatch(new RegExp(`>${greeting.replace("'", "(&#x27;|')")}</span>`));
     });
 });
 
