@@ -19,7 +19,9 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
-    formats: ["image/avif", "image/webp"],
+    // AVIF encoding is very CPU-heavy and dev re-encodes on every cache miss, pinning every core.
+    // Production keeps AVIF; dev uses WebP, which is many times cheaper to encode.
+    formats: process.env.NODE_ENV === "development" ? ["image/webp"] : ["image/avif", "image/webp"],
     minimumCacheTTL: 2678400,
     remotePatterns: [
       {

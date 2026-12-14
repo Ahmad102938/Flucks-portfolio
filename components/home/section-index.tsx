@@ -51,7 +51,7 @@ export function SectionIndex({ sections }: { sections: HomeSection[] }) {
         <nav
             aria-label="Page sections"
             className={cn(
-                "group/index fixed right-6 top-1/2 z-40 hidden -translate-y-1/2 transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] lg:block xl:right-8",
+                "group/index fixed right-6 top-1/2 z-40 hidden -translate-y-1/2 transition-[opacity,transform] duration-700 ease-out-quint lg:block xl:right-8",
                 shown ? "translate-x-0 opacity-100" : "pointer-events-none translate-x-3 opacity-0",
             )}
         >
@@ -68,7 +68,7 @@ export function SectionIndex({ sections }: { sections: HomeSection[] }) {
                             >
                                 <span
                                     className={cn(
-                                        "text-[10px] font-medium uppercase tracking-[0.25em] [text-shadow:0_1px_8px_rgba(0,0,0,0.9)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                                        "text-[10px] font-medium uppercase tracking-[0.25em] [text-shadow:0_1px_8px_rgba(0,0,0,0.9)] transition-all duration-500 ease-out-quint",
                                         isActive
                                             ? "translate-x-0 text-white opacity-100"
                                             : "translate-x-2 text-zinc-500 opacity-0 group-hover/index:translate-x-0 group-hover/index:opacity-100 group-hover/item:text-zinc-200 group-focus-visible/item:translate-x-0 group-focus-visible/item:opacity-100",
@@ -78,7 +78,7 @@ export function SectionIndex({ sections }: { sections: HomeSection[] }) {
                                 </span>
                                 <span
                                     className={cn(
-                                        "h-px rounded-full transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                                        "h-px rounded-full transition-all duration-500 ease-out-quint",
                                         isActive
                                             ? "w-8 bg-white shadow-[0_0_8px_rgba(255,255,255,0.6)]"
                                             : "w-3 bg-white/30 group-hover/item:w-5 group-hover/item:bg-white/70",

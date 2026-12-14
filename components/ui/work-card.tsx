@@ -76,19 +76,19 @@ export function WorkCard({ imageSrc, title, category, href = "#", showLink = fal
                     className="crystal-sheet pointer-events-none absolute inset-0 z-20 flex items-center justify-center overflow-hidden rounded-[inherit] opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible/img:opacity-100"
                 >
                     {/* Light sweep across the glass */}
-                    <div className="absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 transition-[transform,opacity] duration-[1100ms] ease-out group-hover:translate-x-[300%] group-hover:opacity-100 motion-reduce:hidden" />
+                    <div className="absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 transition-[transform,opacity] duration-1100 ease-out group-hover:translate-x-[300%] group-hover:opacity-100 motion-reduce:hidden" />
 
                     {/* Label and its soft shadow drift together toward the mouse (the card's own "cursor") */}
-                    <div className="absolute inset-0 flex items-center justify-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] [transform:translate3d(var(--label-x,0px),var(--label-y,0px),0)]">
+                    <div className="absolute inset-0 flex items-center justify-center transition-transform duration-700 ease-out-quint [transform:translate3d(var(--label-x,0px),var(--label-y,0px),0)]">
                         {/* Soft shadow behind the label only, so the glass itself stays bright */}
                         <div className="crystal-sheet__scrim absolute inset-0" />
 
-                        <span data-follow-label="" className="relative flex items-center gap-3 font-playfair text-4xl md:text-5xl text-white font-normal italic antialiased [text-shadow:0_1px_2px_rgba(0,0,0,0.35)] translate-y-3 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-focus-visible/img:translate-y-0">
+                        <span data-follow-label="" className="relative flex items-center gap-3 font-playfair text-4xl md:text-5xl text-white font-normal italic antialiased [text-shadow:0_1px_2px_rgba(0,0,0,0.35)] translate-y-3 transition-transform duration-500 ease-out-quint group-hover:translate-y-0 group-focus-visible/img:translate-y-0">
                             View Project
                             {/* ↗ swings round to → as the card is hovered */}
                             <MoveUpRight
                                 strokeWidth={1.75}
-                                className="h-8 w-8 drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)] transition-transform duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:rotate-45 group-focus-visible/img:rotate-45"
+                                className="h-8 w-8 drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)] transition-transform duration-700 ease-out-back group-hover:rotate-45 group-focus-visible/img:rotate-45"
                             />
                         </span>
                     </div>

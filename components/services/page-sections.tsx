@@ -120,7 +120,7 @@ export const CardGrid = ({
                     {/* Soft light that gathers in the corner on hover */}
                     <span aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-white/[0.06] opacity-0 blur-3xl transition-opacity duration-700 group-hover:opacity-100" />
                     <span className="font-mono text-xs text-zinc-600 transition-colors duration-500 group-hover:text-zinc-400">{pad(i + 1)}</span>
-                    <h3 className="font-serif text-2xl text-white transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 md:text-3xl">
+                    <h3 className="font-serif text-2xl text-white transition-transform duration-700 ease-out-quint group-hover:translate-x-1 md:text-3xl">
                         {item.title}
                     </h3>
                     <p className="leading-relaxed text-zinc-400">{item.description}</p>
